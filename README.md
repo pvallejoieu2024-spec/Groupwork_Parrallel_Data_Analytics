@@ -11,6 +11,8 @@ Group project for Operating Systems and Parallel Computing.
 | pc82        | Sofia Olenick |
 | pc37        | Cristina García del Valle |
 | pc90        | Gabriela García-Yanes |
+| pc34       | Mateo Trujillo |
+
 
 **Project organisation:**
 
