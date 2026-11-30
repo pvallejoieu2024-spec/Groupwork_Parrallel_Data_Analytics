@@ -2,6 +2,15 @@
 
 Group project for Operating Systems and Parallel Computing.
 
+## Contributor Account Mapping
+
+| Git account | Team member |
+|-------------|-------------|
+| pc04        |  |
+| pc21        | Patricia Vallejo |
+| pc82        | Sofia Olenick |
+| pc37        | Cristina García del Valle |
+
 **Project organisation:**
 
 | Folder / File | Purpose |
