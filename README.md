@@ -6,10 +6,11 @@ Group project for Operating Systems and Parallel Computing.
 
 | Git account | Team member |
 |-------------|-------------|
-| pc04        |  |
+| pc04        | Nour Ben Haj Hassine |
 | pc21        | Patricia Vallejo |
 | pc82        | Sofia Olenick |
 | pc37        | Cristina García del Valle |
+| pc90        | Gabriela García-Yanes |
 
 **Project organisation:**
 
