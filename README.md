@@ -182,6 +182,7 @@ environment variable).
 | Speedup must use the sequential baseline as the reference. | `jobs/plot_scaling.py` divides the **median time of the sequential baseline** by the median time with W workers. The pool with one worker is reported separately, to measure the overhead of the pool. |
 | Report how much data each run processes. | Every timing row records `csv_gb` (GB of CSV read, 10⁹ bytes) and `throughput_gb_s`. |
 | All runs must be on the same hardware and not overlap. | `jobs/submit_pool_scaling.sh` submits every configuration to **one node** (`--nodelist`) as a **chain**: each job starts only after the previous one has finished. |
+| Record the load before and after each run. | Every timing row records `load_1min_before` and `load_1min_after` (1-minute load average of the node). |
 | Check the CPU topology. | Every job prints its conditions (`jobs/log_conditions.sh`): node, allocated CPU IDs, the physical core each CPU belongs to, memory, load, Git commit, Python and pandas versions. `jobs/check_node_job.sh` does the same before the experiments. |
 
 ### Files
@@ -211,6 +212,13 @@ within 10⁻⁶.
 ### How to run the experiments on the cluster
 
 All commands from the repository root, in the JupyterLab terminal.
+First use the course's Python environment (the jobs use the same one);
+the system Python of the terminal has no pandas or matplotlib.
+Run this in every new terminal:
+
+```bash
+export PATH=/data/software/envs/ospc/bin:$PATH
+```
 
 ```bash
 # 0. Latest code and the full dataset (see "Dataset")
@@ -229,9 +237,19 @@ bash jobs/submit_pool_scaling.sh <NODE> 1
 squeue --me                                     # wait until the chain is finished
 python jobs/plot_scaling.py --submission results/submissions/<pilot file>.csv
 
-# 3. Experiment: 5 repetitions of every configuration
-bash jobs/submit_pool_scaling.sh <NODE>
+# 3. Main experiment: 5 repetitions, one physical core per worker
+#    (2 Slurm CPUs per worker, 1 GiB per worker; decided with the instructor)
+CPUS_PER_WORKER=2 bash jobs/submit_pool_scaling.sh <NODE>
 python jobs/plot_scaling.py                     # uses the latest submission with 5 repetitions
+
+# 3b. Extra experiment: one hardware thread per worker (two workers per core),
+#     up to 64 workers on 64 CPUs. Shows what the second hardware thread of
+#     each core adds to a workload dominated by CSV parsing.
+#     Submit it only after the main experiment has finished (same node).
+#     W=1 is left out: with 1 CPU a worker already gets a whole core, the
+#     same as in the main series. This keeps the chain at 7 jobs, within the
+#     limit of 8 submitted jobs (the JupyterLab session counts as one).
+CPUS_PER_WORKER=1 WORKERS_LIST="2 4 8 16 32 64" bash jobs/submit_pool_scaling.sh <NODE>
 
 # 4. Peak memory measured by Slurm for every job of the experiment
 sacct -j <JOB_IDS separated by commas> --format=JobID,JobName,AllocCPUS,ReqMem,MaxRSS,Elapsed,State
@@ -256,15 +274,31 @@ come from the **previous methodology** (512 MiB for the baseline and
 pool with one worker). They are kept for reference only and are not used
 in the revised analysis.
 
+### Decisions agreed with the instructor (1 December 2026)
+
+- **Main series: 2 Slurm CPUs per worker**, so that each worker has its
+  own physical core (the cluster allocates whole cores: a job that asks
+  for 1 CPU gets both hardware threads of one core). The baseline also
+  gets 2 CPUs. Memory stays at **1 GiB per worker** (`--mem=<W>G`, not
+  `--mem-per-cpu`, which would double it). 32 workers = 64 CPUs.
+- **Extra experiment: 1 CPU per worker** (two workers share each core),
+  up to 64 workers on 64 CPUs, to measure what the second hardware thread
+  of each core adds. The pilot on julia (jobs 38293-38299, 26 Nov 2026,
+  1 repetition) was the first run of this comparison.
+- **Node: fortran or haskell, not julia.** Other teams measured julia
+  13-16% slower than the other two nodes, and its load was about 200 on
+  17 November. All final runs use the same node.
+- **The load of the node is recorded before and after every run.**
+
 ### Results (revised methodology)
 
 *To be completed after the runs on the cluster.*
 
 - Node and CPU topology (`jobs/check_node_job.sh`, job 38288, 26 Nov 2026):
-  the experiments run on **julia**, which has 2 × AMD EPYC 9745
+  the check ran on **julia**, which has 2 × AMD EPYC 9745
   (2 sockets × 128 cores × 2 hardware threads = 512 Slurm CPUs) and
-  2 NUMA nodes. We chose julia because the JupyterLab sessions run on
-  haskell, and fortran and haskell were reserved for other jobs.
+  2 NUMA nodes, like fortran and haskell. The final runs were later moved
+  to fortran or haskell (see "Decisions agreed with the instructor").
   **Slurm allocates CPUs as pairs of hardware threads of the same core:**
   a job that asked for 4 CPUs got CPUs 4, 5, 260 and 261, which are only
   physical cores 4 and 5. So `--cpus-per-task=W` gives W/2 physical

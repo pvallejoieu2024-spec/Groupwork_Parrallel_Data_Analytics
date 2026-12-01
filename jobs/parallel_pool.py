@@ -104,6 +104,8 @@ def main():
         args.data_dir.expanduser(), args.months, args.first_year, args.last_year
     )
 
+    load_before = round(os.getloadavg()[0], 2)
+
     results, corr, times = run_pool(files, args.workers)
     main_mem, worker_mem = peak_memory_mib()
     csv_gb = base.csv_size_gb(files)
@@ -125,7 +127,9 @@ def main():
         "cpus_available": base.cpus_available(),
         "node": socket.gethostname(),
         "job_id": os.environ.get("SLURM_JOB_ID", "local"),
-        "load_1min": round(os.getloadavg()[0], 2),
+        # Load of the node (1-minute average) before and after the run
+        "load_1min_before": load_before,
+        "load_1min_after": round(os.getloadavg()[0], 2),
         "date": datetime.datetime.now().isoformat(timespec="seconds"),
     })
 

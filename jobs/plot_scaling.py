@@ -29,6 +29,7 @@ Usage (from the repository root):
 """
 
 import argparse
+import warnings
 from pathlib import Path
 
 import matplotlib
@@ -36,6 +37,9 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt  # noqa: E402
 import numpy as np  # noqa: E402
 import pandas as pd  # noqa: E402
+
+# Old runs have no "load before" column: medians of empty columns are NaN
+warnings.filterwarnings("ignore", category=RuntimeWarning)
 
 ROOT = Path(__file__).resolve().parents[1]
 RESULTS = ROOT / "results"
@@ -55,7 +59,15 @@ def read_job(kind, job_id):
     frames = {}
     for name in ["timings.csv", "timings_pool.csv"]:
         if (folder / name).exists():
-            frames[name] = pd.read_csv(folder / name)
+            frame = pd.read_csv(folder / name)
+            # Runs before 1 Dec 2026 recorded the load only after the run
+            if "load_1min" in frame and "load_1min_before" not in frame:
+                frame["load_1min_before"] = np.nan
+                frame["load_1min_after"] = frame["load_1min"]
+            if "load_1min_after" not in frame:   # old baseline rows: no load
+                frame["load_1min_before"] = np.nan
+                frame["load_1min_after"] = np.nan
+            frames[name] = frame
     if not frames:
         print(f"  WARNING: no timings for {kind} job {job_id} in {folder} "
               "(still running, failed or not pulled?)")
@@ -115,6 +127,9 @@ def main():
 
     # --- 1. Sequential baseline and pool overhead with one worker -------------
     base = spread(baseline["total_s"])
+    print(f"Node load during the baseline runs: before {baseline['load_1min_before'].median():.1f}, "
+          f"after {baseline['load_1min_after'].median():.1f} (medians), "
+          f"max {baseline[['load_1min_before', 'load_1min_after']].max().max():.1f}")
     print(f"Sequential baseline: median {base['median']:.2f} s "
           f"(min {base['min']:.2f}, max {base['max']:.2f}, {int(base['runs'])} runs), "
           f"{months} months, {csv_gb:.3f} GB of CSV, "
@@ -146,7 +161,9 @@ def main():
             "peak_mem_worker_mib": runs["peak_mem_worker_mib"].max(),
             "peak_mem_main_mib": runs["peak_mem_main_mib"].max(),
             "cpus_available": int(runs["cpus_available"].iloc[0]),
-            "load_1min_median": runs["load_1min"].median(),
+            "load_before_median": runs["load_1min_before"].median(),
+            "load_after_median": runs["load_1min_after"].median(),
+            "load_max": runs[["load_1min_before", "load_1min_after"]].max().max(),
             "node": ",".join(sorted(set(runs["node"]))),
             "job_id": ",".join(str(j) for j in sorted(set(runs["job_id"]))),
         })
@@ -159,7 +176,8 @@ def main():
     print("\nStrong scaling (speedup against the sequential baseline):")
     print(table[["runs", "median_s", "min_s", "max_s", "speedup_vs_baseline",
                  "efficiency", "karp_flatt_serial_fraction", "throughput_gb_s",
-                 "peak_mem_worker_mib", "load_1min_median"]].round(3))
+                 "peak_mem_worker_mib", "load_before_median",
+                 "load_after_median", "load_max"]].round(3))
     print(f"\nAmdahl fit: serial fraction f = {f:.3f} "
           f"(maximum possible speedup 1/f = {1 / f:.1f}x)" if f > 0 else
           "\nAmdahl fit: serial fraction f = 0")

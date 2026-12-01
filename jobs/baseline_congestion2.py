@@ -610,7 +610,7 @@ def save_tables(results_dir, n_months, results, corr, prefix="congestion"):
 
 
 def save_results(results_dir, n_months, repetition, results, corr, times,
-                 csv_gb):
+                 csv_gb, load_before):
     """Save the result tables and one timing row for this run."""
 
     save_tables(results_dir, n_months, results, corr, prefix="congestion")
@@ -627,7 +627,9 @@ def save_results(results_dir, n_months, repetition, results, corr, times,
         "cpus_available": cpus_available(),
         "node": socket.gethostname(),
         "job_id": os.environ.get("SLURM_JOB_ID", "local"),
-        "load_1min": round(os.getloadavg()[0], 2),
+        # Load of the node (1-minute average) before and after the run
+        "load_1min_before": load_before,
+        "load_1min_after": round(os.getloadavg()[0], 2),
         "date": datetime.datetime.now().isoformat(timespec="seconds"),
     })
 
@@ -702,6 +704,8 @@ def main():
     print(f"Months requested: {args.months} "
           f"(from {args.first_year}-01)")
 
+    load_before = round(os.getloadavg()[0], 2)
+
     results, corr, times = run_baseline(files)
 
     display(results, corr, args.months, times)
@@ -716,7 +720,8 @@ def main():
         results,
         corr,
         times,
-        csv_gb
+        csv_gb,
+        load_before
     )
 
 
