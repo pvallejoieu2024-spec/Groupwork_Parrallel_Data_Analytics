@@ -32,6 +32,8 @@ mkdir -p "$RESULTS"
 
 # Report experimental conditions (node, CPUs, memory, topology, load)
 source jobs/log_conditions.sh
+DATA=data/OSPC_Flight_Data/raw
+source jobs/warm_cache.sh
 
 # Run the sequential baseline 5 times
 for rep in 1 2 3 4 5; do

@@ -182,6 +182,7 @@ environment variable).
 | Speedup must use the sequential baseline as the reference. | `jobs/plot_scaling.py` divides the **median time of the sequential baseline** by the median time with W workers. The pool with one worker is reported separately, to measure the overhead of the pool. |
 | Report how much data each run processes. | Every timing row records `csv_gb` (GB of CSV read, 10⁹ bytes) and `throughput_gb_s`. |
 | All runs must be on the same hardware and not overlap. | `jobs/submit_pool_scaling.sh` submits every configuration to **one node** (`--nodelist`) as a **chain**: each job starts only after the previous one has finished. |
+| Whichever version runs first reads the files from disk; the others find them in the page cache (found in the pilot, see Results). | Every job first reads all the CSV files once, untimed (`jobs/warm_cache.sh`), so that every measured run starts with a warm cache. The time of that cold read is printed in the job's `.out` file. |
 | Record the load before and after each run. | Every timing row records `load_1min_before` and `load_1min_after` (1-minute load average of the node). |
 | Check the CPU topology. | Every job prints its conditions (`jobs/log_conditions.sh`): node, allocated CPU IDs, the physical core each CPU belongs to, memory, load, Git commit, Python and pandas versions. `jobs/check_node_job.sh` does the same before the experiments. |
 
@@ -192,6 +193,7 @@ environment variable).
 | `jobs/baseline_congestion2.py` | Sequential baseline (132 months, month by month). |
 | `jobs/parallel_pool.py` | Process pool: one month per task; imports the analysis code from the baseline, so both compute the same thing. |
 | `jobs/log_conditions.sh` | Prints the experimental conditions at the start of every job. |
+| `jobs/warm_cache.sh` | Reads every CSV once before the measurements (warm page cache) and reports the cold-read time. |
 | `jobs/check_node_job.sh` | Short job to inspect a node's CPU topology and load before the experiments. |
 | `jobs/compare_single_worker_job.sh` | Baseline vs pool with 1 worker in the same job (1 CPU, 1 GiB), then checks that both outputs match on the full dataset. |
 | `jobs/parallel_pool_job.sh` | Pool with W workers (W CPUs, W GiB), 5 repetitions. |
@@ -306,7 +308,23 @@ in the revised analysis.
   `CPUS_PER_WORKER=2` gives every worker its own physical core (32 workers
   = 64 CPUs, our limit). A 16-CPU GPU job of another user was also running
   on julia during this check, so every run records the load of the node.
-- Pilot (1 repetition): *pending*. Does 1 GiB per worker suffice? *pending*
-- Equivalence on the full dataset (132 months): *pending*
+- **Pilot** (submission `20261126-134031_julia_r1_c1`, jobs 38293-38299,
+  node julia, 1 repetition, 1 CPU per worker, no cache warm-up):
+  - **1 GiB per worker is enough:** peak memory 360 MiB for the baseline
+    and about 270 MiB per pool worker.
+  - **Equivalence on the full dataset (132 months, 13.157 GB): PASSED**
+    (`tests/compare_outputs.py`, job 38293).
+  - **Page cache effect:** in the same job and with the same resources, the
+    baseline (run first) took 116.0 s and the pool with one worker (run
+    second) 82.0 s. The computing time was the same (28.1 s vs 27.8 s);
+    the whole difference was reading the CSV files: 87.4 s from disk vs
+    53.8 s from the page cache. Reading is about 75% of the baseline's
+    time, so the workload is I/O-bound, and caching the files cuts the
+    reading time by 38%. Because of this, every job now warms the cache
+    before measuring (`jobs/warm_cache.sh`).
+  - **Two workers on one core:** with 1 CPU per worker, the pool with 2
+    workers got a single physical core and was only 1.19x faster than
+    the pool with 1 worker (80.9 s to 68.3 s), while 4 workers (2 cores)
+    were 2.26x faster. This is why the main series uses 2 CPUs per worker.
 - Sequential baseline vs pool with 1 worker (overhead): *pending*
 - Strong scaling, speedup against the sequential baseline: *pending*

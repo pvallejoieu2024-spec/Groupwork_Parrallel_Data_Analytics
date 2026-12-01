@@ -72,6 +72,7 @@ mkdir -p "$RESULTS"
 
 # Report experimental conditions (node, CPUs, memory, topology, load)
 source jobs/log_conditions.sh
+source jobs/warm_cache.sh
 
 # Run the process pool 5 times by default
 for ((rep=1; rep<=REPETITIONS; rep++)); do

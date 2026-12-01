@@ -59,6 +59,7 @@ RESULTS="results/single_worker/${SLURM_JOB_ID}"
 mkdir -p "$RESULTS"
 
 source jobs/log_conditions.sh
+source jobs/warm_cache.sh
 
 for ((rep=1; rep<=REPETITIONS; rep++)); do
 
