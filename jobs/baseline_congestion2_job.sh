@@ -3,7 +3,7 @@
 #SBATCH --partition=cpu
 #SBATCH --cpus-per-task=1
 #SBATCH --mem=1G
-#SBATCH --time=00:30:00
+#SBATCH --time=01:30:00
 #SBATCH --output=results/congestion-baseline2-%j.out
 
 # Memory allocation: 1 GiB per worker.

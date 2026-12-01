@@ -1,7 +1,7 @@
 #!/bin/bash
 #SBATCH --job-name=congestion-pool
 #SBATCH --partition=cpu
-#SBATCH --time=01:30:00
+#SBATCH --time=02:30:00
 #SBATCH --output=results/congestion-pool-%j.out
 
 # CPU and memory resources are specified at submission time.

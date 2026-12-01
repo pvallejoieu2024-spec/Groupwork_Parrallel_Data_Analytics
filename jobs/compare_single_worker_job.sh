@@ -3,7 +3,7 @@
 #SBATCH --partition=cpu
 #SBATCH --cpus-per-task=1
 #SBATCH --mem=1G
-#SBATCH --time=01:00:00
+#SBATCH --time=03:00:00
 #SBATCH --output=results/single-worker-%j.out
 
 # Sequential baseline vs process pool with ONE worker, inside the same job,

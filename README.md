@@ -242,6 +242,8 @@ python jobs/plot_scaling.py --submission results/submissions/<pilot file>.csv
 # 3. Main experiment: 5 repetitions, one physical core per worker
 #    (2 Slurm CPUs per worker, 1 GiB per worker; decided with the instructor)
 CPUS_PER_WORKER=2 bash jobs/submit_pool_scaling.sh <NODE>
+#    or start the chain at night, when the node is usually quieter:
+#    BEGIN=03:00 CPUS_PER_WORKER=2 bash jobs/submit_pool_scaling.sh <NODE>
 python jobs/plot_scaling.py                     # uses the latest submission with 5 repetitions
 
 # 3b. Extra experiment: one hardware thread per worker (two workers per core),
@@ -326,5 +328,24 @@ in the revised analysis.
     workers got a single physical core and was only 1.19x faster than
     the pool with 1 worker (80.9 s to 68.3 s), while 4 workers (2 cores)
     were 2.26x faster. This is why the main series uses 2 CPUs per worker.
+- **First main run on haskell, discarded as main series** (submission
+  `20261201-172952_haskell_r5_c2`, jobs 41302-41308, 1 Dec 2026,
+  2 CPUs per worker, cache warm-up). The node load rose from about 100 to
+  about 200 during the runs, and every time was several times longer than
+  in the pilot: baseline median 368.9 s (pilot on julia: 116.0 s); pool
+  with 1 worker 416.2 s. The **computing time** of the pool with 1 worker,
+  which does not touch the disk, went from 28 s (pilot) to about 165 s,
+  so the cores were shared with other jobs (the cluster can place up to
+  two jobs on the same cores), not only the disk. With more workers the
+  times did not decrease monotonically (4 workers: 285 s median, slower
+  than 2 workers: 269 s) and varied widely between repetitions (4
+  workers: 235-388 s). These times measure the congestion of the node,
+  not our program, so the series will be repeated under quieter
+  conditions. The single-worker comparison job (41302) reached its
+  1-hour time limit (`sacct`: TIMEOUT after 01:00:24) during the fifth
+  repetition of the pool, after the fifth baseline run, so the
+  full-dataset equivalence check at its end did not run. The job time
+  limits were raised (comparison 3 h, pool 2.5 h, baseline 1.5 h). Cold read of the 13.157 GB
+  before the runs (`jobs/warm_cache.sh`): 77.7 s (0.169 GB/s).
 - Sequential baseline vs pool with 1 worker (overhead): *pending*
 - Strong scaling, speedup against the sequential baseline: *pending*

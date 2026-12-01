@@ -32,6 +32,9 @@
 #                                    worker (two workers can share a core) and
 #                                    2 = one full physical core per worker.
 #     INCLUDE_SINGLE=1               0 = skip the single-worker comparison
+#     BEGIN=03:00                    start the first job of the chain at this
+#                                    time (Slurm --begin), e.g. at night when
+#                                    the node is quieter; the others follow
 
 set -euo pipefail
 
@@ -41,6 +44,7 @@ WORKERS_LIST="${WORKERS_LIST:-1 2 4 8 16 32}"
 MEM_PER_WORKER_GB="${MEM_PER_WORKER_GB:-1}"
 CPUS_PER_WORKER="${CPUS_PER_WORKER:-1}"
 INCLUDE_SINGLE="${INCLUDE_SINGLE:-1}"
+BEGIN="${BEGIN:-}"
 
 # Always work from the repository root
 cd "$(dirname "$0")/.."
@@ -70,6 +74,8 @@ submit() {
     local dependency=()
     if [[ -n "$PREVIOUS" ]]; then
         dependency=(--dependency="afterany:${PREVIOUS}")
+    elif [[ -n "$BEGIN" ]]; then
+        dependency=(--begin="$BEGIN")   # only the first job waits for BEGIN
     fi
     local job_id
     job_id=$(sbatch --parsable \
@@ -87,7 +93,7 @@ submit() {
 }
 
 echo "Submitting to node $NODE, $REPETITIONS repetition(s) per configuration,"
-echo "$CPUS_PER_WORKER Slurm CPU(s) and $MEM_PER_WORKER_GB GiB per worker:"
+echo "$CPUS_PER_WORKER Slurm CPU(s) and $MEM_PER_WORKER_GB GiB per worker${BEGIN:+, starting at $BEGIN}:"
 
 if [[ "$INCLUDE_SINGLE" == "1" ]]; then
     submit single_worker 1 "$CPUS_PER_WORKER" "$MEM_PER_WORKER_GB" \
