@@ -76,7 +76,7 @@ python data/download_flights.py
 
 All commands must be executed from the root directory of the cloned repository.
 
-## Chapter 1 — Dataset Preparation and Workload Characterization
+### Dataset Preparation and Workload Characterization
 
 ### Project files
 
