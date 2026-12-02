@@ -26,11 +26,16 @@ cd "$SLURM_SUBMIT_DIR"
 DATA="data/OSPC_Flight_Data/raw"
 WORKERS="${1:?Please specify the number of workers}"
 REPETITIONS="${2:-5}"
-MONTHS=132
+MONTHS="${3:-132}"   # problem size; weak scaling passes a different value
 
 # Validate input arguments
 if [[ ! "$WORKERS" =~ ^[1-9][0-9]*$ ]]; then
     echo "Error: workers must be a positive integer."
+    exit 1
+fi
+
+if [[ ! "$MONTHS" =~ ^[1-9][0-9]*$ ]]; then
+    echo "Error: months must be a positive integer."
     exit 1
 fi
 

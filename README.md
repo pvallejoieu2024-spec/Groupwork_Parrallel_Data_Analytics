@@ -210,6 +210,9 @@ configuration (2 months) from the repository root. It needs only the
 January and February 2015 files.
 
 ```bash
+# Known answer: baseline and pool on a tiny hand-made dataset (no data needed)
+python -m pytest tests/test_known_answer.py -v
+
 # Correctness: the process pool must give the same results as the baseline
 python tests/check_equivalence.py --months 2 --workers 2
 
@@ -257,6 +260,8 @@ environment variable).
 | `jobs/plot_scaling.py` | Reads the jobs of one submission and produces the strong-scaling table and plot. |
 | `tests/check_equivalence.py` | Baseline vs pool on a small input (run before every experiment). |
 | `tests/compare_outputs.py` | Baseline vs pool on the result tables saved by a full run. |
+| `tests/test_known_answer.py` | Known-answer test: baseline and pool on a hand-made 2-month dataset (6 flights) whose results were computed by hand (cancelled flight, missing taxi-out, invalid hour, correlation). No data needed. |
+| `jobs/profile_baseline_job.sh` | Workload characterisation of the baseline: `/usr/bin/time -v` (132 months), `cProfile` and `strace -c` (12 months), plus the cold-read time. |
 
 ### Equivalence rules
 
@@ -266,6 +271,25 @@ equal within a relative tolerance of 10⁻⁹: adding the monthly results in
 a different order can change only the last digits of a floating-point
 sum. The correlation is saved rounded to 6 decimals, so it is compared
 within 10⁻⁶.
+
+### Notes on the analysis
+
+- **Missing departure delays.** The baseline counts as valid departures
+  only flights that are not cancelled and have `DEP_DEL15` equal to 0 or 1.
+  BTS derives `DEP_DEL15` from `DEP_DELAY`, so these flights always have a
+  departure delay: in 2023-2025 (20,641,445 valid departures) none has
+  `DEP_DELAY` missing, so filling missing minutes with 0 does not change
+  any delay result. It only matters for the delay-cause columns, which are
+  empty when there is no delay (0 minutes is then correct), and taxi-out,
+  whose mean uses only the flights where it is known.
+- **Delay causes.** The BTS cause columns (carrier, weather, NAS, security,
+  late aircraft) explain **arrival** delays of 15 minutes or more, not
+  departure delays. The cause shares reported per departure airport and
+  hour are therefore the causes of the arrival delays of the flights that
+  departed there, not the causes of their departure delays.
+- **Measured times.** `read_s` is the time of `pandas.read_csv`: reading
+  the file **and parsing** it. `compute_s` is the grouping and aggregation.
+  Writing the result tables is not included in `total_s`.
 
 ### How to run the experiments on the cluster
 
@@ -302,6 +326,11 @@ CPUS_PER_WORKER=2 bash jobs/submit_pool_scaling.sh <NODE>
 #    BEGIN=03:00 CPUS_PER_WORKER=2 bash jobs/submit_pool_scaling.sh <NODE>
 python jobs/plot_scaling.py                     # uses the latest submission with 5 repetitions
 
+#    If some jobs of a chain fail (e.g. a storage I/O error), repeat only
+#    those worker counts on the same node and analyse both submissions together:
+#    INCLUDE_SINGLE=0 WORKERS_LIST="1 2 4" CPUS_PER_WORKER=2 bash jobs/submit_pool_scaling.sh <NODE>
+#    python jobs/plot_scaling.py --submission results/submissions/<first>.csv results/submissions/<repeat>.csv
+
 # 3b. Extra experiment: one hardware thread per worker (two workers per core),
 #     up to 64 workers on 64 CPUs. Shows what the second hardware thread of
 #     each core adds to a workload dominated by CSV parsing.
@@ -310,6 +339,21 @@ python jobs/plot_scaling.py                     # uses the latest submission wit
 #     same as in the main series. This keeps the chain at 7 jobs, within the
 #     limit of 8 submitted jobs (the JupyterLab session counts as one).
 CPUS_PER_WORKER=1 WORKERS_LIST="2 4 8 16 32 64" bash jobs/submit_pool_scaling.sh <NODE>
+
+# 3c. Weak scaling: the problem grows with the number of workers,
+#     4 months per worker (1 worker: 4 months ... 32 workers: 128 months),
+#     same conditions as the main experiment (2 CPUs and 1 GiB per worker,
+#     same node, chain of jobs, cache warm-up, load before and after).
+#     Submit it only when no other experiment of the team is running on
+#     that node, so that the experiments do not slow each other down.
+MONTHS_PER_WORKER=4 CPUS_PER_WORKER=2 bash jobs/submit_pool_scaling.sh <NODE>
+#     Results: results/pool/<JOB_ID>/timings_pool.csv for the jobs listed in
+#     results/submissions/<date>_<node>_r5_c2_weak4.csv. Ideal weak scaling:
+#     the same run time for every W; weak-scaling efficiency = T(1) / T(W).
+
+# 3d. Workload characterisation of the baseline (same node, same resources)
+sbatch --nodelist=<NODE> jobs/profile_baseline_job.sh
+cat results/profile-baseline-<JOB_ID>.out
 
 # 4. Peak memory measured by Slurm for every job of the experiment
 sacct -j <JOB_IDS separated by commas> --format=JobID,JobName,AllocCPUS,ReqMem,MaxRSS,Elapsed,State
@@ -376,10 +420,14 @@ in the revised analysis.
     baseline (run first) took 116.0 s and the pool with one worker (run
     second) 82.0 s. The computing time was the same (28.1 s vs 27.8 s);
     the whole difference was reading the CSV files: 87.4 s from disk vs
-    53.8 s from the page cache. Reading is about 75% of the baseline's
-    time, so the workload is I/O-bound, and caching the files cuts the
-    reading time by 38%. Because of this, every job now warms the cache
-    before measuring (`jobs/warm_cache.sh`).
+    53.8 s from the page cache. `read_s` is about 75% of the baseline's
+    time, but it measures `pandas.read_csv`, which **reads and parses**
+    the text, so on its own it does not show that the workload is
+    I/O-bound: the 38% drop with a warm cache is the disk part, and the
+    remaining 53.8 s is mostly parsing, which is CPU work. The OS-level
+    profiling job (`jobs/profile_baseline_job.sh`) separates the two.
+    Because of this effect, every job now warms the cache before measuring
+    (`jobs/warm_cache.sh`).
   - **Two workers on one core:** with 1 CPU per worker, the pool with 2
     workers got a single physical core and was only 1.19x faster than
     the pool with 1 worker (80.9 s to 68.3 s), while 4 workers (2 cores)
@@ -413,8 +461,19 @@ in the revised analysis.
   the "speedup" against this baseline reached 68x with 32 workers
   (efficiency above 100%), which only shows that the runs with few
   workers were slowed far more by the other jobs on the node. Together
-  with the first run, this shows that an I/O-bound workload on a node
-  shared with other jobs gives times that depend more on the node than on
-  the program.
+  with the first run, this shows that on a node shared with other jobs
+  the times of this workload, which reads and parses 13 GB of text, depend
+  more on the node than on the program.
+- **Main run on fortran** (submission `20261202-104855_fortran_r5_c2`,
+  jobs 41647-41653, 2 Dec 2026 from 10:48, node load about 35-55):
+  **full-dataset equivalence PASSED** (job 41647). Sequential baseline
+  median 135.4 s (5 runs). Three pool jobs (1, 2 and 4 workers: 41648,
+  41649, 41650) **failed with `OSError: [Errno 5] Input/output error`**
+  while reading a CSV file, each on a different file (March 2020,
+  December 2025, October 2022); the files read correctly afterwards, and
+  the JupyterLab sessions were also crashing at the same time, so this was
+  a temporary failure of the cluster's storage, not damaged data. Those
+  three configurations are repeated on the same node and analysed together
+  with this submission (`plot_scaling.py --submission <first> <repeat>`).
 - Sequential baseline vs pool with 1 worker (overhead): *pending*
 - Strong scaling, speedup against the sequential baseline: *pending*

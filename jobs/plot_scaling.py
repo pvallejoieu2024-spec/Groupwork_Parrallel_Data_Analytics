@@ -16,6 +16,12 @@ What it computes, per number of workers W (median of the repetitions):
                   e = (1/speedup - 1/W) / (1 - 1/W)        (W > 1)
 and, separately, the overhead of the pool with 1 worker compared with the
 baseline, measured in the same job with the same resources.
+It also reports the allocated CPU-hours of each configuration (cost of the
+answer) and compares the serial fraction fitted with Amdahl's Law with the
+one estimated from the baseline's own timings (profiling estimate).
+Before plotting it checks that all runs used the same node, the same
+problem size and the same code version, and that every configuration has
+all its repetitions; if not, the outputs are marked as preliminary.
 It also fits Amdahl's Law, speedup(W) = 1 / (f + (1 - f) / W), to the
 measured speedups to estimate the serial fraction f.
 
@@ -46,7 +52,8 @@ RESULTS = ROOT / "results"
 
 
 def latest_submission(min_reps):
-    files = sorted((RESULTS / "submissions").glob("*.csv"))
+    files = sorted(f for f in (RESULTS / "submissions").glob("*.csv")
+                   if "_weak" not in f.name)   # strong scaling only
     files = [f for f in files if pd.read_csv(f)["repetitions"].iloc[0] >= min_reps]
     if not files:
         raise SystemExit(f"No submission with >= {min_reps} repetitions in "
@@ -90,13 +97,23 @@ def amdahl_fit(workers, speedup):
 
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument("--submission", type=Path)
+    parser.add_argument("--submission", type=Path, nargs="+",
+                        help="one submission file, or several of the same node "
+                             "(e.g. a run and the repeat of its failed jobs)")
     parser.add_argument("--min-reps", type=int, default=5,
                         help="when choosing the latest submission automatically")
     args = parser.parse_args()
 
-    submission = args.submission or latest_submission(args.min_reps)
-    jobs = pd.read_csv(submission)
+    submissions = args.submission or [latest_submission(args.min_reps)]
+    submission = submissions[0]   # its name is used for the output files
+    jobs = pd.concat([pd.read_csv(f) for f in submissions], ignore_index=True)
+    if len(submissions) > 1:
+        print("Combining submissions: " + ", ".join(f.name for f in submissions))
+        if jobs["node"].nunique() > 1:
+            raise SystemExit("The submissions come from different nodes.")
+    if (jobs["kind"] == "pool_weak").any():
+        raise SystemExit("This is a weak-scaling submission; this script "
+                         "analyses strong scaling only.")
     print(f"Submission: {submission.name}  (node {jobs['node'].iloc[0]}, "
           f"{jobs['repetitions'].iloc[0]} repetition(s) per configuration)\n")
 
@@ -118,9 +135,20 @@ def main():
     pool = pd.concat(pool)
     pool_single = pd.concat(pool_single) if pool_single else None
 
+    # --- 0. Same node, same problem size, same code -----------------------------
+    problems = []
     nodes = set(baseline["node"]) | set(pool["node"])
     if len(nodes) > 1:
-        print(f"  WARNING: runs come from different nodes: {sorted(nodes)}")
+        problems.append(f"runs come from different nodes: {sorted(nodes)}")
+    sizes = set(baseline["months"]) | set(pool["months"])
+    if len(sizes) > 1:
+        problems.append(f"runs use different numbers of months: {sorted(sizes)}")
+    if "commit" in jobs and jobs["commit"].nunique() > 1:
+        print("  NOTE: jobs were submitted from different commits: "
+              f"{sorted(jobs['commit'].unique())} (check that the analysis code "
+              "did not change between them)")
+    if problems:
+        raise SystemExit("Not comparable: " + "; ".join(problems))
 
     months = int(baseline["months"].iloc[0])
     csv_gb = float(baseline["csv_gb"].iloc[0])
@@ -145,6 +173,20 @@ def main():
 
     # --- 2. Strong scaling ------------------------------------------------------
     rows = []
+    # Jobs that failed (e.g. storage I/O errors) leave fewer runs than
+    # requested: report it, so that a configuration is not silently based
+    # on one or two runs
+    wanted = int(jobs["repetitions"].max())
+    incomplete = []
+    if len(baseline) < wanted:
+        incomplete.append(f"baseline {len(baseline)}/{wanted}")
+    for workers in sorted(jobs.loc[jobs["kind"] == "pool", "workers"].unique()):
+        got = int((pool["workers"] == workers).sum())
+        if got < wanted:
+            incomplete.append(f"{workers} worker(s) {got}/{wanted}")
+    if incomplete:
+        print("  WARNING: incomplete configurations (runs/requested): "
+              + ", ".join(incomplete) + " -> outputs marked PRELIMINARY")
     for workers, runs in pool.groupby("workers"):
         s = spread(runs["total_s"])
         speedup = base["median"] / s["median"]
@@ -156,6 +198,8 @@ def main():
             "efficiency": speedup / workers,
             "karp_flatt_serial_fraction":
                 (1 / speedup - 1 / workers) / (1 - 1 / workers) if workers > 1 else np.nan,
+            "cpus": int(jobs.loc[(jobs["kind"] == "pool") & (jobs["workers"] == workers), "cpus"].iloc[0])
+                    if ((jobs["kind"] == "pool") & (jobs["workers"] == workers)).any() else np.nan,
             "pool_start_s": runs["pool_start_s"].median(),
             "throughput_gb_s": runs["throughput_gb_s"].median(),
             "peak_mem_worker_mib": runs["peak_mem_worker_mib"].max(),
@@ -168,6 +212,12 @@ def main():
             "job_id": ",".join(str(j) for j in sorted(set(runs["job_id"]))),
         })
     table = pd.DataFrame(rows).set_index("workers")
+    # Cost of one run: allocated Slurm CPUs x median time (2 CPUs = 1 core)
+    table["cpu_hours_per_run"] = table["cpus"] * table["median_s"] / 3600
+    base_cpus = int(jobs.loc[jobs["kind"] == "single_worker", "cpus"].iloc[0]) \
+        if (jobs["kind"] == "single_worker").any() else 2
+    base_cpu_hours = base_cpus * base["median"] / 3600
+    table["cost_vs_baseline"] = table["cpu_hours_per_run"] / base_cpu_hours
 
     f = amdahl_fit(table.index, table["speedup_vs_baseline"])
 
@@ -182,14 +232,32 @@ def main():
           f"(maximum possible speedup 1/f = {1 / f:.1f}x)" if f > 0 else
           "\nAmdahl fit: serial fraction f = 0")
 
+    # Profiling estimate from the baseline itself: reading + computing the
+    # months can be split among workers; combining them at the end cannot
+    # (process start-up and imports are outside total_s).
+    parallel_part = (baseline["read_s"] + baseline["compute_s"]) / baseline["total_s"]
+    f_profile = 1 - parallel_part.median()
+    print(f"Serial fraction from the baseline's timings (combine / total): "
+          f"{f_profile:.4f}  -> compare with the Amdahl fit above; a fitted f "
+          "much larger than this points to overheads (start-up, data transfer, "
+          "contention) rather than to serial code")
+
+    print(f"\nCost: the baseline uses {base_cpu_hours:.3f} CPU-hours per run "
+          f"({base_cpus} Slurm CPUs x {base['median']:.0f} s)")
+    print(table[["cpus", "median_s", "cpu_hours_per_run", "cost_vs_baseline"]].round(4))
+
     # --- 3. Save the table and the plot ----------------------------------------
     out_dir = RESULTS / "scaling"
     out_dir.mkdir(parents=True, exist_ok=True)
-    stem = submission.stem
+    stem = (submission.stem + ("_combined" if len(submissions) > 1 else "")
+            + ("_PRELIMINARY" if incomplete else ""))
     summary = table.copy()
     summary["baseline_median_s"] = base["median"]
     summary["pool1_overhead_s"] = overhead
     summary["amdahl_serial_fraction"] = f
+    summary["profiling_serial_fraction"] = f_profile
+    summary["baseline_cpu_hours_per_run"] = base_cpu_hours
+    summary["complete"] = not incomplete
     summary.to_csv(out_dir / f"{stem}_summary.csv")
 
     w = table.index.to_numpy()
@@ -200,7 +268,13 @@ def main():
                  marker="o", capsize=4, label="Process pool (median, min-max)")
     ax1.axhline(base["median"], color="grey", linestyle=":",
                 label=f"Sequential baseline ({base['median']:.0f} s)")
-    ax1.set(xscale="log", xlabel="Workers (1 CPU and 1 GiB each)", ylabel="Run time (s)",
+    cpus_per_worker = (table["cpus"] / table.index).median()
+    mem_per_worker = (jobs.loc[jobs["kind"] == "pool", "mem_gb"]
+                      / jobs.loc[jobs["kind"] == "pool", "workers"]).median()
+    worker_label = (f"Workers ({cpus_per_worker:g} Slurm CPU(s) = "
+                    f"{cpus_per_worker / 2:g} physical core(s) and "
+                    f"{mem_per_worker:g} GiB each)")
+    ax1.set(xscale="log", xlabel=worker_label, ylabel="Run time (s)",
             title=f"Run time, {months} months ({csv_gb:.1f} GB of CSV)")
     ax1.set_xticks(w, [str(x) for x in w])
     ax1.legend()
@@ -220,7 +294,9 @@ def main():
     ax2.set_yticks(w, [str(x) for x in w])
     ax2.legend()
 
-    fig.suptitle(f"Strong scaling of the process pool on node "
+    fig.suptitle(("PRELIMINARY (incomplete: " + ", ".join(incomplete) + ")  "
+                  if incomplete else "")
+                 + f"Strong scaling of the process pool on node "
                  f"{jobs['node'].iloc[0]} ({submission.stem})", fontsize=10)
     fig.tight_layout()
     fig.savefig(out_dir / f"{stem}.png", dpi=150)
