@@ -376,9 +376,11 @@ def main():
             "--start-year cannot be greater than --end-year"
         )
 
-    output_root = (
-        Path(__file__).resolve().parent / "raw"
-    )
+   output_root = (
+    Path(__file__).resolve().parent
+    / "OSPC_Flight_Data"
+    / "raw"
+)
 
     # Select months
     if args.test:
