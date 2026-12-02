@@ -347,5 +347,18 @@ in the revised analysis.
   full-dataset equivalence check at its end did not run. The job time
   limits were raised (comparison 3 h, pool 2.5 h, baseline 1.5 h). Cold read of the 13.157 GB
   before the runs (`jobs/warm_cache.sh`): 77.7 s (0.169 GB/s).
+- **Second main run on haskell, at night, also discarded as main series**
+  (submission `20261201-214214_haskell_r5_c2`, jobs 41453-41459, started
+  at 03:00 on 2 Dec 2026). The node load was even higher (150-215). The
+  **full-dataset equivalence check PASSED** (job 41453). The times are not
+  usable: baseline median 670.9 s (pilot on julia: 116.0 s); the pool
+  with 2 workers (median 879.4 s) was slower than with 1 worker
+  (626.0 s); the pool with 1 worker ranged from 456.6 s to 730.8 s; and
+  the "speedup" against this baseline reached 68x with 32 workers
+  (efficiency above 100%), which only shows that the runs with few
+  workers were slowed far more by the other jobs on the node. Together
+  with the first run, this shows that an I/O-bound workload on a node
+  shared with other jobs gives times that depend more on the node than on
+  the program.
 - Sequential baseline vs pool with 1 worker (overhead): *pending*
 - Strong scaling, speedup against the sequential baseline: *pending*
