@@ -1,10 +1,15 @@
+
 #!/bin/bash
 #SBATCH --job-name=congestion-baseline2
 #SBATCH --partition=cpu
-#SBATCH --cpus-per-task=1
+#SBATCH --cpus-per-task=2
 #SBATCH --mem=1G
 #SBATCH --time=01:30:00
 #SBATCH --output=results/congestion-baseline2-%j.out
+
+# CPU allocation: 2 Slurm CPUs (one physical core).
+# The baseline remains sequential and uses one execution thread.
+# instructor's feedback (1 December 2026) --> 2 cpus
 
 # Memory allocation: 1 GiB per worker.
 # The full dataset contains 132 monthly CSV files (2015-2025),
@@ -32,6 +37,8 @@ mkdir -p "$RESULTS"
 
 # Report experimental conditions (node, CPUs, memory, topology, load)
 source jobs/log_conditions.sh
+
+# Warm up the page cache before measuring execution times
 DATA=data/OSPC_Flight_Data/raw
 source jobs/warm_cache.sh
 
