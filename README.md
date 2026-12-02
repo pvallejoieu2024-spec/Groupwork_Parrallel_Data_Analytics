@@ -74,8 +74,22 @@ python data/download_flights.py
 
 ## Running the Project
 
-All commands must be executed from the root directory of
-the cloned repository.
+All commands must be executed from the root directory of the cloned repository.
+
+## Chapter 1 — Dataset Preparation and Workload Characterization
+
+### Project files
+
+| File | Purpose |
+| --- | --- |
+| `data/download_flights.py` | Downloads and prepares the monthly BTS datasets. |
+| `tests/test_data.py` | Validates the completeness and consistency of the dataset. |
+| `tests/measure_data_size.py` | Measures the dataset size and compares the memory footprint of both baseline implementations. |
+| `results/data_size_132m.txt` | Stores the workload characterization results. |
+
+The final sequential implementation is `jobs/baseline_congestion2.py`.
+
+The previous implementation, `jobs/baseline_congestion.py`, is retained for historical comparison and workload characterization, but is not used as the reference implementation for the final parallel experiments.
 
 ### Step 1: Navigate to the project directory
 
@@ -83,20 +97,35 @@ the cloned repository.
 cd Groupwork_Parrallel_Data_Analytics
 ```
 
+On the HPC cluster, use the course Python environment:
+
+```bash
+export PATH=/data/software/envs/ospc/bin:$PATH
+```
+
+Make sure the dataset is available in the directory specified in the Dataset section above.
+
 ### Step 2: Validate the dataset
 
-Before running the analysis, verify that all 132 monthly
-CSV files from 2015 to 2025 are present and correctly formatted.
+Before running the analysis, verify that all 132 monthly CSV files from 2015 to 2025 are present and correctly formatted.
 
 ```bash
 python -m pytest tests/test_data.py -v
 ```
+
+Three tests are performed for each monthly file:
+
+- File existence and nonempty content.
+- Presence of the 36 required columns.
+- Consistency of the year and month of the flight records.
 
 The expected result is:
 
 ```text
 396 passed
 ```
+
+This ensures that all implementations use a consistent input dataset.
 
 ### Step 3: Measure the dataset size
 
@@ -106,8 +135,7 @@ To verify the total size of the CSV dataset on disk, run:
 python tests/measure_data_size.py
 ```
 
-To additionally estimate the in-memory footprint of both
-baseline implementations, run:
+To additionally estimate the in-memory footprint of both baseline implementations, run:
 
 ```bash
 python tests/measure_data_size.py --in-memory
@@ -116,36 +144,64 @@ python tests/measure_data_size.py --in-memory
 #### Measured results
 
 | Metric | Result |
-|---|---:|
+| --- | ---: |
 | Dataset period | 2015–2025 |
 | Monthly CSV files | 132 |
 | Flights reported | 70,081,045 |
+| Columns stored per CSV | 36 |
 | Total bytes | 13,156,659,351 |
 | Dataset size (GB) | 13.157 GB |
 | Dataset size (GiB) | 12.253 GiB |
-| Estimated memory footprint (5 columns) | 1,006.13 MiB |
-| Estimated memory footprint (14 columns) | 3,011.33 MiB |
+| Estimated memory footprint (5 columns) | Approx. 1,004 MiB |
+| Estimated memory footprint (14 columns) | Approx. 3,009 MiB |
 
-The in-memory footprint is calculated by summing the
-memory usage of each monthly DataFrame using pandas
-`memory_usage(deep=True)`.
+The historical memory measurements are stored in `results/data_size_132m.txt`.
 
-These values represent cumulative estimated DataFrame
-memory usage, not the peak memory consumption of the
-running program.
+The in-memory footprint is calculated by summing the memory usage of each monthly DataFrame using pandas `memory_usage(deep=True)`.
 
-#### Workload size criterion (Section 3.1)
+Both memory estimates are calculated over the same 132-month dataset to ensure a consistent comparison between the initial and final baseline implementations.
 
-The project follows the memory-based workload criterion
-specified in the project brief.
+These values represent cumulative estimated DataFrame memory usage, not the peak memory consumption of the running program.
 
-The complete CSV dataset occupies 12.253 GiB on disk.
-The sequential baseline processes the data month by month,
-allowing it to process a dataset larger than the memory
-allocated to its Slurm job.
+### Step 4: Workload evolution
 
-The final memory allocation and measured peak memory
-usage will be documented alongside the benchmark results.
+During the development of the project, we expanded both the temporal coverage of the dataset and the number of variables analyzed.
+
+| Characteristic | Initial implementation | Final implementation |
+| --- | --- | --- |
+| Dataset period | 2023–2025 | 2015–2025 |
+| Monthly CSV files | 36 | 132 |
+| Columns used by the baseline | 5 | 14 |
+| Analysis scope | Basic congestion analysis | Extended congestion and delay analysis |
+
+The number of monthly files increased by approximately 3.67 times.
+
+When comparing both baseline implementations over the same 132-month dataset, the estimated cumulative memory footprint increased by approximately three times.
+
+The workload was expanded to:
+
+- Provide a larger and more representative dataset.
+- Evaluate parallel computing techniques on a more substantial workload.
+- Extend the analytical scope by incorporating additional flight delay and congestion variables.
+
+The initial baseline and its measurements are preserved to document the evolution of the project and justify these design decisions.
+
+All final parallel implementations are evaluated against `jobs/baseline_congestion2.py`.
+
+### Workload size criterion (Section 3.1)
+
+The project follows the memory-based workload criterion specified in the project brief.
+
+The complete CSV dataset occupies 12.253 GiB on disk, and the estimated cumulative DataFrame memory footprint of the final baseline is approximately 2.94 GiB.
+
+The sequential baseline is allocated 1 GiB of memory in its Slurm job. Loading the complete workload into memory simultaneously would therefore exceed the allocated memory.
+
+To address this constraint, the sequential baseline processes the data month by month and aggregates the intermediate results.
+
+This approach allows the complete dataset to be processed within the allocated memory budget and provides a natural basis for parallelization, as monthly files can be processed independently.
+
+The actual peak memory consumption, execution time and resource allocation are documented alongside the HPC benchmark results.
+
 
 ## Quick test (less than 5 minutes)
 
