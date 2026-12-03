@@ -92,6 +92,7 @@ def main():
     if args.in_memory:
 
         sys.path.insert(0, str(PROJECT_ROOT / "jobs"))
+        sys.path.insert(0, str(PROJECT_ROOT / "development" / "previous_baselines"))
 
         import baseline_congestion as old
         import baseline_congestion2 as new

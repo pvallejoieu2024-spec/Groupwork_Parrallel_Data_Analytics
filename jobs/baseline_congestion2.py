@@ -5,11 +5,6 @@ Research question:
 Which US airports and hours concentrate the most departure delays,
 and how does the number of scheduled flights relate to delay share?
 
-Usage:
-    python jobs/baseline_congestion.py --months 1
-    python jobs/baseline_congestion.py --months 132 --repetition 2
-    python jobs/baseline_congestion.py --first-year 2023 --months 36
-
 The script processes files sequentially, one month at a time. Each month
 is reduced to a few small tables of counts and minute totals, so memory
 stays almost flat however many months are processed. All counts and
