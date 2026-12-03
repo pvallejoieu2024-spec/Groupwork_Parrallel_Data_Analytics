@@ -1,0 +1,75 @@
+Comparing baseline and pool tables (132 months):
+  Baseline: results/single_worker/41765
+  Pool:     results/single_worker/41765
+  OK  airport_hour  (6449 rows)
+  OK  by_level  (6 rows)
+  OK  carrier_level  (120 rows)
+  OK  weekday_level  (42 rows)
+  OK  summary  (flights=70,081,043, correlation=0.042763)
+PASSED: the pool output matches the baseline output.
+
+Checking job 41766
+Comparing baseline and pool tables (132 months):
+  Baseline: results/single_worker/41765
+  Pool:     results/pool/41766
+  OK  airport_hour  (6449 rows)
+  OK  by_level  (6 rows)
+  OK  carrier_level  (120 rows)
+  OK  weekday_level  (42 rows)
+  OK  summary  (flights=70,081,043, correlation=0.042763)
+PASSED: the pool output matches the baseline output.
+
+Checking job 41767
+Comparing baseline and pool tables (132 months):
+  Baseline: results/single_worker/41765
+  Pool:     results/pool/41767
+  OK  airport_hour  (6449 rows)
+  OK  by_level  (6 rows)
+  OK  carrier_level  (120 rows)
+  OK  weekday_level  (42 rows)
+  OK  summary  (flights=70,081,043, correlation=0.042763)
+PASSED: the pool output matches the baseline output.
+
+Checking job 41768
+Comparing baseline and pool tables (132 months):
+  Baseline: results/single_worker/41765
+  Pool:     results/pool/41768
+  OK  airport_hour  (6449 rows)
+  OK  by_level  (6 rows)
+  OK  carrier_level  (120 rows)
+  OK  weekday_level  (42 rows)
+  OK  summary  (flights=70,081,043, correlation=0.042763)
+PASSED: the pool output matches the baseline output.
+
+Checking job 41769
+Comparing baseline and pool tables (132 months):
+  Baseline: results/single_worker/41765
+  Pool:     results/pool/41769
+  OK  airport_hour  (6449 rows)
+  OK  by_level  (6 rows)
+  OK  carrier_level  (120 rows)
+  OK  weekday_level  (42 rows)
+  OK  summary  (flights=70,081,043, correlation=0.042763)
+PASSED: the pool output matches the baseline output.
+
+Checking job 41770
+Comparing baseline and pool tables (132 months):
+  Baseline: results/single_worker/41765
+  Pool:     results/pool/41770
+  OK  airport_hour  (6449 rows)
+  OK  by_level  (6 rows)
+  OK  carrier_level  (120 rows)
+  OK  weekday_level  (42 rows)
+  OK  summary  (flights=70,081,043, correlation=0.042763)
+PASSED: the pool output matches the baseline output.
+
+Checking job 41771
+Comparing baseline and pool tables (132 months):
+  Baseline: results/single_worker/41765
+  Pool:     results/pool/41771
+  OK  airport_hour  (6449 rows)
+  OK  by_level  (6 rows)
+  OK  carrier_level  (120 rows)
+  OK  weekday_level  (42 rows)
+  OK  summary  (flights=70,081,043, correlation=0.042763)
+PASSED: the pool output matches the baseline output.
