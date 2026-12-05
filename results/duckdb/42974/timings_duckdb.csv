@@ -1,0 +1,2 @@
+version,threads,months,csv_gb,repetition,read_s,compute_s,combine_s,total_s,throughput_gb_s,peak_mem_mib,memory_limit,cpus_available,node,job_id,load_1min_before,load_1min_after,date
+duckdb,2,2,0.168,1,0.731,0.988,0.047,1.912,0.088,507.8,1536MiB,4,haskell,42974,51.43,51.43,2026-12-05T19:36:43

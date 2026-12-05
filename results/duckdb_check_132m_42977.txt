@@ -1,0 +1,10 @@
+Baseline vs DuckDB (1 threads), 132 months:
+  OK  airport_hour  (6449 rows)
+  OK  by_level  (6 rows)
+  OK  carrier_level  (120 rows)
+  OK  weekday_level  (42 rows)
+  OK  correlation (0.042763)
+
+Baseline total: 97.35 s (read 63.20 s)
+DuckDB total:   97.98 s (read 55.71 s)
+PASSED: the DuckDB version matches the baseline.

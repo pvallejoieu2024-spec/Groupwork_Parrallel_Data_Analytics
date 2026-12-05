@@ -1,0 +1,33 @@
+================ EXPERIMENTAL CONDITIONS ================
+Date:            2026-12-05T19:43:51+01:00
+Node:            haskell
+Job ID:          42977
+CPUs (Slurm):    2
+Memory (Slurm):  2048 MiB
+CPU IDs allowed: 62,318
+Load (1/5/15m):  50.95 50.65 50.89
+Git commit:      4b3266c
+Python:          Python 3.12.15
+pandas:          3.0.6
+--- CPU topology (lscpu) ---
+CPU(s):                                  512
+Model name:                              AMD EPYC 9755 128-Core Processor
+Thread(s) per core:                      2
+Core(s) per socket:                      128
+Socket(s):                               2
+CPU(s) scaling MHz:                      56%
+NUMA node(s):                            2
+--- Which core each allowed CPU belongs to (CPU,CORE,SOCKET,NODE) ---
+62,62,0,0
+318,62,0,0
+==========================================================
+Baseline vs DuckDB (1 threads), 132 months:
+  OK  airport_hour  (6449 rows)
+  OK  by_level  (6 rows)
+  OK  carrier_level  (120 rows)
+  OK  weekday_level  (42 rows)
+  OK  correlation (0.042763)
+
+Baseline total: 97.35 s (read 63.20 s)
+DuckDB total:   97.98 s (read 55.71 s)
+PASSED: the DuckDB version matches the baseline.

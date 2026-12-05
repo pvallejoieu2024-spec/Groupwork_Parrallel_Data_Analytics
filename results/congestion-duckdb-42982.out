@@ -1,0 +1,68 @@
+================ EXPERIMENTAL CONDITIONS ================
+Date:            2026-12-05T20:50:50+01:00
+Node:            haskell
+Job ID:          42982
+CPUs (Slurm):    32
+Memory (Slurm):  16384 MiB
+CPU IDs allowed: 34-40,53-61,290-296,309-317
+Load (1/5/15m):  59.34 63.19 64.24
+Git commit:      4b3266c
+Python:          Python 3.12.15
+pandas:          3.0.6
+--- CPU topology (lscpu) ---
+CPU(s):                                  512
+Model name:                              AMD EPYC 9755 128-Core Processor
+Thread(s) per core:                      2
+Core(s) per socket:                      128
+Socket(s):                               2
+CPU(s) scaling MHz:                      57%
+NUMA node(s):                            2
+--- Which core each allowed CPU belongs to (CPU,CORE,SOCKET,NODE) ---
+34,34,0,0
+35,35,0,0
+36,36,0,0
+37,37,0,0
+38,38,0,0
+39,39,0,0
+40,40,0,0
+53,53,0,0
+54,54,0,0
+55,55,0,0
+56,56,0,0
+57,57,0,0
+58,58,0,0
+59,59,0,0
+60,60,0,0
+61,61,0,0
+290,34,0,0
+291,35,0,0
+292,36,0,0
+293,37,0,0
+294,38,0,0
+295,39,0,0
+296,40,0,0
+309,53,0,0
+310,54,0,0
+311,55,0,0
+312,56,0,0
+313,57,0,0
+314,58,0,0
+315,59,0,0
+316,60,0,0
+317,61,0,0
+==========================================================
+DuckDB version:  1.5.6
+--- Warming the file cache: reading every CSV in data/OSPC_Flight_Data/raw once (not timed in the results) ---
+Cold read: 13.157 GB in 6.4 s (2.053 GB/s)
+Load after warm-up (1/5/15m): 58.60 62.90 64.14
+------------------------------------------------------------------------------------
+Repetition: 1
+duckdb  threads=16  months=132  rep=1  total=45.44s  (read 27.56s, compute 17.74s)  peak 1128.5 MiB
+Repetition: 2
+duckdb  threads=16  months=132  rep=2  total=45.77s  (read 28.10s, compute 17.37s)  peak 1151.2 MiB
+Repetition: 3
+duckdb  threads=16  months=132  rep=3  total=45.30s  (read 27.40s, compute 17.51s)  peak 1198.5 MiB
+Repetition: 4
+duckdb  threads=16  months=132  rep=4  total=44.37s  (read 26.95s, compute 17.00s)  peak 1162.6 MiB
+Repetition: 5
+duckdb  threads=16  months=132  rep=5  total=46.10s  (read 28.36s, compute 17.55s)  peak 1131.6 MiB

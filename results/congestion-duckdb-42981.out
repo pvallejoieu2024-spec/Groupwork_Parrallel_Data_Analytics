@@ -1,0 +1,52 @@
+================ EXPERIMENTAL CONDITIONS ================
+Date:            2026-12-05T20:08:51+01:00
+Node:            haskell
+Job ID:          42981
+CPUs (Slurm):    16
+Memory (Slurm):  8192 MiB
+CPU IDs allowed: 33,62-68,289,318-324
+Load (1/5/15m):  66.69 67.29 63.28
+Git commit:      4b3266c
+Python:          Python 3.12.15
+pandas:          3.0.6
+--- CPU topology (lscpu) ---
+CPU(s):                                  512
+Model name:                              AMD EPYC 9755 128-Core Processor
+Thread(s) per core:                      2
+Core(s) per socket:                      128
+Socket(s):                               2
+CPU(s) scaling MHz:                      59%
+NUMA node(s):                            2
+--- Which core each allowed CPU belongs to (CPU,CORE,SOCKET,NODE) ---
+33,33,0,0
+62,62,0,0
+63,63,0,0
+64,64,0,0
+65,65,0,0
+66,66,0,0
+67,67,0,0
+68,68,0,0
+289,33,0,0
+318,62,0,0
+319,63,0,0
+320,64,0,0
+321,65,0,0
+322,66,0,0
+323,67,0,0
+324,68,0,0
+==========================================================
+DuckDB version:  1.5.6
+--- Warming the file cache: reading every CSV in data/OSPC_Flight_Data/raw once (not timed in the results) ---
+Cold read: 13.157 GB in 6.1 s (2.147 GB/s)
+Load after warm-up (1/5/15m): 66.88 67.32 63.31
+------------------------------------------------------------------------------------
+Repetition: 1
+duckdb  threads= 8  months=132  rep=1  total=48.52s  (read 28.97s, compute 18.96s)  peak 945.6 MiB
+Repetition: 2
+duckdb  threads= 8  months=132  rep=2  total=48.80s  (read 29.20s, compute 19.25s)  peak 951.6 MiB
+Repetition: 3
+duckdb  threads= 8  months=132  rep=3  total=48.17s  (read 28.81s, compute 19.09s)  peak 993.7 MiB
+Repetition: 4
+duckdb  threads= 8  months=132  rep=4  total=49.10s  (read 29.73s, compute 19.14s)  peak 981.0 MiB
+Repetition: 5
+duckdb  threads= 8  months=132  rep=5  total=49.34s  (read 30.09s, compute 19.11s)  peak 973.7 MiB
