@@ -1,0 +1,7 @@
+kind,threads,months,cpus,mem_gb,repetitions,node,job_id,commit,submitted
+duckdb_weak,1,4,2,1,5,haskell,43040,218a2b1,2026-12-05T21:33:24+01:00
+duckdb_weak,2,8,4,2,5,haskell,43041,218a2b1,2026-12-05T21:33:24+01:00
+duckdb_weak,4,16,8,4,5,haskell,43042,218a2b1,2026-12-05T21:33:24+01:00
+duckdb_weak,8,32,16,8,5,haskell,43043,218a2b1,2026-12-05T21:33:24+01:00
+duckdb_weak,16,64,32,16,5,haskell,43044,218a2b1,2026-12-05T21:33:24+01:00
+duckdb_weak,32,128,64,32,5,haskell,43045,218a2b1,2026-12-05T21:33:24+01:00

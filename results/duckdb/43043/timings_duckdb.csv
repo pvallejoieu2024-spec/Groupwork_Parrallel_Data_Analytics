@@ -1,0 +1,6 @@
+version,threads,months,csv_gb,repetition,read_s,compute_s,combine_s,total_s,throughput_gb_s,peak_mem_mib,memory_limit,cpus_available,node,job_id,load_1min_before,load_1min_after,date
+duckdb,8,32,2.86,1,6.903,4.43,0.069,11.434,0.25,832.2,6144MiB,16,haskell,43043,55.28,55.63,2026-12-05T21:36:40
+duckdb,8,32,2.86,2,6.389,4.155,0.033,10.614,0.269,827.4,6144MiB,16,haskell,43043,55.63,54.94,2026-12-05T21:36:51
+duckdb,8,32,2.86,3,6.838,4.513,0.033,11.416,0.251,769.8,6144MiB,16,haskell,43043,54.94,55.47,2026-12-05T21:37:03
+duckdb,8,32,2.86,4,6.904,4.604,0.033,11.591,0.247,830.5,6144MiB,16,haskell,43043,55.47,55.64,2026-12-05T21:37:15
+duckdb,8,32,2.86,5,6.804,4.653,0.034,11.534,0.248,828.7,6144MiB,16,haskell,43043,55.64,56.25,2026-12-05T21:37:27
