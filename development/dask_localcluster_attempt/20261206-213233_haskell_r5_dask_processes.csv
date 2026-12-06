@@ -1,0 +1,2 @@
+kind,workers,months,cpus,mem_gb,repetitions,node,job_id,commit,submitted,scheduler
+dask,32,132,64,32,5,haskell,43378,2fd5b3e,2026-12-06T21:32:34+01:00,processes
