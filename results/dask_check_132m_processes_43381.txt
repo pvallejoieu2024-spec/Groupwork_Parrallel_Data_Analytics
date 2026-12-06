@@ -1,0 +1,8 @@
+Baseline vs Dask DataFrame (slurm, processes workers, 132 whole-month partitions, 768MiB/worker):
+  OK  airport_hour (6449 rows)
+  OK  by_level (6 rows)
+  OK  carrier_level (120 rows)
+  OK  weekday_level (42 rows)
+  OK  correlation (0.042763417816663936)
+Baseline total: 78.616s; Dask total: 42.404s (startup 0.903s; task-graph wall 41.212s)
+PASSED: the Dask DataFrame version matches the baseline.
