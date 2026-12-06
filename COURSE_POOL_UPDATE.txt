@@ -1,0 +1,79 @@
+HISTORICAL PREPARATION NOTES
+Current reproduction instructions and completed results: docs/gabi_verified_work.md
+and results/gabi_20261206/README.md.
+
+GABI'S PROCESS-POOL WEAK-SCALING UPDATE
+
+This update contains ONLY three new project files, this note, and a local
+validation record. It contains no flight data and no cluster measurements.
+Keep the existing project and archived results. Review this update with the
+team and copy the new files into the matching jobs/ and tests/ locations in
+its existing repository. The archive's top folder matches the project name.
+Commit agreed changes in the team's clone so your contribution is traceable.
+Do not overwrite or replace the existing baseline or archived results.
+
+REQUIRED EXISTING FILES AND ENVIRONMENT
+The new driver reuses baseline_congestion2.py, parallel_pool.py,
+course_dask_benchmark.py, dask_congestion.py and parquet_benchmark.py from the
+previous project/course update. That helper import also requires Dask and
+PyArrow. Use the course Python environment with numpy, pandas, pyarrow, dask,
+distributed, matplotlib and threadpoolctl. threadpoolctl is required and is
+already installed in the cluster environment used for the successful course
+Dask runs. This ZIP does not modify a shared environment or requirements file.
+
+1. SMALL CORRECTNESS CHECK, IN THE PROJECT'S JUPYTERLAB TERMINAL
+
+export PATH=/data/software/envs/ospc/bin:$PATH
+export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 NUMEXPR_NUM_THREADS=1
+python -m pytest tests/test_course_pool.py -q
+
+The tests use six hand-made flights. They are small functionality checks,
+not performance evidence. Local macOS validation passed nine tests, a separate
+standalone CLI check, Python compilation and shell syntax checks. Actual Linux
+worker pinning must still be verified by the batch pilot below.
+
+2. SUBMIT ONE SMALL BATCH PILOT AFTER COORDINATING WITH THE TEAM
+These commands submit actual jobs; they were NOT run to create this update.
+Check squeue --me and the team's current experiments before submitting.
+
+WORKERS_LIST="1 2" MONTHS_PER_WORKER=1 sbatch --cpus-per-task=4 --mem=2G --time=00:20:00 jobs/course_pool_job.sh
+
+The pilot tests one and two worker processes on one and two months, with five
+repetitions. Slurm starts one Python task on haskell. Four logical CPUs expose
+two physical cores. The worker initializer assigns each process a different
+physical-core CPU, and records the actual CPU masks in worker_placements.jsonl.
+The main process widens its mask after each one-core baseline before spawning
+workers. Native BLAS/OpenMP and Arrow pools are limited to one.
+
+Use the actual job ID printed by sbatch to inspect the queue, accounting and
+results. Require COMPLETED with exit code 0:0, PASS records for every requested
+configuration, and the expected worker placements before the full sweep.
+
+3. FULL WEAK-SCALING SWEEP, ONLY AFTER THE PILOT SUCCEEDS
+
+sbatch jobs/course_pool_job.sh
+
+Defaults: one batch job on haskell, one Slurm task, fixed 64 logical CPUs and
+32 GiB, workers 1/2/4/8/16/32, four months per worker (4/8/16/32/64/128 months),
+five repetitions. All counts run in the same allocation. This is a new series,
+not the older submit_pool_scaling.sh chain. It checks every result against the
+shared sequential baseline. It also measures sequential references at every
+input size, so allow time for 30 baseline and 30 pool runs.
+
+OUTPUTS
+results/course_pool/<ACTUAL_JOB_ID>/ contains conditions.json, timings.csv,
+worker_placements.jsonl, summary.csv, summary.json, scaling.png, and analytical
+result tables. The raw timing file is one row per completed run. The summary
+reports median/min/max, weak efficiency T(1)/T(W), bytes per worker and allocated
+Slurm CPU-hours. Four months per worker does not promise identical bytes per
+worker. Worker read/compute times are sums; work_s and total_s are wall times.
+Pool startup includes spawn, imports, initialisation and all-worker readiness;
+shutdown, combination and writing are reported separately.
+
+INTERPRETATION LIMITS
+The explicit process start method is spawn. The archived original Linux pool
+may use fork; their startup costs are different. Do not merge old timings into
+this fixed-allocation sweep or silently compare unlike resource conditions.
+The local validation JSON is not a cluster benchmark, and macOS checks do not
+prove Linux affinity. Do not claim pool weak-scaling results until the batch
+sweep completes successfully and its actual CSV files have been inspected.
