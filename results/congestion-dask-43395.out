@@ -1,0 +1,69 @@
+================ EXPERIMENTAL CONDITIONS ================
+Date:            2026-12-06T22:55:01+01:00
+Node:            haskell
+Job ID:          43395
+CPUs (Slurm):    32
+Memory (Slurm):  16384 MiB
+CPU IDs allowed: 24,27-41,280,283-297
+Load (1/5/15m):  11.19 10.63 10.23
+Git commit:      a15f421
+Python:          Python 3.12.15
+pandas:          3.0.6
+--- CPU topology (lscpu) ---
+CPU(s):                                  512
+Model name:                              AMD EPYC 9755 128-Core Processor
+Thread(s) per core:                      2
+Core(s) per socket:                      128
+Socket(s):                               2
+CPU(s) scaling MHz:                      53%
+NUMA node(s):                            2
+--- Which core each allowed CPU belongs to (CPU,CORE,SOCKET,NODE) ---
+24,24,0,0
+27,27,0,0
+28,28,0,0
+29,29,0,0
+30,30,0,0
+31,31,0,0
+32,32,0,0
+33,33,0,0
+34,34,0,0
+35,35,0,0
+36,36,0,0
+37,37,0,0
+38,38,0,0
+39,39,0,0
+40,40,0,0
+41,41,0,0
+280,24,0,0
+283,27,0,0
+284,28,0,0
+285,29,0,0
+286,30,0,0
+287,31,0,0
+288,32,0,0
+289,33,0,0
+290,34,0,0
+291,35,0,0
+292,36,0,0
+293,37,0,0
+294,38,0,0
+295,39,0,0
+296,40,0,0
+297,41,0,0
+==========================================================
+Dask version:    2026.8.0
+Scheduler:       threads
+--- Warming the file cache: reading every CSV in data/OSPC_Flight_Data/raw once (not timed in the results) ---
+Cold read: 13.157 GB in 2.2 s (5.885 GB/s)
+Load after warm-up (1/5/15m): 10.85 10.57 10.22
+------------------------------------------------------------------------------------
+Repetition: 1
+dask  context=slurm  workers=16  months=132  rep=1  total=34.466s  startup=0.000s  parallel_wall=34.322s  write=0.070s
+Repetition: 2
+dask  context=slurm  workers=16  months=132  rep=2  total=33.774s  startup=0.000s  parallel_wall=33.625s  write=0.053s
+Repetition: 3
+dask  context=slurm  workers=16  months=132  rep=3  total=34.002s  startup=0.000s  parallel_wall=33.850s  write=0.054s
+Repetition: 4
+dask  context=slurm  workers=16  months=132  rep=4  total=34.236s  startup=0.000s  parallel_wall=34.083s  write=0.057s
+Repetition: 5
+dask  context=slurm  workers=16  months=132  rep=5  total=34.134s  startup=0.000s  parallel_wall=33.982s  write=0.060s

@@ -1,0 +1,8 @@
+kind,workers,months,cpus,mem_gb,repetitions,node,job_id,commit,submitted,scheduler
+dask_check,2,132,4,3,5,haskell,43390,a15f421,2026-12-06T22:33:52+01:00,threads
+dask,1,132,2,1,5,haskell,43391,a15f421,2026-12-06T22:33:52+01:00,threads
+dask,2,132,4,2,5,haskell,43392,a15f421,2026-12-06T22:33:52+01:00,threads
+dask,4,132,8,4,5,haskell,43393,a15f421,2026-12-06T22:33:52+01:00,threads
+dask,8,132,16,8,5,haskell,43394,a15f421,2026-12-06T22:33:52+01:00,threads
+dask,16,132,32,16,5,haskell,43395,a15f421,2026-12-06T22:33:52+01:00,threads
+dask,32,132,64,32,5,haskell,43396,a15f421,2026-12-06T22:33:52+01:00,threads
