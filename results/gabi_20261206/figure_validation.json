@@ -1,0 +1,43 @@
+{
+  "status": "PASS",
+  "date": "2026-12-06",
+  "source": "Received raw university-cluster CSV/JSON/log evidence",
+  "aggregate_rows": 21,
+  "raw_rows": {
+    "strong": 35,
+    "dask_weak": 60,
+    "pool_weak": 60,
+    "formats": 10
+  },
+  "raw_rows_total": 165,
+  "checks": {
+    "raw_correctness": "PASS for all 165 timing rows",
+    "five_repetitions_per_group": "PASS for all 33 groups",
+    "saved_csv_json_summaries_recomputed": "PASS for all numeric fields",
+    "terminal_paste_values_cross_checked": "PASS for all 21 plotted aggregates",
+    "median_within_observed_min_max": "PASS for all 21 plotted rows",
+    "speedups_and_weak_efficiencies_recomputed": "PASS",
+    "parquet_conversion_manifest": "PASS: 132 files, byte totals and 14 columns",
+    "parquet_pair_order": "PASS: CSV-first and Parquet-first alternate over five pairs",
+    "parquet_break_even_recomputed": "PASS: 3 analyses",
+    "node_and_allocations": "PASS: haskell, fixed 64 CPU/32 GiB scaling; 2 CPU/1 GiB formats",
+    "native_arrow_thread_limits": "PASS: recorded pools limited to one",
+    "pool_worker_placements": "PASS: 30 runs, 315 worker initializations, distinct assigned CPUs and recorded single-CPU affinity",
+    "visual_inspection": "PASS: all three rendered figures inspected; recomputed plotted values equal previously inspected values",
+    "no_confidence_intervals": true,
+    "no_fabricated_individual_runs": true,
+    "storage_projection_disclosed": true,
+    "separate_weak_jobs_disclosed": true,
+    "pool_one_process_maximum_retained": true
+  },
+  "figures": [
+    "dask_strong_scaling.png",
+    "weak_scaling_comparison.png",
+    "parquet_benchmark.png"
+  ],
+  "source_evidence_files": 24,
+  "limits": [
+    "Timing correctness labels record the cluster's executed equivalence checks; the original analytical tables and 13-GB input data are not included in this compact evidence bundle.",
+    "Raw timing receipt does not establish a Git commit or satisfy the separate fresh-clone requirement."
+  ]
+}

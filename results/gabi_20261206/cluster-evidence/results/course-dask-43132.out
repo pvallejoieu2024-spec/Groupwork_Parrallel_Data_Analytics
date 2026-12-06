@@ -1,0 +1,146 @@
+================ EXPERIMENTAL CONDITIONS ================
+Date:            2026-12-06T10:25:00+01:00
+Node:            haskell
+Job ID:          43132
+CPUs (Slurm):    64
+Memory (Slurm):  32768 MiB
+CPU IDs allowed: 14,19-23,25-28,30-40,53-60,77-79,270,275-279,281-284,286-296,309-316,333-335
+Load (1/5/15m):  53.39 53.22 53.85
+Git commit:      unknown
+Python:          Python 3.12.15
+pandas:          3.0.6
+--- CPU topology (lscpu) ---
+CPU(s):                                  512
+Model name:                              AMD EPYC 9755 128-Core Processor
+Thread(s) per core:                      2
+Core(s) per socket:                      128
+Socket(s):                               2
+CPU(s) scaling MHz:                      57%
+NUMA node(s):                            2
+--- Which core each allowed CPU belongs to (CPU,CORE,SOCKET,NODE) ---
+14,14,0,0
+19,19,0,0
+20,20,0,0
+21,21,0,0
+22,22,0,0
+23,23,0,0
+25,25,0,0
+26,26,0,0
+27,27,0,0
+28,28,0,0
+30,30,0,0
+31,31,0,0
+32,32,0,0
+33,33,0,0
+34,34,0,0
+35,35,0,0
+36,36,0,0
+37,37,0,0
+38,38,0,0
+39,39,0,0
+40,40,0,0
+53,53,0,0
+54,54,0,0
+55,55,0,0
+56,56,0,0
+57,57,0,0
+58,58,0,0
+59,59,0,0
+60,60,0,0
+77,77,0,0
+78,78,0,0
+79,79,0,0
+270,14,0,0
+275,19,0,0
+276,20,0,0
+277,21,0,0
+278,22,0,0
+279,23,0,0
+281,25,0,0
+282,26,0,0
+283,27,0,0
+284,28,0,0
+286,30,0,0
+287,31,0,0
+288,32,0,0
+289,33,0,0
+290,34,0,0
+291,35,0,0
+292,36,0,0
+293,37,0,0
+294,38,0,0
+295,39,0,0
+296,40,0,0
+309,53,0,0
+310,54,0,0
+311,55,0,0
+312,56,0,0
+313,57,0,0
+314,58,0,0
+315,59,0,0
+316,60,0,0
+333,77,0,0
+334,78,0,0
+335,79,0,0
+==========================================================
+baseline W=1 months=4 rep=1 time=3.560s PASS
+baseline W=1 months=4 rep=2 time=3.439s PASS
+baseline W=1 months=4 rep=3 time=3.125s PASS
+baseline W=1 months=4 rep=4 time=3.173s PASS
+baseline W=1 months=4 rep=5 time=3.378s PASS
+baseline W=1 months=8 rep=1 time=6.252s PASS
+baseline W=1 months=8 rep=2 time=6.184s PASS
+baseline W=1 months=8 rep=3 time=5.815s PASS
+baseline W=1 months=8 rep=4 time=5.532s PASS
+baseline W=1 months=8 rep=5 time=5.937s PASS
+baseline W=1 months=16 rep=1 time=11.081s PASS
+baseline W=1 months=16 rep=2 time=11.619s PASS
+baseline W=1 months=16 rep=3 time=12.800s PASS
+baseline W=1 months=16 rep=4 time=11.771s PASS
+baseline W=1 months=16 rep=5 time=11.766s PASS
+baseline W=1 months=32 rep=1 time=25.149s PASS
+baseline W=1 months=32 rep=2 time=25.117s PASS
+baseline W=1 months=32 rep=3 time=23.784s PASS
+baseline W=1 months=32 rep=4 time=25.452s PASS
+baseline W=1 months=32 rep=5 time=26.892s PASS
+baseline W=1 months=64 rep=1 time=58.882s PASS
+baseline W=1 months=64 rep=2 time=53.075s PASS
+baseline W=1 months=64 rep=3 time=50.786s PASS
+baseline W=1 months=64 rep=4 time=54.240s PASS
+baseline W=1 months=64 rep=5 time=54.167s PASS
+baseline W=1 months=128 rep=1 time=100.397s PASS
+baseline W=1 months=128 rep=2 time=98.838s PASS
+baseline W=1 months=128 rep=3 time=101.080s PASS
+baseline W=1 months=128 rep=4 time=100.557s PASS
+baseline W=1 months=128 rep=5 time=100.772s PASS
+dask_threads W=1 months=4 rep=1 time=3.226s PASS
+dask_threads W=2 months=8 rep=1 time=4.216s PASS
+dask_threads W=4 months=16 rep=1 time=5.224s PASS
+dask_threads W=8 months=32 rep=1 time=8.131s PASS
+dask_threads W=16 months=64 rep=1 time=17.761s PASS
+dask_threads W=32 months=128 rep=1 time=38.140s PASS
+dask_threads W=32 months=128 rep=2 time=38.230s PASS
+dask_threads W=16 months=64 rep=2 time=18.615s PASS
+dask_threads W=8 months=32 rep=2 time=7.599s PASS
+dask_threads W=4 months=16 rep=2 time=4.505s PASS
+dask_threads W=2 months=8 rep=2 time=4.308s PASS
+dask_threads W=1 months=4 rep=2 time=2.293s PASS
+dask_threads W=1 months=4 rep=3 time=3.128s PASS
+dask_threads W=2 months=8 rep=3 time=4.658s PASS
+dask_threads W=4 months=16 rep=3 time=4.444s PASS
+dask_threads W=8 months=32 rep=3 time=7.967s PASS
+dask_threads W=16 months=64 rep=3 time=17.841s PASS
+dask_threads W=32 months=128 rep=3 time=38.374s PASS
+dask_threads W=32 months=128 rep=4 time=39.078s PASS
+dask_threads W=16 months=64 rep=4 time=17.764s PASS
+dask_threads W=8 months=32 rep=4 time=7.806s PASS
+dask_threads W=4 months=16 rep=4 time=5.116s PASS
+dask_threads W=2 months=8 rep=4 time=4.318s PASS
+dask_threads W=1 months=4 rep=4 time=3.483s PASS
+dask_threads W=1 months=4 rep=5 time=2.380s PASS
+dask_threads W=2 months=8 rep=5 time=3.754s PASS
+dask_threads W=4 months=16 rep=5 time=4.933s PASS
+dask_threads W=8 months=32 rep=5 time=8.392s PASS
+dask_threads W=16 months=64 rep=5 time=18.865s PASS
+dask_threads W=32 months=128 rep=5 time=40.083s PASS
+Completed sweep: results/course_dask/43132

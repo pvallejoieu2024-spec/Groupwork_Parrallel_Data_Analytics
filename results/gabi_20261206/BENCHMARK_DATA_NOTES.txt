@@ -1,0 +1,79 @@
+BENCHMARK FIGURES AND AGGREGATE RESULTS
+Prepared 6 December 2026
+
+Source
+The inputs are the received raw timing CSVs, saved summary CSV/JSON files,
+conditions, conversion manifest, worker-placement records and job logs from
+completed university-cluster jobs 43119, 43132, 43153 and 43186. The 24-file
+evidence bundle is under cluster-evidence/results. It contains 165 actual
+timing rows: 35 strong-scaling rows, 60 Dask weak-scaling rows, 60 process-pool
+weak-scaling rows and 10 paired-format rows. Every row reports correctness
+PASS, and every configuration has five distinct repetitions. No individual
+runs have been reconstructed, imputed or invented.
+
+benchmark_aggregates.csv and benchmark_aggregates.json contain 21 aggregate
+rows: seven strong-scaling rows (including the same-job sequential reference),
+six Dask weak-scaling rows, six process-pool weak-scaling rows and two paired
+format rows. Each row reports the supplied median and observed minimum and
+maximum independently recomputed from the raw timing rows. Every numeric
+field in the saved course summary CSV/JSON files, including quartiles and
+derived metrics, agrees with recomputation. All 21 plotted aggregates also
+agree with Gabi's earlier terminal pastes. Conversion was measured once and
+is stored separately in the JSON's parquet_conversion object.
+
+Received conditions verify haskell, the fixed allocations and one-thread
+native/Arrow limits for the scaling runs. All 30 pool placement records
+(315 worker initializations) have distinct assigned core representatives,
+the recorded single-CPU affinity and native pools limited to one. The JSON
+records SHA-256 checksums of all 24 received evidence files.
+
+Figures
+dask_strong_scaling.png: fixed 132-month workload. Runtime extrema are shown.
+Speedup is shown against both the same-job sequential median and Dask's own
+one-thread median. The speedup bars use a fixed sequential-median reference
+divided by runtime extrema; they are not confidence intervals.
+
+weak_scaling_comparison.png: four months per parallel unit, from four to 128
+months. Dask threads and spawned pool processes were measured in separate
+jobs, not as a paired method comparison. Both used one fixed 64-logical-CPU,
+32-GiB allocation. Runtime bars show all observed extrema. The 11.931-second
+one-process observation is retained. Its recorded startup took 9.353 seconds,
+versus 0.937-0.983 seconds in the other one-process repetitions. This identifies
+the slow recorded stage; the underlying cause of slow startup is not established.
+
+parquet_benchmark.png: five paired sequential CSV/Parquet comparisons in the
+same two-logical-CPU, 1-GiB job. The cumulative-cost curves use measured
+medians plus the one-time conversion cost; they are estimates rather than
+additional timed multi-analysis runs.
+
+Interpretation limits
+- Four monthly files per unit is approximate weak scaling. Reported source
+  CSV GB per unit increases from 0.354 to 0.39740625, approximately 12.26%.
+- The Parquet files contain 14 analysis columns; source CSVs have 36 columns.
+  The storage change includes column selection and compression.
+- Pre-reading does not demonstrate a cold cache or guarantee resident cache.
+- New 32-GiB scaling allocations can hold the approximately 13.157-GB source
+  dataset. They must not be described as having less RAM than that dataset.
+- The new pool sweep uses explicit spawn startup, including imports and
+  initialization. It is separate from the older archived fork-based pool.
+- The required Git commit/fresh-clone verification is not established by
+  these aggregate outputs. The Parquet summary reports archive_snapshot_no_git.
+
+Phase timing
+phase_comparisons.json contains independently recomputed phase medians and
+the five one-process pool startup records. Parallel read_s and compute_s are
+sums of task elapsed times, not wall stages or CPU seconds. Sequential read_s
+includes parsing and type conversion; it is not pure disk I/O. Each phase
+median is calculated independently, so their sum need not equal median total.
+
+Reproduction
+From the repository root, with the dependencies in requirements-catchup.txt
+available in your selected Python environment, run:
+python results/gabi_20261206/build_benchmark_figures.py
+
+The builder loads raw inputs from its relative cluster-evidence/results
+folder, validates the stored summaries and earlier terminal values, writes
+the aggregate CSV/JSON, phase evidence and validation record, and regenerates
+all three PNGs. It submits no cluster jobs and fabricates no raw per-run data.
+The compact evidence bundle omits original analytical result tables and raw
+flight CSVs; PASS labels document the equivalence checks executed on the cluster.

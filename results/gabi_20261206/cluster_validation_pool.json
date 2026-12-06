@@ -1,0 +1,440 @@
+{
+  "status": "PASS",
+  "pool_job_id": "43186",
+  "pool_completeness": {
+    "raw_rows": 60,
+    "baseline_rows": 30,
+    "pool_rows": 30,
+    "expected_configurations": 6,
+    "repetitions_each": 5,
+    "all_correctness_pass": true
+  },
+  "worker_affinity": {
+    "runs_checked": 30,
+    "startup_worker_records_checked": 315,
+    "globally_distinct_observed_pids": 315,
+    "every_run_unique_pids": true,
+    "every_worker_one_assigned_cpu": true,
+    "every_run_distinct_physical_cores_verified_against_log_topology": true,
+    "all_native_and_arrow_limits_one": true,
+    "all_started_workers_processed_data": true,
+    "source_rechecks_affinity_on_each_month_result": true,
+    "per_month_affinity_records_retained": false
+  },
+  "source_hash_comparison": [
+    {
+      "file": "course_pool_benchmark.py",
+      "recorded_sha256": "872294246aee02c416547e5633f04e17f69e367d22d8865c0fd950e7b4217d87",
+      "local_sha256": "872294246aee02c416547e5633f04e17f69e367d22d8865c0fd950e7b4217d87",
+      "matches": true
+    },
+    {
+      "file": "baseline_congestion2.py",
+      "recorded_sha256": "053bc4b8f95372171536ec1b640207eb51ac988fcd98a0f04199c304dd2bf706",
+      "local_sha256": "053bc4b8f95372171536ec1b640207eb51ac988fcd98a0f04199c304dd2bf706",
+      "matches": true
+    },
+    {
+      "file": "parallel_pool.py",
+      "recorded_sha256": "b72f2f873acc4db85796d3fd4105d39a34830bf97cc6de2414c8ddfc7b7b71a9",
+      "local_sha256": "b72f2f873acc4db85796d3fd4105d39a34830bf97cc6de2414c8ddfc7b7b71a9",
+      "matches": true
+    },
+    {
+      "file": "course_dask_benchmark.py",
+      "recorded_sha256": "8dcf8b5702cd2aed15a91d5efd4b2a724a1d406f8c22b3953277742e235f8cdb",
+      "local_sha256": "8dcf8b5702cd2aed15a91d5efd4b2a724a1d406f8c22b3953277742e235f8cdb",
+      "matches": true
+    },
+    {
+      "file": "parquet_benchmark.py",
+      "recorded_sha256": "5c1318e893e2a0510da1e42131fef31c2a8c6c2ffeece46752a3aed1aabc5e52",
+      "local_sha256": "5c1318e893e2a0510da1e42131fef31c2a8c6c2ffeece46752a3aed1aabc5e52",
+      "matches": true
+    }
+  ],
+  "first_one_worker_outlier": {
+    "first_repetition": {
+      "read_s": 1.3594099469482899,
+      "compute_s": 1.0090352315455675,
+      "pool_start_s": 9.353361809626222,
+      "work_s": 2.377971064299345,
+      "shutdown_s": 0.18119265511631966,
+      "combine_s": 0.01849512942135334,
+      "total_s": 11.931031493470073
+    },
+    "other_four_repetitions_phase_medians": {
+      "read_s": 1.3727817283943295,
+      "compute_s": 1.4305837405845523,
+      "pool_start_s": 0.9443448204547167,
+      "work_s": 2.8144985986873507,
+      "shutdown_s": 0.1743255234323442,
+      "combine_s": 0.018609686754643917,
+      "total_s": 3.965021860320121
+    },
+    "first_startup_fraction_of_total": 0.7839524868193815,
+    "first_startup_vs_other_median_ratio": 9.904604342640894,
+    "total_median_all_five": 3.9909694883972406,
+    "interpretation": "The outlier is in measured spawn/import/init/readiness startup, not monthly CSV reading. Exact startup subcomponent is not separately profiled; retain all five runs."
+  },
+  "pool_phase_medians_by_workers": [
+    {
+      "workers": 1,
+      "months": 4,
+      "runs": 5,
+      "read_s_median": 1.3721489701420069,
+      "compute_s_median": 1.3831647634506226,
+      "pool_start_s_median": 0.9467557994648814,
+      "work_s_median": 2.764724086970091,
+      "shutdown_s_median": 0.17542898003011942,
+      "combine_s_median": 0.018558885902166367,
+      "total_s_median": 3.9909694883972406,
+      "total_s_min": 3.463904003612697,
+      "total_s_max": 11.931031493470073
+    },
+    {
+      "workers": 2,
+      "months": 8,
+      "runs": 5,
+      "read_s_median": 3.073752070777118,
+      "compute_s_median": 2.549126947298646,
+      "pool_start_s_median": 0.9782628174871206,
+      "work_s_median": 2.9332627542316914,
+      "shutdown_s_median": 0.248899239115417,
+      "combine_s_median": 0.02291510347276926,
+      "total_s_median": 4.19862512499094,
+      "total_s_min": 4.040282561443746,
+      "total_s_max": 4.777300359681249
+    },
+    {
+      "workers": 4,
+      "months": 16,
+      "runs": 5,
+      "read_s_median": 7.379619129933417,
+      "compute_s_median": 6.484501590020955,
+      "pool_start_s_median": 1.021023966372013,
+      "work_s_median": 3.7360143549740314,
+      "shutdown_s_median": 0.35380822978913784,
+      "combine_s_median": 0.03170482348650694,
+      "total_s_median": 5.149504135362804,
+      "total_s_min": 5.013799398206174,
+      "total_s_max": 5.524079660885036
+    },
+    {
+      "workers": 8,
+      "months": 32,
+      "runs": 5,
+      "read_s_median": 23.135785311460495,
+      "compute_s_median": 22.60169818531722,
+      "pool_start_s_median": 1.1248286105692387,
+      "work_s_median": 6.019312247633934,
+      "shutdown_s_median": 0.4707118645310402,
+      "combine_s_median": 0.05209804978221655,
+      "total_s_median": 7.633752700872719,
+      "total_s_min": 7.477299368940294,
+      "total_s_max": 7.880363220348954
+    },
+    {
+      "workers": 16,
+      "months": 64,
+      "runs": 5,
+      "read_s_median": 39.97805277071893,
+      "compute_s_median": 41.55507862754166,
+      "pool_start_s_median": 1.2994595039635897,
+      "work_s_median": 5.723912506364286,
+      "shutdown_s_median": 0.6218982627615333,
+      "combine_s_median": 0.08291100896894932,
+      "total_s_median": 7.7444448517635465,
+      "total_s_min": 7.43238375056535,
+      "total_s_max": 8.252887079492211
+    },
+    {
+      "workers": 32,
+      "months": 128,
+      "runs": 5,
+      "read_s_median": 111.0397082278505,
+      "compute_s_median": 134.85629192739725,
+      "pool_start_s_median": 1.492102331481874,
+      "work_s_median": 8.502103326842189,
+      "shutdown_s_median": 0.7850082227960229,
+      "combine_s_median": 0.15001458209007978,
+      "total_s_median": 10.834665313363075,
+      "total_s_min": 10.499240018427372,
+      "total_s_max": 11.199477765709162
+    }
+  ],
+  "accounting": [
+    {
+      "job_id": "43119",
+      "state": "COMPLETED",
+      "exit_code": "0:0",
+      "elapsed": "00:34:30",
+      "allocated_cpus": 64,
+      "node": "haskell"
+    },
+    {
+      "job_id": "43119.batch",
+      "state": "COMPLETED",
+      "exit_code": "0:0",
+      "elapsed": "00:34:30",
+      "allocated_cpus": 64,
+      "node": "haskell",
+      "max_rss_recorded": "5494932K",
+      "max_rss_mib": 5366.14453125,
+      "max_rss_gib": 5.240375518798828
+    },
+    {
+      "job_id": "43132",
+      "state": "COMPLETED",
+      "exit_code": "0:0",
+      "elapsed": "00:23:40",
+      "allocated_cpus": 64,
+      "node": "haskell"
+    },
+    {
+      "job_id": "43132.batch",
+      "state": "COMPLETED",
+      "exit_code": "0:0",
+      "elapsed": "00:23:40",
+      "allocated_cpus": 64,
+      "node": "haskell",
+      "max_rss_recorded": "4946272K",
+      "max_rss_mib": 4830.34375,
+      "max_rss_gib": 4.717132568359375
+    },
+    {
+      "job_id": "43153",
+      "state": "COMPLETED",
+      "exit_code": "0:0",
+      "elapsed": "00:13:18",
+      "allocated_cpus": 2,
+      "node": "haskell"
+    },
+    {
+      "job_id": "43153.batch",
+      "state": "COMPLETED",
+      "exit_code": "0:0",
+      "elapsed": "00:13:18",
+      "allocated_cpus": 2,
+      "node": "haskell",
+      "max_rss_recorded": "545820K",
+      "max_rss_mib": 533.02734375,
+      "max_rss_gib": 0.5205345153808594
+    },
+    {
+      "job_id": "43186",
+      "state": "COMPLETED",
+      "exit_code": "0:0",
+      "elapsed": "00:18:46",
+      "allocated_cpus": 64,
+      "node": "haskell"
+    },
+    {
+      "job_id": "43186.batch",
+      "state": "COMPLETED",
+      "exit_code": "0:0",
+      "elapsed": "00:18:46",
+      "allocated_cpus": 64,
+      "node": "haskell",
+      "max_rss_recorded": "13865536K",
+      "max_rss_mib": 13540.5625,
+      "max_rss_gib": 13.22320556640625
+    }
+  ],
+  "job_metadata": [
+    {
+      "job_id": "43119",
+      "scope": "batch",
+      "node": "haskell",
+      "allocated_cpus": 64,
+      "allocated_memory_mib": 32768,
+      "git_commit": "archive-snapshot",
+      "source_hash_matches": {
+        "course_dask_benchmark.py": true,
+        "baseline_congestion2.py": true,
+        "dask_congestion.py": true,
+        "parquet_benchmark.py": true
+      },
+      "native_env": {
+        "OMP_NUM_THREADS": "1",
+        "OPENBLAS_NUM_THREADS": "1",
+        "MKL_NUM_THREADS": "1",
+        "NUMEXPR_NUM_THREADS": "1"
+      },
+      "native_pools": [
+        {
+          "user_api": "blas",
+          "internal_api": "openblas",
+          "num_threads": 1,
+          "prefix": "libopenblas",
+          "filepath": "/data/software/envs/ospc/lib/libopenblasp-r0.3.34.so",
+          "version": "0.3.34",
+          "threading_layer": "pthreads",
+          "architecture": "Cooperlake"
+        }
+      ],
+      "arrow_cpu_threads": 1,
+      "arrow_io_threads": 1,
+      "raw_rows": 35,
+      "all_correctness_pass": true,
+      "load_1min_min": 49.01708984375,
+      "load_1min_median": 52.640625,
+      "load_1min_max": 55.3857421875,
+      "raw_run_dates_min": "2026-12-06T09:27:59",
+      "raw_run_dates_max": "2026-12-06T10:00:20",
+      "log_completed_marker": true
+    },
+    {
+      "job_id": "43132",
+      "scope": "batch",
+      "node": "haskell",
+      "allocated_cpus": 64,
+      "allocated_memory_mib": 32768,
+      "git_commit": "archive-snapshot",
+      "source_hash_matches": {
+        "course_dask_benchmark.py": true,
+        "baseline_congestion2.py": true,
+        "dask_congestion.py": true,
+        "parquet_benchmark.py": true
+      },
+      "native_env": {
+        "OMP_NUM_THREADS": "1",
+        "OPENBLAS_NUM_THREADS": "1",
+        "MKL_NUM_THREADS": "1",
+        "NUMEXPR_NUM_THREADS": "1"
+      },
+      "native_pools": [
+        {
+          "user_api": "blas",
+          "internal_api": "openblas",
+          "num_threads": 1,
+          "prefix": "libopenblas",
+          "filepath": "/data/software/envs/ospc/lib/libopenblasp-r0.3.34.so",
+          "version": "0.3.34",
+          "threading_layer": "pthreads",
+          "architecture": "Cooperlake"
+        }
+      ],
+      "arrow_cpu_threads": 1,
+      "arrow_io_threads": 1,
+      "raw_rows": 60,
+      "all_correctness_pass": true,
+      "load_1min_min": 37.6318359375,
+      "load_1min_median": 53.2763671875,
+      "load_1min_max": 105.7265625,
+      "raw_run_dates_min": "2026-12-06T10:25:20",
+      "raw_run_dates_max": "2026-12-06T10:48:31",
+      "log_completed_marker": true
+    },
+    {
+      "job_id": "43186",
+      "scope": "batch",
+      "node": "haskell",
+      "allocated_cpus": 64,
+      "allocated_memory_mib": 32768,
+      "git_commit": "archive-snapshot",
+      "source_hash_matches": {
+        "course_pool_benchmark.py": true,
+        "baseline_congestion2.py": true,
+        "parallel_pool.py": true,
+        "course_dask_benchmark.py": true,
+        "parquet_benchmark.py": true
+      },
+      "native_env": {
+        "OMP_NUM_THREADS": "1",
+        "OPENBLAS_NUM_THREADS": "1",
+        "MKL_NUM_THREADS": "1",
+        "NUMEXPR_NUM_THREADS": "1"
+      },
+      "native_pools": [
+        {
+          "user_api": "blas",
+          "internal_api": "openblas",
+          "num_threads": 1,
+          "prefix": "libopenblas",
+          "filepath": "/data/software/envs/ospc/lib/libopenblasp-r0.3.34.so",
+          "version": "0.3.34",
+          "threading_layer": "pthreads",
+          "architecture": "Cooperlake"
+        }
+      ],
+      "arrow_cpu_threads": 1,
+      "arrow_io_threads": 1,
+      "raw_rows": 60,
+      "all_correctness_pass": true,
+      "load_1min_min": 8.27783203125,
+      "load_1min_median": 34.91650390625,
+      "load_1min_max": 43.69677734375,
+      "raw_run_dates_min": "2026-12-06T12:10:39",
+      "raw_run_dates_max": "2026-12-06T12:29:13",
+      "log_completed_marker": true
+    },
+    {
+      "job_id": "43153",
+      "node": "haskell",
+      "allocated_cpus": 2,
+      "allocated_memory_mib": 1024,
+      "git_commit": "archive_snapshot_no_git",
+      "source_hash_matches": {
+        "baseline_congestion2.py": true,
+        "parquet_benchmark.py": true
+      },
+      "raw_rows": 10,
+      "load_1min_min": 67.7109375,
+      "load_1min_median": 107.30322265625,
+      "load_1min_max": 116.396484375
+    }
+  ],
+  "limits": [
+    "All Git metadata is unknown/archive-snapshot; source hashes match local supplied code but do not establish an individual Git commit.",
+    "The compact evidence omits analytical output tables; PASS is corroborated by raw records, logs and matching automated-comparison source, not a fresh independent replay of full output tables.",
+    "Worker placement is persisted at startup. Each monthly result affinity is checked in matching source, but per-month placement records themselves are not retained.",
+    "Read/compute are sums over workers; startup/work/shutdown/combine/total are wall-time stages.",
+    "Node-wide load differs substantially across experiment times; cross-method differences are descriptive, not isolated causal effects.",
+    "Memory values below are sacct batch-step MaxRSS; parent-job rows have no MaxRSS. Per-process lifetime high-water marks must not be summed or treated as complete simultaneous-job memory.",
+    "Fixed 32GiB scaling allocations do not independently establish a larger-than-job-RAM workload; separate 1GiB baseline/Parquet measurements provide that context.",
+    "The accounting extract lacks TotalCPU/UserCPU/SystemCPU, so it cannot establish CPU-utilization efficiency or isolate CPU work from waiting. pandas read_s includes parsing and cannot alone prove disk I/O limitation.",
+    "Launcher shell scripts and requirements are not part of conditions.json source hashes; actual resource allocations are corroborated separately by logs and sacct."
+  ],
+  "matched_source_check_lines": {
+    "course_pool_benchmark.py": {
+      "worker_native_and_arrow_limits": [
+        42,
+        43,
+        44,
+        45
+      ],
+      "worker_initializer_sets_assigned_cpu": [
+        58
+      ],
+      "startup_wait_and_unique_placement_validation": [
+        150,
+        151
+      ],
+      "startup_timer_stops_after_all_workers_ready": [
+        155
+      ],
+      "every_month_result_affinity_rechecked": [
+        164
+      ],
+      "coordinator_affinity_expanded_before_pool": [
+        299
+      ],
+      "exact_tolerance_result_equivalence": [
+        308
+      ]
+    }
+  },
+  "missing_accounting_fields": [
+    "User",
+    "Partition",
+    "ReqMem",
+    "Submit",
+    "Start",
+    "End",
+    "TotalCPU",
+    "UserCPU",
+    "SystemCPU"
+  ],
+  "suggested_optional_readonly_accounting_query": "sacct -j 43119,43132,43153,43186 --format=JobID,User,Partition,State,ExitCode,AllocCPUS,ReqMem,Elapsed,TotalCPU,UserCPU,SystemCPU,MaxRSS,NodeList -P"
+}

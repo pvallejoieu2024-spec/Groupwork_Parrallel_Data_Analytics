@@ -1,0 +1,77 @@
+GABI - VERIFIED CLUSTER RESULTS, 6 DECEMBER 2026
+
+START WITH Gabi_Verified_Results.pdf (3 pages).
+The 661-word report contribution is for integration into the group report,
+not the complete team report. The editable text is included separately.
+
+COMPLETED MEASUREMENTS
+43119: Dask strong scaling, 132 months, 1/2/4/8/16/32 task threads.
+43132: Dask weak scaling, four months per thread.
+43153: paired sequential CSV/Parquet, 132 months, five pairs.
+43186: process-pool weak scaling, four months per process, explicit spawn.
+All four jobs completed with exit code 0 on haskell.
+All 165 timing records are marked PASS. All 21 summary medians were
+recomputed from individual timing records. All supplied Python source hashes
+match the tested local source tree. No timing observations were removed.
+
+KEY RESULTS
+Dask: best observed at eight threads, 35.824965 s versus 98.037 s sequential
+in the same job; 2.736555x speedup.
+Weak efficiency at 32 units: process pool 36.8352%, Dask threads 8.1503%.
+Parquet: 83.910669 s CSV versus 50.685436 s Parquet; 1.655518x speedup.
+Conversion 68.664106 s; estimated break-even after three analyses.
+Storage: 13.156659 GB (36 source columns) to 0.304893 GB (14 analysis
+columns). This includes projection, encoding and compression.
+Pool's first one-worker observation is retained: startup 9.353 s of its
+11.931 s total, compared with later startup times of 0.937-0.983 s.
+Its underlying startup cause was not profiled.
+
+RESOURCE AND INTERPRETATION NOTES
+Each scaling sweep reserves 64 Slurm logical CPUs and 32 GiB throughout;
+active task threads/process workers use distinct physical cores. The format
+comparison reserves two logical CPUs and 1 GiB. Native and Arrow thread
+pools are limited to one. Each configuration has five repetitions.
+Error bars show observed minimum/maximum, not confidence intervals.
+The two weak methods ran in separate jobs under different node loads;
+treat their cross-method comparison as descriptive. Four months per unit
+is approximate weak scaling: source GB per unit varies by 12.26%.
+Parallel read/compute stages are summed task elapsed times, not wall stages
+or CPU seconds. Independently calculated phase medians need not sum to the
+median total. Pre-reading does not establish a cold or resident cache.
+The explicit spawn pool series differs from the earlier archived fork-based
+pool strong-scaling series. Keep the measurement series separate.
+Source hashes identify the measured archive snapshot. The measurement-time
+Git commit is unverified; historical archive-snapshot markers are retained.
+CPU-time accounting fields were not supplied.
+
+CONTENTS OF THIS RESULTS FOLDER
+- PDF and editable report contribution.
+- Three PNG figures, aggregate CSV/JSON and phase summaries.
+- cluster-evidence/: raw timing CSVs, settings, summaries, logs and recorded
+  pool placements from the supplied compact ZIP. Full analytical result
+  tables and the flight dataset are outside this compact bundle.
+- build_benchmark_figures.py: regenerates the aggregates and figures from
+  the relative cluster-evidence/results folder. From the repository root,
+  use the project dependencies listed in requirements-catchup.txt and run:
+  python results/gabi_20261206/build_benchmark_figures.py
+  This reproduces the stored measurements' summaries and plots.
+
+IMPLEMENTATION AND TEST LOCATIONS IN THE REPOSITORY
+The tested implementations and Slurm wrappers are in the project's jobs/
+directory: course_dask_benchmark.py, course_dask_job.sh,
+course_pool_benchmark.py, course_pool_job.sh, dask_congestion.py,
+parquet_benchmark.py and parquet_job.sh. Their checks are in tests/,
+including test_course_dask.py, test_course_pool.py,
+test_dask_known_answer.py and test_parquet_benchmark.py.
+Dependencies are listed in the repository-root requirements-catchup.txt.
+Use the main README for setup and cluster execution instructions.
+
+REMAINING BEFORE THE TEAM SUBMISSION
+1. Review the integrated changes with the team.
+2. Verify the README workflow on the cluster from a fresh clone; a small
+   batch correctness workflow is sufficient for this integration check.
+3. Integrate the other members' profiling, Amdahl, hyperthreading and
+   additional-technique results into the full report and slides.
+4. Add collaboration/contribution details and the required AI acknowledgement
+   using the course's syllabus format. Confirm the latest course deadlines.
+The team report limit is 1,500 words excluding tables, figures and references.

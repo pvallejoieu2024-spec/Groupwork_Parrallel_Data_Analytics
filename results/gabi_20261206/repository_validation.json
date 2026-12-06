@@ -1,0 +1,29 @@
+{
+  "status": "PASS",
+  "date": "2026-12-06",
+  "scope": "Local reproduction of copied raw-evidence plots and aggregates; no new cluster performance measurements",
+  "plot_command_from_repository_root": "python results/gabi_20261206/build_benchmark_figures.py",
+  "raw_evidence_files": 24,
+  "all_raw_evidence_byte_identical_to_verified_delivery": true,
+  "unadapted_top_level_files_byte_identical_after_reproduction": [
+    "FINAL_VERIFICATION.json",
+    "Gabi_Report_Contribution.txt",
+    "Gabi_Verified_Results.pdf",
+    "benchmark_aggregates.csv",
+    "benchmark_aggregates.json",
+    "build_benchmark_figures.py",
+    "cluster_validation_pool.json",
+    "dask_strong_scaling.png",
+    "figure_validation.json",
+    "parquet_benchmark.png",
+    "phase_comparisons.json",
+    "weak_scaling_comparison.png"
+  ],
+  "aggregate_rows_reproduced": 21,
+  "raw_timing_rows_verified": 165,
+  "source_original_delivery_modified": false,
+  "documentation_paths_checked": true,
+  "excluded_zip_code_manifest_and_BTS_data": true,
+  "historical_measurement_git_fields_retained": true,
+  "first_run_note": "Matplotlib rebuilt its font cache and printed fontconfig cache warnings; the builder completed successfully. Temporary cache was removed."
+}

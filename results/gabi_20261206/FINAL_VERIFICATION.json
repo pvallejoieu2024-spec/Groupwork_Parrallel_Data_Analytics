@@ -1,0 +1,20 @@
+{
+  "source_zip_sha256": "03e765602d281272b155a991e893dab71cef1377a69f61504a6be236960e2468",
+  "raw_timing_records": 165,
+  "summary_medians_recomputed": 21,
+  "all_recorded_correctness": "PASS",
+  "cluster_jobs": [
+    "43119",
+    "43132",
+    "43153",
+    "43186"
+  ],
+  "all_job_exit_codes": "0:0",
+  "all_nodes": "haskell",
+  "pdf_pages": 3,
+  "report_body_words": 661,
+  "pdf_render_review": "All three pages inspected; no clipping or layout defects.",
+  "source_hashes_match_local": true,
+  "repository_commit_verified": false,
+  "full_analytical_result_tables_in_compact_archive": false
+}

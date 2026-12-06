@@ -1,0 +1,10 @@
+JobID             State ExitCode    Elapsed  AllocCPUS     MaxRSS        NodeList 
+------------ ---------- -------- ---------- ---------- ---------- --------------- 
+43119         COMPLETED      0:0   00:34:30         64                    haskell 
+43119.batch   COMPLETED      0:0   00:34:30         64   5494932K         haskell 
+43132         COMPLETED      0:0   00:23:40         64                    haskell 
+43132.batch   COMPLETED      0:0   00:23:40         64   4946272K         haskell 
+43153         COMPLETED      0:0   00:13:18          2                    haskell 
+43153.batch   COMPLETED      0:0   00:13:18          2    545820K         haskell 
+43186         COMPLETED      0:0   00:18:46         64                    haskell 
+43186.batch   COMPLETED      0:0   00:18:46         64  13865536K         haskell 
