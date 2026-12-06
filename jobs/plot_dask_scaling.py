@@ -132,6 +132,11 @@ def load_dask_series(submissions, baseline_path, results_dir, min_reps=5):
         runs["mem_gb"] = job.mem_gb
         frames.append(runs)
     runs = pd.concat(frames, ignore_index=True)
+    # processes = one process per worker; threads = all workers in one process
+    scheduler = runs["scheduler"] if "scheduler" in runs else pd.Series(["processes"] * len(runs))
+    if scheduler.nunique() != 1:
+        raise ValueError("Do not mix the processes and threads series in one plot")
+    scheduler = scheduler.iloc[0]
 
     rows = []
     for workers, group in runs.groupby("workers", sort=True):
@@ -139,7 +144,7 @@ def load_dask_series(submissions, baseline_path, results_dir, min_reps=5):
         median = times.median()
         first, last = date_range(group)
         row = dict(
-            workers=int(workers), runs=len(group), median_s=median, min_s=times.min(), max_s=times.max(),
+            scheduler=scheduler, workers=int(workers), runs=len(group), median_s=median, min_s=times.min(), max_s=times.max(),
             q25_s=times.quantile(.25), q75_s=times.quantile(.75),
             iqr_s=times.quantile(.75) - times.quantile(.25),
             speedup_vs_baseline=reference / median, efficiency=reference / median / workers,
@@ -175,8 +180,9 @@ def save_outputs(summary, output_dir):
 
     output_dir = Path(output_dir)
     output_dir.mkdir(parents=True, exist_ok=True)
-    csv_path = output_dir / "dask_strong_scaling_summary.csv"
-    png_path = output_dir / "dask_strong_scaling.png"
+    scheduler = summary.scheduler.iloc[0]
+    csv_path = output_dir / f"dask_{scheduler}_strong_scaling_summary.csv"
+    png_path = output_dir / f"dask_{scheduler}_strong_scaling.png"
     summary.to_csv(csv_path, index=False)
     fig, axes = plt.subplots(1, 3, figsize=(15, 5.2))
     workers = summary.workers.to_numpy()
@@ -191,7 +197,7 @@ def save_outputs(summary, output_dir):
                     fmt="o-", capsize=4, label="Median and min-max")
         ax.set_xscale("log", base=2)
         ax.set_xticks(workers, [str(w) for w in workers])
-        ax.set_xlabel("Dask worker processes")
+        ax.set_xlabel(f"Dask workers ({scheduler})")
         ax.set_ylabel(ylabel)
         ax.grid(alpha=.25)
     axes[0].axhline(summary.baseline_median_s.iloc[0], color="grey", linestyle="--",
@@ -200,7 +206,7 @@ def save_outputs(summary, output_dir):
     axes[2].axhline(1, color="grey", linestyle="--", label="Ideal efficiency")
     for ax in axes:
         ax.legend(fontsize=8)
-    fig.suptitle(f"Dask strong scaling on {summary.node.iloc[0]}: "
+    fig.suptitle(f"Dask strong scaling ({scheduler}) on {summary.node.iloc[0]}: "
                  f"{summary.months.iloc[0]} months, {summary.csv_gb.iloc[0]:.3f} GB CSV")
     fig.text(.5, .02,
              "Descriptive comparison to a separate baseline run; dates/commits may differ. "
