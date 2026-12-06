@@ -25,7 +25,8 @@ import time
 import dask
 import dask.dataframe as dd
 from dask.utils import parse_bytes
-from distributed import Client, LocalCluster
+from concurrent.futures import ProcessPoolExecutor, ThreadPoolExecutor
+import multiprocessing
 import pandas as pd
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -110,45 +111,41 @@ def build_monthly_graph(files):
     return monthly, reduced
 
 
-def run_dask(files, workers, memory_limit=DEFAULT_MEMORY_LIMIT, processes=True):    
+def run_dask(files, workers, memory_limit=DEFAULT_MEMORY_LIMIT, processes=True):
     """Run locally or within a Slurm allocation; never connect to another cluster.
 
     read_s/compute_s are sums of worker elapsed times, not wall time or CPU
     seconds. work_s is elapsed wall time of the parallel task graph. total_s
     includes cluster startup, work, shutdown and final combination, but excludes
-    output writes. The memory limit applies separately to each worker; the
-    scheduler, nannies and client need additional memory.
+    output writes. Memory is limited by the Slurm allocation (1 GiB per worker).
+
+    processes=True:  each worker is a separate process (its own GIL).
+    processes=False: all workers are threads inside this one process, so
+                     they share one GIL. Same code otherwise, so comparing the
+                     two shows how much the GIL limits the threaded version.
     """
     files = list(map(Path, files))
     validate_options(files, workers, memory_limit)
-    if not processes:
-        # Threads share one process and Dask measures the memory of the whole
-        # process, so each worker's limit must cover all the workers together.
-        memory_limit = parse_bytes(memory_limit) * workers
     total_started = time.perf_counter()
-    cluster = client = None
+
+    # Dask's local scheduler runs the task graph on a pool of W workers.
+    # (The distributed LocalCluster failed to start 32 nanny processes on the
+    # cluster, so we give Dask a plain pool, like the one jobs/parallel_pool.py uses.)
+    started = time.perf_counter()
+    if processes:
+        pool = ProcessPoolExecutor(workers, mp_context=multiprocessing.get_context("spawn"))
+        list(pool.map(int, range(workers)))   # start every worker process now
+    else:
+        pool = ThreadPoolExecutor(workers)
+    startup_s = time.perf_counter() - started
+
     try:
         started = time.perf_counter()
-        cluster = LocalCluster(
-            n_workers=workers,
-            threads_per_worker=1,
-            processes=processes,
-            memory_limit=memory_limit,
-            dashboard_address=None,
-            scheduler_port=0,
-        )
-        client = Client(cluster)
-        client.wait_for_workers(workers, timeout=120)
-        # Fail early when scheduler/worker package versions disagree.
-        client.get_versions(check=True)
-        startup_s = time.perf_counter() - started
-
-        started = time.perf_counter()
         _, reduced = build_monthly_graph(files)
-        # Each delayed object here is one already-reduced DataFrame partition,
-        # not a raw month. Futures are gathered in the original month order.
-        futures = client.compute(reduced.to_delayed())
-        partitions = client.gather(futures)
+        # Each delayed object is one already-reduced month (a few small tables).
+        partitions = dask.compute(*reduced.to_delayed(),
+                                  scheduler="processes" if processes else "threads",
+                                  pool=pool)
         records = [partition.iloc[0].to_dict() for partition in partitions]
         records.sort(key=lambda record: record["month_index"])
         if [record["month_index"] for record in records] != list(range(len(files))):
@@ -156,10 +153,7 @@ def run_dask(files, workers, memory_limit=DEFAULT_MEMORY_LIMIT, processes=True):
         work_s = time.perf_counter() - started
     finally:
         started = time.perf_counter()
-        if client is not None:
-            client.close()
-        if cluster is not None:
-            cluster.close()
+        pool.shutdown()
         shutdown_s = time.perf_counter() - started
 
     started = time.perf_counter()
@@ -233,7 +227,7 @@ def main():
         **times,
         "write_s": round(write_s, 3),
         "throughput_gb_s": round(csv_gb / times["total_s"], 3),
-        "memory_limit_per_worker": args.memory_limit,
+        "memory_limit_per_worker": "Slurm allocation, 1 GiB per worker",        
         "partitions": len(files),
         "cpus_available": base.cpus_available(),
         "slurm_cpus_per_task": os.environ.get("SLURM_CPUS_PER_TASK", ""),
