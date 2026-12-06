@@ -1,0 +1,146 @@
+================ EXPERIMENTAL CONDITIONS ================
+Date:            2026-12-06T12:10:31+01:00
+Node:            haskell
+Job ID:          43186
+CPUs (Slurm):    64
+Memory (Slurm):  32768 MiB
+CPU IDs allowed: 8-16,19,24,38-40,42-59,264-272,275,280,294-296,298-315
+Load (1/5/15m):  10.22 11.70 16.61
+Git commit:      unknown
+Python:          Python 3.12.15
+pandas:          3.0.6
+--- CPU topology (lscpu) ---
+CPU(s):                                  512
+Model name:                              AMD EPYC 9755 128-Core Processor
+Thread(s) per core:                      2
+Core(s) per socket:                      128
+Socket(s):                               2
+CPU(s) scaling MHz:                      52%
+NUMA node(s):                            2
+--- Which core each allowed CPU belongs to (CPU,CORE,SOCKET,NODE) ---
+8,8,0,0
+9,9,0,0
+10,10,0,0
+11,11,0,0
+12,12,0,0
+13,13,0,0
+14,14,0,0
+15,15,0,0
+16,16,0,0
+19,19,0,0
+24,24,0,0
+38,38,0,0
+39,39,0,0
+40,40,0,0
+42,42,0,0
+43,43,0,0
+44,44,0,0
+45,45,0,0
+46,46,0,0
+47,47,0,0
+48,48,0,0
+49,49,0,0
+50,50,0,0
+51,51,0,0
+52,52,0,0
+53,53,0,0
+54,54,0,0
+55,55,0,0
+56,56,0,0
+57,57,0,0
+58,58,0,0
+59,59,0,0
+264,8,0,0
+265,9,0,0
+266,10,0,0
+267,11,0,0
+268,12,0,0
+269,13,0,0
+270,14,0,0
+271,15,0,0
+272,16,0,0
+275,19,0,0
+280,24,0,0
+294,38,0,0
+295,39,0,0
+296,40,0,0
+298,42,0,0
+299,43,0,0
+300,44,0,0
+301,45,0,0
+302,46,0,0
+303,47,0,0
+304,48,0,0
+305,49,0,0
+306,50,0,0
+307,51,0,0
+308,52,0,0
+309,53,0,0
+310,54,0,0
+311,55,0,0
+312,56,0,0
+313,57,0,0
+314,58,0,0
+315,59,0,0
+==========================================================
+baseline W=1 months=4 rep=1 time=2.420s PASS
+baseline W=1 months=4 rep=2 time=2.121s PASS
+baseline W=1 months=4 rep=3 time=2.096s PASS
+baseline W=1 months=4 rep=4 time=2.165s PASS
+baseline W=1 months=4 rep=5 time=2.245s PASS
+baseline W=1 months=8 rep=1 time=4.806s PASS
+baseline W=1 months=8 rep=2 time=4.559s PASS
+baseline W=1 months=8 rep=3 time=4.656s PASS
+baseline W=1 months=8 rep=4 time=4.448s PASS
+baseline W=1 months=8 rep=5 time=4.427s PASS
+baseline W=1 months=16 rep=1 time=8.692s PASS
+baseline W=1 months=16 rep=2 time=9.757s PASS
+baseline W=1 months=16 rep=3 time=11.768s PASS
+baseline W=1 months=16 rep=4 time=10.781s PASS
+baseline W=1 months=16 rep=5 time=11.036s PASS
+baseline W=1 months=32 rep=1 time=20.557s PASS
+baseline W=1 months=32 rep=2 time=21.350s PASS
+baseline W=1 months=32 rep=3 time=22.816s PASS
+baseline W=1 months=32 rep=4 time=25.702s PASS
+baseline W=1 months=32 rep=5 time=25.178s PASS
+baseline W=1 months=64 rep=1 time=54.840s PASS
+baseline W=1 months=64 rep=2 time=48.958s PASS
+baseline W=1 months=64 rep=3 time=55.999s PASS
+baseline W=1 months=64 rep=4 time=53.528s PASS
+baseline W=1 months=64 rep=5 time=57.325s PASS
+baseline W=1 months=128 rep=1 time=85.867s PASS
+baseline W=1 months=128 rep=2 time=81.909s PASS
+baseline W=1 months=128 rep=3 time=88.695s PASS
+baseline W=1 months=128 rep=4 time=92.659s PASS
+baseline W=1 months=128 rep=5 time=83.001s PASS
+pool_processes W=1 months=4 rep=1 time=11.931s PASS
+pool_processes W=2 months=8 rep=1 time=4.149s PASS
+pool_processes W=4 months=16 rep=1 time=5.150s PASS
+pool_processes W=8 months=32 rep=1 time=7.477s PASS
+pool_processes W=16 months=64 rep=1 time=7.432s PASS
+pool_processes W=32 months=128 rep=1 time=10.499s PASS
+pool_processes W=32 months=128 rep=2 time=10.696s PASS
+pool_processes W=16 months=64 rep=2 time=7.621s PASS
+pool_processes W=8 months=32 rep=2 time=7.632s PASS
+pool_processes W=4 months=16 rep=2 time=5.014s PASS
+pool_processes W=2 months=8 rep=2 time=4.040s PASS
+pool_processes W=1 months=4 rep=2 time=4.009s PASS
+pool_processes W=1 months=4 rep=3 time=3.464s PASS
+pool_processes W=2 months=8 rep=3 time=4.199s PASS
+pool_processes W=4 months=16 rep=3 time=5.438s PASS
+pool_processes W=8 months=32 rep=3 time=7.753s PASS
+pool_processes W=16 months=64 rep=3 time=8.253s PASS
+pool_processes W=32 months=128 rep=3 time=10.983s PASS
+pool_processes W=32 months=128 rep=4 time=11.199s PASS
+pool_processes W=16 months=64 rep=4 time=7.780s PASS
+pool_processes W=8 months=32 rep=4 time=7.634s PASS
+pool_processes W=4 months=16 rep=4 time=5.096s PASS
+pool_processes W=2 months=8 rep=4 time=4.648s PASS
+pool_processes W=1 months=4 rep=4 time=3.939s PASS
+pool_processes W=1 months=4 rep=5 time=3.991s PASS
+pool_processes W=2 months=8 rep=5 time=4.777s PASS
+pool_processes W=4 months=16 rep=5 time=5.524s PASS
+pool_processes W=8 months=32 rep=5 time=7.880s PASS
+pool_processes W=16 months=64 rep=5 time=7.744s PASS
+pool_processes W=32 months=128 rep=5 time=10.835s PASS
+Completed process-pool weak sweep: results/course_pool/43186

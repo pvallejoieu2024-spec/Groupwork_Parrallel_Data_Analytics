@@ -1,0 +1,31 @@
+{
+  "validation": "PASS",
+  "scope": "local integration against fresh upstream clone plus this contribution",
+  "upstream_base_commit": "afbc2aefecf7aadbdf908ce60df6de3458b5b1ad",
+  "platform": "macOS",
+  "python": "3.12.16",
+  "versions": {
+    "pandas": "2.2.3",
+    "numpy": "2.3.5",
+    "dask": "2026.11.0",
+    "distributed": "2026.11.0",
+    "pyarrow": "26.0.1",
+    "pytest": "9.2.0",
+    "matplotlib": "3.11.2",
+    "threadpoolctl": "3.6.0"
+  },
+  "tests_passed": 89,
+  "elapsed_s": 113.67,
+  "test_files": [
+    "test_known_answer.py",
+    "test_dask_known_answer.py",
+    "test_parquet_benchmark.py",
+    "test_course_dask.py",
+    "test_course_pool.py",
+    "test_weak_scaling.py",
+    "test_dask_scaling.py"
+  ],
+  "figure_reproduction": "21 aggregates recomputed from 165 original cluster records",
+  "cluster_fresh_clone_check": "pending",
+  "data_dependent_tests": "396 passed previously on pc90; not rerun without full data in local clone"
+}

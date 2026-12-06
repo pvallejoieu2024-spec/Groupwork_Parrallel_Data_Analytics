@@ -1,0 +1,73 @@
+{
+  "scope": "batch",
+  "node": "haskell",
+  "job_id": "43132",
+  "git_commit": "archive-snapshot",
+  "source_sha256": {
+    "course_dask_benchmark.py": "8dcf8b5702cd2aed15a91d5efd4b2a724a1d406f8c22b3953277742e235f8cdb",
+    "baseline_congestion2.py": "053bc4b8f95372171536ec1b640207eb51ac988fcd98a0f04199c304dd2bf706",
+    "dask_congestion.py": "2da1ad36fcc691b28b09765c5af854bc5f52a1be360399a6a73baff72064ddb6",
+    "parquet_benchmark.py": "5c1318e893e2a0510da1e42131fef31c2a8c6c2ffeece46752a3aed1aabc5e52"
+  },
+  "input_format": "csv",
+  "experiment": "weak",
+  "configurations": [
+    [
+      1,
+      4
+    ],
+    [
+      2,
+      8
+    ],
+    [
+      4,
+      16
+    ],
+    [
+      8,
+      32
+    ],
+    [
+      16,
+      64
+    ],
+    [
+      32,
+      128
+    ]
+  ],
+  "repetitions": 5,
+  "allocated_slurm_cpus": 64,
+  "allocated_memory_mib": 32768,
+  "memory_policy": "One fixed allocation for the complete sweep, not 1 GiB at every active worker count.",
+  "comparison_policy": "Fresh sequential medians measured in this allocation; do not reuse older chain baselines.",
+  "timing_policy": "Parallel read/compute are worker sums; total includes planning/pool/work/combine; writes separate.",
+  "memory_peak_policy": "Process-lifetime RSS high-water mark; use sacct for complete batch-job peak.",
+  "cache_policy": "Untimed pre-read, no claim of cold or permanently resident cache.",
+  "versions": {
+    "python": "3.12.15",
+    "pandas": "3.0.6",
+    "dask": "2026.8.0"
+  },
+  "native_threadpools": [
+    {
+      "user_api": "blas",
+      "internal_api": "openblas",
+      "num_threads": 1,
+      "prefix": "libopenblas",
+      "filepath": "/data/software/envs/ospc/lib/libopenblasp-r0.3.34.so",
+      "version": "0.3.34",
+      "threading_layer": "pthreads",
+      "architecture": "Cooperlake"
+    }
+  ],
+  "native_thread_env": {
+    "OMP_NUM_THREADS": "1",
+    "OPENBLAS_NUM_THREADS": "1",
+    "MKL_NUM_THREADS": "1",
+    "NUMEXPR_NUM_THREADS": "1"
+  },
+  "arrow_cpu_threads": 1,
+  "arrow_io_threads": 1
+}

@@ -1,0 +1,14 @@
+# Install into a separate environment, not over the shared course environment.
+# Python 3.12.16 was used for the local catch-up verification.
+# Tested versions: pandas 2.2.3, numpy 2.3.5, dask/distributed 2026.11.0,
+# pyarrow 26.0.1, duckdb 2.0.1, pytest 9.2.0, matplotlib 3.11.2.
+# Native-pool checks were additionally verified with threadpoolctl 3.6.0.
+# Lower bounds below describe dependencies, not verification of every version.
+pandas>=2.0
+numpy>=1.26
+dask[dataframe,distributed]>=2024.1
+pyarrow>=14
+duckdb>=1.0
+pytest>=8
+matplotlib>=3.8
+threadpoolctl>=3.0

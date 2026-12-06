@@ -1,0 +1,5 @@
+# Keep exported evidence byte-for-byte, including standard CSV CRLF endings.
+*.pdf binary
+*.png binary
+*.csv -text whitespace=cr-at-eol
+cluster-evidence/** -text -whitespace

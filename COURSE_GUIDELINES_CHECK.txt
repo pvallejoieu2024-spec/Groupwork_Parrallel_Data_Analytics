@@ -1,0 +1,105 @@
+HISTORICAL PREPARATION NOTES
+Current reproduction instructions and completed results: docs/gabi_verified_work.md
+and results/gabi_20261206/README.md.
+
+COURSE-SLIDE CHECK, 6 DECEMBER 2026
+
+Sources supplied by Gabi:
+- lecture_14 (2).pdf, pp.3-4 and 7: cluster, Jupyter allocation and limits.
+- lecture_16 (3).pdf, pp.3,6,20-23: physical cores, measurement and scaling.
+- lecture_17 (3).pdf, pp.8-9,12,16,24: native threads and oversubscription.
+- lecture_18 (3).pdf, pp.14-21: Dask scheduler, partitions and Parquet.
+- ospc_group_project_B(1).pdf, pp.2-6: formal project requirements.
+
+WHAT IS REQUIRED
+Official performance measurements use sbatch, at least five repetitions,
+median and spread, separate loading/computing/writing times, node/job ID/load,
+automated equivalence against the baseline, strong AND weak scaling.
+Lecture 16 specifically says all worker counts in one batch job on one node.
+Lecture 18 says threads first for pandas/NumPy/Arrow; process workers are an
+alternative for work that holds the GIL, not an automatic choice for pandas.
+Library threads must be controlled BEFORE Python starts. Workers times
+threads per worker must not exceed the allocated CPUs. os.cpu_count() can
+show the whole node; use Slurm/affinity instead.
+
+COUNTS AND THREADS
+Main grid: 1,2,4,8,16,32 concurrent Dask task threads, in one process.
+The team's main physical-core design budgets 2 Slurm CPUs per task thread;
+64 Slurm CPUs expose 32 physical cores on these SMT2 nodes. This is a deliberate
+design, not a universal rule that every program must request two CPUs/worker.
+Set OMP_NUM_THREADS, OPENBLAS_NUM_THREADS, MKL_NUM_THREADS and NUMEXPR_NUM_THREADS to 1.
+The new runner also explicitly limits Arrow CPU and IO pools to one.
+It uses one representative logical CPU per physical core in the allocation to
+avoid placing its own compute threads on sibling SMT threads. Other jobs can
+still share those cores: this is not a claim of exclusive hardware.
+For weak scaling use 4 months/thread: 4,8,16,32,64,128 months; report GB/thread.
+The grid/counts and 4 months/thread are the team choices, not universal minima.
+
+WHAT THE NEW FILES CHANGE
+jobs/course_dask_benchmark.py and jobs/course_dask_job.sh are a separate,
+course-aligned measurement path. They do not overwrite original analyses.
+- Threaded Dask DataFrame graph; one complete month per partition preserves
+  airport/date/hour counts; CSV and prepared Parquet are supported.
+- All counts and repetitions run inside one batch allocation on one node.
+- Fresh sequential CSV references run in this same allocation. Both speedup
+  against the sequential baseline and same Dask one-thread scaling are saved.
+- Every measured Dask result must match the sequential answer before its
+  timing is accepted. Integer totals exact, floats relative tolerance 1e-9, matching NaNs.
+- Raw CSV, conditions/source hashes, summaries, min/max/IQR and plots are saved.
+- Planning/pool/task wall/combine are included in analysis total; writes are
+  separate; read/compute for Dask are SUMS across task threads, not wall-clock stages.
+
+IMPORTANT MEMORY/COMPARISON DISTINCTION
+A single batch allocation cannot silently change its Slurm memory request
+between worker counts. This new sweep therefore reserves RAM for the maximum
+configuration for the ENTIRE job: default 64 Slurm CPUs/32 GiB, for 1..32 threads.
+Smaller counts use fewer active cores, but the full allocation stays reserved.
+This differs from the team's older chained jobs with W GiB for W workers.
+Do not merge these new measurements with the older chains as if conditions
+were identical. In particular do not reuse the older 102.759 s baseline as
+the new sweep's reference; the new runner measures its own baseline.
+Allocated CPU-hours in this new sweep use the full fixed allocation, not 2W.
+The original 1 GiB sequential characterization is separate evidence for the
+project's larger-than-memory workload criterion. Do not claim 13 GB is larger
+than the 32 GiB allocation of this new comparison job.
+Whole-job peak memory/elapsed resource cost should be taken from sacct;
+the Python RSS field is honestly labelled a process-lifetime high-water mark.
+Untimed prereads are not proof of cold or permanently resident caches.
+
+BEFORE USING ON THE CLUSTER
+1. Upload this small update ZIP into /home/pc90 and extract it there. It adds
+  three files to the existing project folder; no existing code/data is replaced.
+2. Run: python -m pytest tests/test_course_dask.py -q
+  Expected: 6 passed. Root local validation additionally compared two real
+  months on CSV and Parquet for five repetitions and 1/2 threads, with all outputs
+  matching. These local runs are not official cluster performance results.
+3. Check actual threadpool_info, nproc and squeue; confirm course environment.
+4. Review the new design with Mateo/Sofia, and commit agreed code in the team's
+  actual GitHub clone. The brief requires individual commits and a full pipeline
+  check from a fresh clone. A downloaded ZIP is not a clone with commit history.
+5. Start with a small batch pilot before the full sweep. No jobs were submitted
+  when preparing this update. Do not run full measurements inside Jupyter.
+
+QUEUE LIMITS AND MAXIMUM RUN
+Per account: 64 CPUs in use, 4 running jobs and 8 submitted jobs. Jupyter uses 2 CPUs and 4 GB.
+A 64-CPU batch job cannot run alongside that same account's 2-CPU Jupyter job.
+After submitting the large job, the Jupyter allocation may need to be stopped
+through the Hub so the job can start; closing a browser tab is not reliable.
+Inspect the queue first. Shared/home persists across nodes/sessions.
+
+SCHEDULER COMMANDS, FOR LATER MANUAL USE AFTER REVIEW
+Small strong pilot (all counts still within one job; five repetitions):
+WORKERS_LIST="1 2" MONTHS=2 sbatch --cpus-per-task=4 --mem=2G --time=00:20:00 jobs/course_dask_job.sh
+Full CSV strong sweep: sbatch jobs/course_dask_job.sh
+CSV weak sweep: MONTHS_PER_WORKER=4 sbatch jobs/course_dask_job.sh
+Prepared Parquet sweep: INPUT_FORMAT=parquet PARQUET_DIR=<actual_prepared_directory> sbatch jobs/course_dask_job.sh
+Run these as separate experiments without overlapping the team's jobs.
+Outputs: results/course_dask/<JOB_ID>/conditions.json,timings.csv,summary.csv,
+summary.json,scaling.png and per-run result tables.
+
+DEADLINE CONFLICT TO VERIFY
+The official brief says experiments/slides 30 November 23:59; the team notes
+say slides 13 December 23:59. Both say different things; use the latest actual
+Blackboard/instructor notice rather than assuming an extension. Code/report
+deadline in the brief is 15 December 23:59. Monday 7 December was Gabi's stated
+catch-up target, not a deadline established by the official brief.
