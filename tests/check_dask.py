@@ -61,7 +61,7 @@ def main():
         parser.error(str(error))
     context = "slurm" if __import__("os").environ.get("SLURM_JOB_ID") else "local"
     print(f"Baseline vs Dask DataFrame ({context}, {args.scheduler} workers, "
-          f"{args.months} whole-month partitions, {args.memory_limit}/worker):", flush=True)
+          f"{args.months} whole-month partitions, 1 GiB/worker from Slurm):", flush=True)    
     expected, expected_corr, base_times = base.run_baseline(files)
     actual, actual_corr, dask_times = dask_job.run_dask(
         files, args.workers, args.memory_limit, args.scheduler == "processes")

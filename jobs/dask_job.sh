@@ -7,8 +7,8 @@
 # Dask version of the analysis: W Dask workers, 5 repetitions by default.
 # Same rules as the process pool and DuckDB (agreed with the instructor):
 #   - 2 Slurm CPUs per worker = one full physical core per worker
-#   - 1 GiB per worker (each Dask worker is limited to 768 MiB, the rest is
-#     for the scheduler and the main process)
+#   - 1 GiB per worker (Slurm limits the whole job; the pool workers have
+#     no separate Dask memory limit)
 # SCHEDULER=processes  one process per worker (default)
 # SCHEDULER=threads    all workers are threads of one process (they share the GIL)
 
