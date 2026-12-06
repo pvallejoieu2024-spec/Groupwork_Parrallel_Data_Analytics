@@ -117,6 +117,11 @@ def load_weak_series(submissions, results_dir, method=None, min_reps=5):
                     raise ValueError(f"Job {job.job_id}: {column} does not match allocation")
         if not np.allclose(runs.csv_gb, runs.csv_gb.iloc[0], rtol=1e-9, atol=1e-6):
             raise ValueError(f"Job {job.job_id}: repetitions processed different CSV volumes")
+        # Months differ in size, so also record how many flights the job processed
+        # (from the summary table each run saves, e.g. pool_summary_16m.csv).
+        flights_file = Path(results_dir) / method / job.job_id / f"{method}_summary_{job.months}m.csv"
+        runs["flights"] = (pd.read_csv(flights_file, index_col=0)["value"]["scheduled_flights"]
+                           if flights_file.exists() else np.nan) 
         runs["parallel_units"] = job[unit]
         runs["cpus"] = job.cpus
         runs["mem_gb"] = job.mem_gb
@@ -137,6 +142,7 @@ def load_weak_series(submissions, results_dir, method=None, min_reps=5):
             "q25_s": times.quantile(.25), "q75_s": times.quantile(.75),
             "iqr_s": times.quantile(.75) - times.quantile(.25),
             "csv_gb": group.csv_gb.iloc[0], "csv_gb_per_unit": group.csv_gb.iloc[0] / workers,
+            "flights": group.flights.iloc[0], "flights_per_unit": group.flights.iloc[0] / workers,
             "throughput_gb_s": (group.csv_gb / times).median(),
             "cpus": int(group.cpus.iloc[0]), "mem_gb": group.mem_gb.iloc[0],
             "cpu_hours_per_run": group.cpus.iloc[0] * median / 3600,
@@ -216,7 +222,7 @@ def main():
     except (ValueError, OSError, pd.errors.EmptyDataError) as exc:
         parser.exit(2, f"Cannot analyse weak scaling: {exc}\n")
     print(summary[["parallel_units", "months", "runs", "median_s", "min_s", "max_s", "iqr_s",
-                   "weak_efficiency", "throughput_gb_s", "csv_gb_per_unit", "cpu_hours_per_run"]].to_string(index=False))
+                   "weak_efficiency", "throughput_gb_s", "csv_gb_per_unit", "flights_per_unit", "cpu_hours_per_run"]].to_string(index=False))
     print("\nWeak efficiency = T(1) / T(P); no division by worker/thread count.")
     print("Equal month counts per unit approximate equal work; compare CSV GB per unit too.")
     print(f"Saved {csv_path}\nSaved {png_path}")
