@@ -52,6 +52,7 @@ def main():
     parser.add_argument("--months", type=int, default=2)
     parser.add_argument("--workers", type=int, default=2)
     parser.add_argument("--memory-limit", default=dask_job.DEFAULT_MEMORY_LIMIT)
+    parser.add_argument("--scheduler", choices=["processes", "threads"], default="processes")
     args = parser.parse_args()
     try:
         files = base.list_month_files(args.data_dir.expanduser(), args.months, args.first_year, args.last_year)
@@ -59,10 +60,11 @@ def main():
     except (ValueError, FileNotFoundError) as error:
         parser.error(str(error))
     context = "slurm" if __import__("os").environ.get("SLURM_JOB_ID") else "local"
-    print(f"Baseline vs Dask DataFrame ({context}, {args.workers} process workers, "
+    print(f"Baseline vs Dask DataFrame ({context}, {args.scheduler} workers, "
           f"{args.months} whole-month partitions, {args.memory_limit}/worker):", flush=True)
     expected, expected_corr, base_times = base.run_baseline(files)
-    actual, actual_corr, dask_times = dask_job.run_dask(files, args.workers, args.memory_limit)
+    actual, actual_corr, dask_times = dask_job.run_dask(
+        files, args.workers, args.memory_limit, args.scheduler == "processes")
     compare_results(expected, expected_corr, actual, actual_corr)
     for name in base.TABLES:
         print(f"  OK  {name} ({len(actual[name])} rows)")

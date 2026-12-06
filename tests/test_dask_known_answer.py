@@ -70,7 +70,14 @@ def test_known_answer(output):
 def test_all_tables_equal_baseline(monthly_files, output):
     expected, expected_corr, _ = base.run_baseline(monthly_files)
     compare_results(expected, expected_corr, output[0], output[1])
+    
 
+def test_threads_scheduler_equals_baseline(monthly_files):
+    """Workers as threads of one process must give the same tables."""
+    expected, expected_corr, _ = base.run_baseline(monthly_files)
+    actual, actual_corr, _ = dask_job.run_dask(monthly_files, workers=2, processes=False)
+    compare_results(expected, expected_corr, actual, actual_corr)
+    
 
 def test_matching_undefined_correlation(tmp_path):
     path = tmp_path / "constant.csv"
