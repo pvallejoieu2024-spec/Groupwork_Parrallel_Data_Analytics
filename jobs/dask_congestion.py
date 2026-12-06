@@ -121,6 +121,10 @@ def run_dask(files, workers, memory_limit=DEFAULT_MEMORY_LIMIT, processes=True):
     """
     files = list(map(Path, files))
     validate_options(files, workers, memory_limit)
+    if not processes:
+        # Threads share one process and Dask measures the memory of the whole
+        # process, so each worker's limit must cover all the workers together.
+        memory_limit = parse_bytes(memory_limit) * workers
     total_started = time.perf_counter()
     cluster = client = None
     try:
