@@ -2,6 +2,28 @@
 
 Group project for Operating Systems and Parallel Computing.
 
+## Verified Dask, weak-scaling and Parquet contribution (6 December 2026)
+
+Gabi's contribution adds the tested Dask DataFrame implementation, single-batch
+strong/weak scaling, process-pool weak scaling, and the paired CSV/Parquet
+experiment. All four completed jobs ran on **haskell**, with five repetitions
+per configuration. The evidence contains **165 timing records**, all marked
+`PASS`, and independently recomputed summary statistics.
+
+| Experiment | Recorded result | Job |
+|---|---|---|
+| Dask strong scaling, 132 months | Fastest at 8 task threads: 35.825 s, 2.737x versus the same-job sequential median | 43119 |
+| Dask weak scaling, four months/thread | 8.15% efficiency at 32 threads | 43132 |
+| Process-pool weak scaling, four months/process | 36.84% efficiency at 32 processes | 43186 |
+| Paired sequential CSV/Parquet | 83.911 s / 50.685 s; conversion 68.664 s; estimated break-even after 3 analyses | 43153 |
+
+Start with the [reproduction instructions](docs/gabi_verified_work.md),
+[Gabi's contribution summary](members/ggarciayanesieu2024-code/README.md),
+and [verified results, report contribution and figures](results/gabi_20261206/README.md).
+The new scaling sweeps use one fixed 64-CPU/32-GiB allocation per complete
+sweep and are kept separate from the historical per-configuration pool chains
+documented below. The raw flight dataset remains outside Git.
+
 ## Contributor Account Mapping
 
 | Git account | Team member |
