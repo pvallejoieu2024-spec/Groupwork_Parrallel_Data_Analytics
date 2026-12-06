@@ -110,7 +110,7 @@ def build_monthly_graph(files):
     return monthly, reduced
 
 
-def run_dask(files, workers, memory_limit=DEFAULT_MEMORY_LIMIT):
+def run_dask(files, workers, memory_limit=DEFAULT_MEMORY_LIMIT, processes=True):    
     """Run locally or within a Slurm allocation; never connect to another cluster.
 
     read_s/compute_s are sums of worker elapsed times, not wall time or CPU
@@ -128,7 +128,7 @@ def run_dask(files, workers, memory_limit=DEFAULT_MEMORY_LIMIT):
         cluster = LocalCluster(
             n_workers=workers,
             threads_per_worker=1,
-            processes=True,
+            processes=processes,
             memory_limit=memory_limit,
             dashboard_address=None,
             scheduler_port=0,
@@ -197,6 +197,7 @@ def main():
     parser.add_argument("--months", type=int, default=132)
     parser.add_argument("--workers", type=int, required=True)
     parser.add_argument("--memory-limit", default=DEFAULT_MEMORY_LIMIT, help="Per-worker limit; scheduler/client require additional memory")
+    parser.add_argument("--scheduler", choices=["processes", "threads"], default="processes")
     parser.add_argument("--repetition", type=int, default=1)
     parser.add_argument("--results-dir", type=Path, default=default_results_dir())
     args = parser.parse_args()
@@ -209,7 +210,8 @@ def main():
         parser.error(str(error))
 
     load_before = round(os.getloadavg()[0], 2)
-    results, corr, times = run_dask(files, args.workers, args.memory_limit)
+    processes = args.scheduler == "processes"
+    results, corr, times = run_dask(files, args.workers, args.memory_limit, processes)    
     started = time.perf_counter()
     base.save_tables(args.results_dir, args.months, results, corr, prefix="dask")
     write_s = time.perf_counter() - started
@@ -219,7 +221,8 @@ def main():
         "run_context": "slurm" if os.environ.get("SLURM_JOB_ID") else "local",
         "workers": args.workers,
         "threads_per_worker": 1,
-        "processes": True,
+        "processes": processes,
+        "scheduler": args.scheduler,        
         "months": args.months,
         "csv_gb": csv_gb,
         "repetition": args.repetition,
