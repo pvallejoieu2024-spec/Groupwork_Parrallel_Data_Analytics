@@ -2,66 +2,6 @@
 
 Group project for Operating Systems and Parallel Computing.
 
-## Verified Dask, weak-scaling and Parquet contribution (6 December 2026)
-
-Gabi's contribution adds the tested Dask DataFrame implementation, single-batch
-strong/weak scaling, process-pool weak scaling, and the paired CSV/Parquet
-experiment. All four completed jobs ran on **haskell**, with five repetitions
-per configuration. The evidence contains **165 timing records**, all marked
-`PASS`, and independently recomputed summary statistics.
-
-| Experiment | Recorded result | Job |
-|---|---|---|
-| Dask strong scaling, 132 months | Fastest at 8 task threads: 35.825 s, 2.737x versus the same-job sequential median | 43119 |
-| Dask weak scaling, four months/thread | 8.15% efficiency at 32 threads | 43132 |
-| Process-pool weak scaling, four months/process | 36.84% efficiency at 32 processes | 43186 |
-| Paired sequential CSV/Parquet | 83.911 s / 50.685 s; conversion 68.664 s; estimated break-even after 3 analyses | 43153 |
-
-Start with the [reproduction instructions](docs/gabi_verified_work.md),
-[Gabi's contribution summary](members/ggarciayanesieu2024-code/README.md),
-and [verified results, report contribution and figures](results/gabi_20261206/README.md).
-The new scaling sweeps use one fixed 64-CPU/32-GiB allocation per complete
-sweep and are kept separate from the historical per-configuration pool chains
-documented below. The raw flight dataset remains outside Git.
-
-## Dask weak scaling and CSV vs. Parquet (7 December 2026)
-
-Dask weak scaling used 1, 2, 4, 8, 16, and 32 process workers on `haskell`,
-with four months per worker and five repetitions per configuration.
-Jobs 43564, 43566, and 43568 failed during worker startup. Their successful
-retries were 43571, 43572, and 43573. Both submission logs are retained.
-The [completed-job manifest](results/submissions/dask_weak4_completed.csv)
-lists the six jobs used in the analysis.
-
-The [weak-scaling comparison](results/weak_scaling/weak_scaling_comparison.png)
-shows Dask, the process pool, and DuckDB. At 32 workers, Dask took 9.94 s
-and the process pool took 7.00 s. Dask's runtime grew less relative to its
-own one-worker median, although that reference varied substantially.
-
-The paired CSV vs. Parquet benchmark (job 43577) passed its correctness
-checks. Median analysis time dropped from 82.51 s for CSV to 44.49 s for
-Parquet. The one-time conversion took 62.62 s and paid back by the
-second analysis. See the [benchmark summary](results/parquet/43577/parquet_summary.json).
-
-### Hyperthreading
-
-On `haskell`, the 32-worker and 64-worker process-pool runs each had
-access to 64 logical CPUs across 32 physical cores. Both processed the
-same 132 months. Across five runs per configuration, median runtime fell
-from 8.431 s to 8.193 s (2.8%). The timing ranges overlapped, and node load
-and total memory allocation differed, so this comparison does not isolate
-the effect of hyperthreading.
-
-The figure and summary tables are in `results/hyperthreading/`.
-We verified that the following command regenerated them from a clean
-checkout of `main` using the course Python environment:
-
-```bash
-export PATH=/data/software/envs/ospc/bin:$PATH
-python jobs/plot_hyperthreading.py \
-  --main results/submissions/20261202-170502_haskell_r5_c2.csv \
-  --extra results/submissions/20261207-192655_haskell_r5_c1.csv
-```
 
 ## Contributor Account Mapping
 
@@ -455,9 +395,25 @@ in the revised analysis.
   17 November. All final runs use the same node.
 - **The load of the node is recorded before and after every run.**
 
-### Results (revised methodology)
+## Verified benchmark results
 
-*To be completed after the runs on the cluster.*
+The final strong-scaling comparison used the same 132-month dataset on
+`haskell`, with five repetitions per configuration. Speedup is measured
+relative to the sequential pandas median of 102.76 s.
+
+| Method | Configuration | Median runtime | Speedup |
+|---|---:|---:|---:|
+| Sequential pandas | 1 process | 102.76 s | 1.00× |
+| Process pool | 1 worker | 106.87 s | 0.96× |
+| Process pool | 32 workers | 8.43 s | 12.19× |
+| Dask processes | 32 workers | 8.56 s | 12.00× |
+| DuckDB | 32 threads | 43.75 s | 2.35× |
+
+The one-worker process pool took 4.11 s longer by median than sequential
+pandas. See the [full strong-scaling comparison](results/comparison/strong_scaling_comparison.png)
+for all configurations and timing ranges.
+
+## Pilot runs and troubleshooting
 
 - Node and CPU topology (`jobs/check_node_job.sh`, job 38288, 26 Nov 2026):
   the check ran on **julia**, which has 2 × AMD EPYC 9745
@@ -525,7 +481,7 @@ in the revised analysis.
   with the first run, this shows that on a node shared with other jobs
   the times of this workload, which reads and parses 13 GB of text, depend
   more on the node than on the program.
-- **Main run on fortran** (submission `20261202-104855_fortran_r5_c2`,
+- **Interrupted run on fortran** (submission `20261202-104855_fortran_r5_c2`,
   jobs 41647-41653, 2 Dec 2026 from 10:48, node load about 35-55):
   **full-dataset equivalence PASSED** (job 41647). Sequential baseline
   median 135.4 s (5 runs). Three pool jobs (1, 2 and 4 workers: 41648,
@@ -536,5 +492,66 @@ in the revised analysis.
   a temporary failure of the cluster's storage, not damaged data. Those
   three configurations are repeated on the same node and analysed together
   with this submission (`plot_scaling.py --submission <first> <repeat>`).
-- Sequential baseline vs pool with 1 worker (overhead): *pending*
-- Strong scaling, speedup against the sequential baseline: *pending*
+  This interrupted series was excluded from the final comparison.
+  The reported strong-scaling results use the completed `haskell` series.
+
+## Verified Dask, weak-scaling and Parquet contribution (6 December 2026)
+
+Gabi's contribution adds the tested Dask DataFrame implementation, single-batch
+strong/weak scaling, process-pool weak scaling, and the paired CSV/Parquet
+experiment. All four completed jobs ran on **haskell**, with five repetitions
+per configuration. The evidence contains **165 timing records**, all marked
+`PASS`, and independently recomputed summary statistics.
+
+| Experiment | Recorded result | Job |
+|---|---|---|
+| Dask strong scaling, 132 months | Fastest at 8 task threads: 35.825 s, 2.737x versus the same-job sequential median | 43119 |
+| Dask weak scaling, four months/thread | 8.15% efficiency at 32 threads | 43132 |
+| Process-pool weak scaling, four months/process | 36.84% efficiency at 32 processes | 43186 |
+| Paired sequential CSV/Parquet | 83.911 s / 50.685 s; conversion 68.664 s; estimated break-even after 3 analyses | 43153 |
+
+Start with the [reproduction instructions](docs/gabi_verified_work.md),
+[Gabi's contribution summary](members/ggarciayanesieu2024-code/README.md),
+and [verified results, report contribution and figures](results/gabi_20261206/README.md).
+The new scaling sweeps use one fixed 64-CPU/32-GiB allocation per complete
+sweep and are kept separate from the historical per-configuration pool chains
+documented below. The raw flight dataset remains outside Git.
+
+## Dask weak scaling and CSV vs. Parquet (7 December 2026)
+
+Dask weak scaling used 1, 2, 4, 8, 16, and 32 process workers on `haskell`,
+with four months per worker and five repetitions per configuration.
+Jobs 43564, 43566, and 43568 failed during worker startup. Their successful
+retries were 43571, 43572, and 43573. Both submission logs are retained.
+The [completed-job manifest](results/submissions/dask_weak4_completed.csv)
+lists the six jobs used in the analysis.
+
+The [weak-scaling comparison](results/weak_scaling/weak_scaling_comparison.png)
+shows Dask, the process pool, and DuckDB. At 32 workers, Dask took 9.94 s
+and the process pool took 7.00 s. Dask's runtime grew less relative to its
+own one-worker median, although that reference varied substantially.
+
+The paired CSV vs. Parquet benchmark (job 43577) passed its correctness
+checks. Median analysis time dropped from 82.51 s for CSV to 44.49 s for
+Parquet. The one-time conversion took 62.62 s and paid back by the
+second analysis. See the [benchmark summary](results/parquet/43577/parquet_summary.json).
+
+### Hyperthreading
+
+On `haskell`, the 32-worker and 64-worker process-pool runs each had
+access to 64 logical CPUs across 32 physical cores. Both processed the
+same 132 months. Across five runs per configuration, median runtime fell
+from 8.431 s to 8.193 s (2.8%). The timing ranges overlapped, and node load
+and total memory allocation differed, so this comparison does not isolate
+the effect of hyperthreading.
+
+The figure and summary tables are in `results/hyperthreading/`.
+We verified that the following command regenerated them from a clean
+checkout of `main` using the course Python environment:
+
+```bash
+export PATH=/data/software/envs/ospc/bin:$PATH
+python jobs/plot_hyperthreading.py \
+  --main results/submissions/20261202-170502_haskell_r5_c2.csv \
+  --extra results/submissions/20261207-192655_haskell_r5_c1.csv
+```
