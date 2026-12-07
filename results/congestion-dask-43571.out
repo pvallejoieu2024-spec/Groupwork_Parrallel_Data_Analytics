@@ -1,0 +1,41 @@
+================ EXPERIMENTAL CONDITIONS ================
+Date:            2026-12-07T18:03:51+01:00
+Node:            haskell
+Job ID:          43571
+CPUs (Slurm):    4
+Memory (Slurm):  2048 MiB
+CPU IDs allowed: 16-17,272-273
+Load (1/5/15m):  3.26 9.35 13.60
+Git commit:      a29cd71
+Python:          Python 3.12.15
+pandas:          3.0.6
+--- CPU topology (lscpu) ---
+CPU(s):                                  512
+Model name:                              AMD EPYC 9755 128-Core Processor
+Thread(s) per core:                      2
+Core(s) per socket:                      128
+Socket(s):                               2
+CPU(s) scaling MHz:                      52%
+NUMA node(s):                            2
+--- Which core each allowed CPU belongs to (CPU,CORE,SOCKET,NODE) ---
+16,16,0,0
+17,17,0,0
+272,16,0,0
+273,17,0,0
+==========================================================
+Dask version:    2026.8.0
+Scheduler:       processes
+--- Warming the file cache: reading every CSV in data/OSPC_Flight_Data/raw once (not timed in the results) ---
+Cold read: 13.157 GB in 2.4 s (5.454 GB/s)
+Load after warm-up (1/5/15m): 3.40 9.28 13.56
+------------------------------------------------------------------------------------
+Repetition: 1
+dask  context=slurm  workers=2  months=8  rep=1  total=5.356s  startup=0.798s  parallel_wall=4.377s  write=0.029s
+Repetition: 2
+dask  context=slurm  workers=2  months=8  rep=2  total=5.345s  startup=0.789s  parallel_wall=4.359s  write=0.029s
+Repetition: 3
+dask  context=slurm  workers=2  months=8  rep=3  total=5.320s  startup=0.786s  parallel_wall=4.351s  write=0.029s
+Repetition: 4
+dask  context=slurm  workers=2  months=8  rep=4  total=5.316s  startup=0.780s  parallel_wall=4.351s  write=0.029s
+Repetition: 5
+dask  context=slurm  workers=2  months=8  rep=5  total=5.335s  startup=0.785s  parallel_wall=4.362s  write=0.029s

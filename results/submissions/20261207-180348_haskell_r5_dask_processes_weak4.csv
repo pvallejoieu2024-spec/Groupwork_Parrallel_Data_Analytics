@@ -1,0 +1,4 @@
+kind,workers,months,cpus,mem_gb,repetitions,node,job_id,commit,submitted,scheduler
+dask_weak,2,8,4,2,5,haskell,43571,a29cd71,2026-12-07T18:03:48+01:00,processes
+dask_weak,8,32,16,8,5,haskell,43572,a29cd71,2026-12-07T18:03:48+01:00,processes
+dask_weak,32,128,64,32,5,haskell,43573,a29cd71,2026-12-07T18:03:48+01:00,processes

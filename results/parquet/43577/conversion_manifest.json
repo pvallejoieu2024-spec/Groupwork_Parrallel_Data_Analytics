@@ -1,0 +1,1349 @@
+{
+  "conversion_s": 62.61593564134091,
+  "columns": [
+    "FL_DATE",
+    "DAY_OF_WEEK",
+    "OP_UNIQUE_CARRIER",
+    "ORIGIN",
+    "CRS_DEP_TIME",
+    "DEP_DELAY",
+    "DEP_DEL15",
+    "TAXI_OUT",
+    "CANCELLED",
+    "CARRIER_DELAY",
+    "WEATHER_DELAY",
+    "NAS_DELAY",
+    "SECURITY_DELAY",
+    "LATE_AIRCRAFT_DELAY"
+  ],
+  "compression": "zstd",
+  "projection": "14 analysis columns; source CSVs have 36 columns",
+  "files": [
+    {
+      "source": "data/OSPC_Flight_Data/raw/2015/BTS_Flights_January_2015.csv",
+      "output": "data/OSPC_Flight_Data/parquet/43577/2015/BTS_Flights_January_2015.parquet",
+      "rows": 469968,
+      "csv_bytes": 88105338,
+      "parquet_bytes": 2110725,
+      "source_mtime_ns": 1794825179000000000,
+      "read_s": 0.40517889987677336,
+      "write_s": 0.3729338413104415
+    },
+    {
+      "source": "data/OSPC_Flight_Data/raw/2015/BTS_Flights_February_2015.csv",
+      "output": "data/OSPC_Flight_Data/parquet/43577/2015/BTS_Flights_February_2015.parquet",
+      "rows": 429191,
+      "csv_bytes": 80212991,
+      "parquet_bytes": 2006761,
+      "source_mtime_ns": 1794825338000000000,
+      "read_s": 0.30546774435788393,
+      "write_s": 0.08096397202461958
+    },
+    {
+      "source": "data/OSPC_Flight_Data/raw/2015/BTS_Flights_March_2015.csv",
+      "output": "data/OSPC_Flight_Data/parquet/43577/2015/BTS_Flights_March_2015.parquet",
+      "rows": 504312,
+      "csv_bytes": 94407845,
+      "parquet_bytes": 2238094,
+      "source_mtime_ns": 1794825477000000000,
+      "read_s": 0.3565730219706893,
+      "write_s": 0.09402370266616344
+    },
+    {
+      "source": "data/OSPC_Flight_Data/raw/2015/BTS_Flights_April_2015.csv",
+      "output": "data/OSPC_Flight_Data/parquet/43577/2015/BTS_Flights_April_2015.parquet",
+      "rows": 485151,
+      "csv_bytes": 90829334,
+      "parquet_bytes": 2052498,
+      "source_mtime_ns": 1794825719000000000,
+      "read_s": 0.3377784499898553,
+      "write_s": 0.0858513368293643
+    },
+    {
+      "source": "data/OSPC_Flight_Data/raw/2015/BTS_Flights_May_2015.csv",
+      "output": "data/OSPC_Flight_Data/parquet/43577/2015/BTS_Flights_May_2015.parquet",
+      "rows": 496993,
+      "csv_bytes": 93121905,
+      "parquet_bytes": 2155193,
+      "source_mtime_ns": 1794825836000000000,
+      "read_s": 0.3542252164334059,
+      "write_s": 0.08399023581296206
+    },
+    {
+      "source": "data/OSPC_Flight_Data/raw/2015/BTS_Flights_June_2015.csv",
+      "output": "data/OSPC_Flight_Data/parquet/43577/2015/BTS_Flights_June_2015.parquet",
+      "rows": 503897,
+      "csv_bytes": 94828050,
+      "parquet_bytes": 2390816,
+      "source_mtime_ns": 1794826026000000000,
+      "read_s": 0.3622615449130535,
+      "write_s": 0.09955229982733727
+    },
+    {
+      "source": "data/OSPC_Flight_Data/raw/2015/BTS_Flights_July_2015.csv",
+      "output": "data/OSPC_Flight_Data/parquet/43577/2015/BTS_Flights_July_2015.parquet",
+      "rows": 520718,
+      "csv_bytes": 97911227,
+      "parquet_bytes": 2273163,
+      "source_mtime_ns": 1794826167000000000,
+      "read_s": 0.3726041866466403,
+      "write_s": 0.09293895680457354
+    },
+    {
+      "source": "data/OSPC_Flight_Data/raw/2015/BTS_Flights_August_2015.csv",
+      "output": "data/OSPC_Flight_Data/parquet/43577/2015/BTS_Flights_August_2015.parquet",
+      "rows": 510536,
+      "csv_bytes": 95715990,
+      "parquet_bytes": 2246268,
+      "source_mtime_ns": 1794826290000000000,
+      "read_s": 0.36120383720844984,
+      "write_s": 0.0878047114238143
+    },
+    {
+      "source": "data/OSPC_Flight_Data/raw/2015/BTS_Flights_September_2015.csv",
+      "output": "data/OSPC_Flight_Data/parquet/43577/2015/BTS_Flights_September_2015.parquet",
+      "rows": 464946,
+      "csv_bytes": 86682683,
+      "parquet_bytes": 1902352,
+      "source_mtime_ns": 1794826408000000000,
+      "read_s": 0.32043787837028503,
+      "write_s": 0.07802648842334747
+    },
+    {
+      "source": "data/OSPC_Flight_Data/raw/2015/BTS_Flights_October_2015.csv",
+      "output": "data/OSPC_Flight_Data/parquet/43577/2015/BTS_Flights_October_2015.parquet",
+      "rows": 486165,
+      "csv_bytes": 91036722,
+      "parquet_bytes": 1944953,
+      "source_mtime_ns": 1794826494000000000,
+      "read_s": 0.33773497585207224,
+      "write_s": 0.08128579426556826
+    },
+    {
+      "source": "data/OSPC_Flight_Data/raw/2015/BTS_Flights_November_2015.csv",
+      "output": "data/OSPC_Flight_Data/parquet/43577/2015/BTS_Flights_November_2015.parquet",
+      "rows": 467972,
+      "csv_bytes": 87853584,
+      "parquet_bytes": 1978479,
+      "source_mtime_ns": 1794826580000000000,
+      "read_s": 0.32658748887479305,
+      "write_s": 0.07782264892011881
+    },
+    {
+      "source": "data/OSPC_Flight_Data/raw/2015/BTS_Flights_December_2015.csv",
+      "output": "data/OSPC_Flight_Data/parquet/43577/2015/BTS_Flights_December_2015.parquet",
+      "rows": 479230,
+      "csv_bytes": 90443086,
+      "parquet_bytes": 2174861,
+      "source_mtime_ns": 1794826718000000000,
+      "read_s": 0.3400493822991848,
+      "write_s": 0.0856305118650198
+    },
+    {
+      "source": "data/OSPC_Flight_Data/raw/2016/BTS_Flights_January_2016.csv",
+      "output": "data/OSPC_Flight_Data/parquet/43577/2016/BTS_Flights_January_2016.parquet",
+      "rows": 445827,
+      "csv_bytes": 83004728,
+      "parquet_bytes": 1922759,
+      "source_mtime_ns": 1794826811000000000,
+      "read_s": 0.3108755052089691,
+      "write_s": 0.07585372123867273
+    },
+    {
+      "source": "data/OSPC_Flight_Data/raw/2016/BTS_Flights_February_2016.csv",
+      "output": "data/OSPC_Flight_Data/parquet/43577/2016/BTS_Flights_February_2016.parquet",
+      "rows": 423889,
+      "csv_bytes": 79002357,
+      "parquet_bytes": 1806370,
+      "source_mtime_ns": 1794826909000000000,
+      "read_s": 0.29485194105654955,
+      "write_s": 0.08061938546597958
+    },
+    {
+      "source": "data/OSPC_Flight_Data/raw/2016/BTS_Flights_March_2016.csv",
+      "output": "data/OSPC_Flight_Data/parquet/43577/2016/BTS_Flights_March_2016.parquet",
+      "rows": 479122,
+      "csv_bytes": 89692976,
+      "parquet_bytes": 2067150,
+      "source_mtime_ns": 1794827084000000000,
+      "read_s": 0.33607751689851284,
+      "write_s": 0.08114088233560324
+    },
+    {
+      "source": "data/OSPC_Flight_Data/raw/2016/BTS_Flights_April_2016.csv",
+      "output": "data/OSPC_Flight_Data/parquet/43577/2016/BTS_Flights_April_2016.parquet",
+      "rows": 461630,
+      "csv_bytes": 86122222,
+      "parquet_bytes": 1938959,
+      "source_mtime_ns": 1794827308000000000,
+      "read_s": 0.32288823556154966,
+      "write_s": 0.07636702619493008
+    },
+    {
+      "source": "data/OSPC_Flight_Data/raw/2016/BTS_Flights_May_2016.csv",
+      "output": "data/OSPC_Flight_Data/parquet/43577/2016/BTS_Flights_May_2016.parquet",
+      "rows": 479358,
+      "csv_bytes": 89611344,
+      "parquet_bytes": 1989763,
+      "source_mtime_ns": 1794827430000000000,
+      "read_s": 0.33406301215291023,
+      "write_s": 0.07836478669196367
+    },
+    {
+      "source": "data/OSPC_Flight_Data/raw/2016/BTS_Flights_June_2016.csv",
+      "output": "data/OSPC_Flight_Data/parquet/43577/2016/BTS_Flights_June_2016.parquet",
+      "rows": 487637,
+      "csv_bytes": 91608157,
+      "parquet_bytes": 2170627,
+      "source_mtime_ns": 1794827680000000000,
+      "read_s": 0.3476925417780876,
+      "write_s": 0.08683773688971996
+    },
+    {
+      "source": "data/OSPC_Flight_Data/raw/2016/BTS_Flights_July_2016.csv",
+      "output": "data/OSPC_Flight_Data/parquet/43577/2016/BTS_Flights_July_2016.parquet",
+      "rows": 502457,
+      "csv_bytes": 94502435,
+      "parquet_bytes": 2267521,
+      "source_mtime_ns": 1794827946000000000,
+      "read_s": 0.36119830049574375,
+      "write_s": 0.09216813184320927
+    },
+    {
+      "source": "data/OSPC_Flight_Data/raw/2016/BTS_Flights_August_2016.csv",
+      "output": "data/OSPC_Flight_Data/parquet/43577/2016/BTS_Flights_August_2016.parquet",
+      "rows": 498347,
+      "csv_bytes": 93593644,
+      "parquet_bytes": 2232788,
+      "source_mtime_ns": 1794828169000000000,
+      "read_s": 0.35412651114165783,
+      "write_s": 0.1000974029302597
+    },
+    {
+      "source": "data/OSPC_Flight_Data/raw/2016/BTS_Flights_September_2016.csv",
+      "output": "data/OSPC_Flight_Data/parquet/43577/2016/BTS_Flights_September_2016.parquet",
+      "rows": 454878,
+      "csv_bytes": 84893354,
+      "parquet_bytes": 1885372,
+      "source_mtime_ns": 1794828277000000000,
+      "read_s": 0.31811687257140875,
+      "write_s": 0.0744886714965105
+    },
+    {
+      "source": "data/OSPC_Flight_Data/raw/2016/BTS_Flights_October_2016.csv",
+      "output": "data/OSPC_Flight_Data/parquet/43577/2016/BTS_Flights_October_2016.parquet",
+      "rows": 472626,
+      "csv_bytes": 88490128,
+      "parquet_bytes": 1908706,
+      "source_mtime_ns": 1794828472000000000,
+      "read_s": 0.3285480048507452,
+      "write_s": 0.07685375213623047
+    },
+    {
+      "source": "data/OSPC_Flight_Data/raw/2016/BTS_Flights_November_2016.csv",
+      "output": "data/OSPC_Flight_Data/parquet/43577/2016/BTS_Flights_November_2016.parquet",
+      "rows": 450938,
+      "csv_bytes": 84557578,
+      "parquet_bytes": 1903641,
+      "source_mtime_ns": 1794828643000000000,
+      "read_s": 0.31255752965807915,
+      "write_s": 0.10060499049723148
+    },
+    {
+      "source": "data/OSPC_Flight_Data/raw/2016/BTS_Flights_December_2016.csv",
+      "output": "data/OSPC_Flight_Data/parquet/43577/2016/BTS_Flights_December_2016.parquet",
+      "rows": 460949,
+      "csv_bytes": 87195248,
+      "parquet_bytes": 2046319,
+      "source_mtime_ns": 1794828818000000000,
+      "read_s": 0.33116749022156,
+      "write_s": 0.08431860897690058
+    },
+    {
+      "source": "data/OSPC_Flight_Data/raw/2017/BTS_Flights_January_2017.csv",
+      "output": "data/OSPC_Flight_Data/parquet/43577/2017/BTS_Flights_January_2017.parquet",
+      "rows": 450017,
+      "csv_bytes": 84555217,
+      "parquet_bytes": 2039176,
+      "source_mtime_ns": 1794828978000000000,
+      "read_s": 0.31724519841372967,
+      "write_s": 0.08124803937971592
+    },
+    {
+      "source": "data/OSPC_Flight_Data/raw/2017/BTS_Flights_February_2017.csv",
+      "output": "data/OSPC_Flight_Data/parquet/43577/2017/BTS_Flights_February_2017.parquet",
+      "rows": 410517,
+      "csv_bytes": 76619362,
+      "parquet_bytes": 1725185,
+      "source_mtime_ns": 1794830126000000000,
+      "read_s": 0.2832939699292183,
+      "write_s": 0.06969344429671764
+    },
+    {
+      "source": "data/OSPC_Flight_Data/raw/2017/BTS_Flights_March_2017.csv",
+      "output": "data/OSPC_Flight_Data/parquet/43577/2017/BTS_Flights_March_2017.parquet",
+      "rows": 488597,
+      "csv_bytes": 91413358,
+      "parquet_bytes": 2146534,
+      "source_mtime_ns": 1794830299000000000,
+      "read_s": 0.33828752022236586,
+      "write_s": 0.08392781484872103
+    },
+    {
+      "source": "data/OSPC_Flight_Data/raw/2017/BTS_Flights_April_2017.csv",
+      "output": "data/OSPC_Flight_Data/parquet/43577/2017/BTS_Flights_April_2017.parquet",
+      "rows": 468329,
+      "csv_bytes": 87849133,
+      "parquet_bytes": 1976900,
+      "source_mtime_ns": 1794830370000000000,
+      "read_s": 0.32826930470764637,
+      "write_s": 0.08090803027153015
+    },
+    {
+      "source": "data/OSPC_Flight_Data/raw/2017/BTS_Flights_May_2017.csv",
+      "output": "data/OSPC_Flight_Data/parquet/43577/2017/BTS_Flights_May_2017.parquet",
+      "rows": 486483,
+      "csv_bytes": 91364031,
+      "parquet_bytes": 2027847,
+      "source_mtime_ns": 1794830477000000000,
+      "read_s": 0.3408597353845835,
+      "write_s": 0.10536579694598913
+    },
+    {
+      "source": "data/OSPC_Flight_Data/raw/2017/BTS_Flights_June_2017.csv",
+      "output": "data/OSPC_Flight_Data/parquet/43577/2017/BTS_Flights_June_2017.parquet",
+      "rows": 494266,
+      "csv_bytes": 93076216,
+      "parquet_bytes": 2231396,
+      "source_mtime_ns": 1794830570000000000,
+      "read_s": 0.34979062899947166,
+      "write_s": 0.08750969730317593
+    },
+    {
+      "source": "data/OSPC_Flight_Data/raw/2017/BTS_Flights_July_2017.csv",
+      "output": "data/OSPC_Flight_Data/parquet/43577/2017/BTS_Flights_July_2017.parquet",
+      "rows": 509070,
+      "csv_bytes": 95808542,
+      "parquet_bytes": 2205193,
+      "source_mtime_ns": 1794830669000000000,
+      "read_s": 0.3590201633051038,
+      "write_s": 0.09076119214296341
+    },
+    {
+      "source": "data/OSPC_Flight_Data/raw/2017/BTS_Flights_August_2017.csv",
+      "output": "data/OSPC_Flight_Data/parquet/43577/2017/BTS_Flights_August_2017.parquet",
+      "rows": 510451,
+      "csv_bytes": 95666675,
+      "parquet_bytes": 2250167,
+      "source_mtime_ns": 1794830781000000000,
+      "read_s": 0.3579256534576416,
+      "write_s": 0.10502413380891085
+    },
+    {
+      "source": "data/OSPC_Flight_Data/raw/2017/BTS_Flights_September_2017.csv",
+      "output": "data/OSPC_Flight_Data/parquet/43577/2017/BTS_Flights_September_2017.parquet",
+      "rows": 458727,
+      "csv_bytes": 84919634,
+      "parquet_bytes": 1865316,
+      "source_mtime_ns": 1794830882000000000,
+      "read_s": 0.3125654524192214,
+      "write_s": 0.07297429349273443
+    },
+    {
+      "source": "data/OSPC_Flight_Data/raw/2017/BTS_Flights_October_2017.csv",
+      "output": "data/OSPC_Flight_Data/parquet/43577/2017/BTS_Flights_October_2017.parquet",
+      "rows": 479797,
+      "csv_bytes": 90036538,
+      "parquet_bytes": 1959361,
+      "source_mtime_ns": 1794830976000000000,
+      "read_s": 0.33359632547944784,
+      "write_s": 0.0783657981082797
+    },
+    {
+      "source": "data/OSPC_Flight_Data/raw/2017/BTS_Flights_November_2017.csv",
+      "output": "data/OSPC_Flight_Data/parquet/43577/2017/BTS_Flights_November_2017.parquet",
+      "rows": 454162,
+      "csv_bytes": 85012592,
+      "parquet_bytes": 1789875,
+      "source_mtime_ns": 1794831065000000000,
+      "read_s": 0.3109406605362892,
+      "write_s": 0.0770891485735774
+    },
+    {
+      "source": "data/OSPC_Flight_Data/raw/2017/BTS_Flights_December_2017.csv",
+      "output": "data/OSPC_Flight_Data/parquet/43577/2017/BTS_Flights_December_2017.parquet",
+      "rows": 464205,
+      "csv_bytes": 87512625,
+      "parquet_bytes": 2027447,
+      "source_mtime_ns": 1794831207000000000,
+      "read_s": 0.32809570897370577,
+      "write_s": 0.0787972928956151
+    },
+    {
+      "source": "data/OSPC_Flight_Data/raw/2018/BTS_Flights_January_2018.csv",
+      "output": "data/OSPC_Flight_Data/parquet/43577/2018/BTS_Flights_January_2018.parquet",
+      "rows": 570138,
+      "csv_bytes": 106495598,
+      "parquet_bytes": 2502625,
+      "source_mtime_ns": 1794831313000000000,
+      "read_s": 0.40087564568966627,
+      "write_s": 0.09825280867516994
+    },
+    {
+      "source": "data/OSPC_Flight_Data/raw/2018/BTS_Flights_February_2018.csv",
+      "output": "data/OSPC_Flight_Data/parquet/43577/2018/BTS_Flights_February_2018.parquet",
+      "rows": 520769,
+      "csv_bytes": 97731592,
+      "parquet_bytes": 2266946,
+      "source_mtime_ns": 1794831429000000000,
+      "read_s": 0.36546521820127964,
+      "write_s": 0.09893859829753637
+    },
+    {
+      "source": "data/OSPC_Flight_Data/raw/2018/BTS_Flights_March_2018.csv",
+      "output": "data/OSPC_Flight_Data/parquet/43577/2018/BTS_Flights_March_2018.parquet",
+      "rows": 612034,
+      "csv_bytes": 114164842,
+      "parquet_bytes": 2590716,
+      "source_mtime_ns": 1794831529000000000,
+      "read_s": 0.42679399251937866,
+      "write_s": 0.10207572393119335
+    },
+    {
+      "source": "data/OSPC_Flight_Data/raw/2018/BTS_Flights_April_2018.csv",
+      "output": "data/OSPC_Flight_Data/parquet/43577/2018/BTS_Flights_April_2018.parquet",
+      "rows": 596078,
+      "csv_bytes": 111816656,
+      "parquet_bytes": 2564785,
+      "source_mtime_ns": 1794831624000000000,
+      "read_s": 0.4178682751953602,
+      "write_s": 0.11151289381086826
+    },
+    {
+      "source": "data/OSPC_Flight_Data/raw/2018/BTS_Flights_May_2018.csv",
+      "output": "data/OSPC_Flight_Data/parquet/43577/2018/BTS_Flights_May_2018.parquet",
+      "rows": 616573,
+      "csv_bytes": 115867322,
+      "parquet_bytes": 2631531,
+      "source_mtime_ns": 1794831696000000000,
+      "read_s": 0.4354993449524045,
+      "write_s": 0.10502273216843605
+    },
+    {
+      "source": "data/OSPC_Flight_Data/raw/2018/BTS_Flights_June_2018.csv",
+      "output": "data/OSPC_Flight_Data/parquet/43577/2018/BTS_Flights_June_2018.parquet",
+      "rows": 626217,
+      "csv_bytes": 117884244,
+      "parquet_bytes": 2836048,
+      "source_mtime_ns": 1794831831000000000,
+      "read_s": 0.4473916282877326,
+      "write_s": 0.117748131044209
+    },
+    {
+      "source": "data/OSPC_Flight_Data/raw/2018/BTS_Flights_July_2018.csv",
+      "output": "data/OSPC_Flight_Data/parquet/43577/2018/BTS_Flights_July_2018.parquet",
+      "rows": 645317,
+      "csv_bytes": 121609630,
+      "parquet_bytes": 2893035,
+      "source_mtime_ns": 1794831953000000000,
+      "read_s": 0.45765478257089853,
+      "write_s": 0.11971321329474449
+    },
+    {
+      "source": "data/OSPC_Flight_Data/raw/2018/BTS_Flights_August_2018.csv",
+      "output": "data/OSPC_Flight_Data/parquet/43577/2018/BTS_Flights_August_2018.parquet",
+      "rows": 637103,
+      "csv_bytes": 120078588,
+      "parquet_bytes": 2887795,
+      "source_mtime_ns": 1794832080000000000,
+      "read_s": 0.45352461375296116,
+      "write_s": 0.13000460993498564
+    },
+    {
+      "source": "data/OSPC_Flight_Data/raw/2018/BTS_Flights_September_2018.csv",
+      "output": "data/OSPC_Flight_Data/parquet/43577/2018/BTS_Flights_September_2018.parquet",
+      "rows": 585765,
+      "csv_bytes": 109651878,
+      "parquet_bytes": 2500324,
+      "source_mtime_ns": 1794832484000000000,
+      "read_s": 0.40968340914696455,
+      "write_s": 0.09782885387539864
+    },
+    {
+      "source": "data/OSPC_Flight_Data/raw/2018/BTS_Flights_October_2018.csv",
+      "output": "data/OSPC_Flight_Data/parquet/43577/2018/BTS_Flights_October_2018.parquet",
+      "rows": 616128,
+      "csv_bytes": 116084428,
+      "parquet_bytes": 2615828,
+      "source_mtime_ns": 1794832606000000000,
+      "read_s": 0.4315300025045872,
+      "write_s": 0.1108388714492321
+    },
+    {
+      "source": "data/OSPC_Flight_Data/raw/2018/BTS_Flights_November_2018.csv",
+      "output": "data/OSPC_Flight_Data/parquet/43577/2018/BTS_Flights_November_2018.parquet",
+      "rows": 586231,
+      "csv_bytes": 110748952,
+      "parquet_bytes": 2648847,
+      "source_mtime_ns": 1794832732000000000,
+      "read_s": 0.41262503899633884,
+      "write_s": 0.11014219652861357
+    },
+    {
+      "source": "data/OSPC_Flight_Data/raw/2018/BTS_Flights_December_2018.csv",
+      "output": "data/OSPC_Flight_Data/parquet/43577/2018/BTS_Flights_December_2018.parquet",
+      "rows": 593842,
+      "csv_bytes": 112133005,
+      "parquet_bytes": 2598666,
+      "source_mtime_ns": 1794832875000000000,
+      "read_s": 0.41874043084681034,
+      "write_s": 0.10528911463916302
+    },
+    {
+      "source": "data/OSPC_Flight_Data/raw/2019/BTS_Flights_January_2019.csv",
+      "output": "data/OSPC_Flight_Data/parquet/43577/2019/BTS_Flights_January_2019.parquet",
+      "rows": 583985,
+      "csv_bytes": 109258995,
+      "parquet_bytes": 2558387,
+      "source_mtime_ns": 1794833012000000000,
+      "read_s": 0.4070485718548298,
+      "write_s": 0.10161155089735985
+    },
+    {
+      "source": "data/OSPC_Flight_Data/raw/2019/BTS_Flights_February_2019.csv",
+      "output": "data/OSPC_Flight_Data/parquet/43577/2019/BTS_Flights_February_2019.parquet",
+      "rows": 533175,
+      "csv_bytes": 100289356,
+      "parquet_bytes": 2447388,
+      "source_mtime_ns": 1794833087000000000,
+      "read_s": 0.37831086479127407,
+      "write_s": 0.11423658207058907
+    },
+    {
+      "source": "data/OSPC_Flight_Data/raw/2019/BTS_Flights_March_2019.csv",
+      "output": "data/OSPC_Flight_Data/parquet/43577/2019/BTS_Flights_March_2019.parquet",
+      "rows": 632074,
+      "csv_bytes": 118283097,
+      "parquet_bytes": 2634788,
+      "source_mtime_ns": 1794833204000000000,
+      "read_s": 0.4416396012529731,
+      "write_s": 0.10633156821131706
+    },
+    {
+      "source": "data/OSPC_Flight_Data/raw/2019/BTS_Flights_April_2019.csv",
+      "output": "data/OSPC_Flight_Data/parquet/43577/2019/BTS_Flights_April_2019.parquet",
+      "rows": 612023,
+      "csv_bytes": 114582721,
+      "parquet_bytes": 2647959,
+      "source_mtime_ns": 1794833324000000000,
+      "read_s": 0.4260286260396242,
+      "write_s": 0.12703588977456093
+    },
+    {
+      "source": "data/OSPC_Flight_Data/raw/2019/BTS_Flights_May_2019.csv",
+      "output": "data/OSPC_Flight_Data/parquet/43577/2019/BTS_Flights_May_2019.parquet",
+      "rows": 636390,
+      "csv_bytes": 119542945,
+      "parquet_bytes": 2775221,
+      "source_mtime_ns": 1794833497000000000,
+      "read_s": 0.4466621754691005,
+      "write_s": 0.1127278320491314
+    },
+    {
+      "source": "data/OSPC_Flight_Data/raw/2019/BTS_Flights_June_2019.csv",
+      "output": "data/OSPC_Flight_Data/parquet/43577/2019/BTS_Flights_June_2019.parquet",
+      "rows": 636691,
+      "csv_bytes": 120224272,
+      "parquet_bytes": 2996960,
+      "source_mtime_ns": 1794833558000000000,
+      "read_s": 0.44981249049305916,
+      "write_s": 0.13579574320465326
+    },
+    {
+      "source": "data/OSPC_Flight_Data/raw/2019/BTS_Flights_July_2019.csv",
+      "output": "data/OSPC_Flight_Data/parquet/43577/2019/BTS_Flights_July_2019.parquet",
+      "rows": 659029,
+      "csv_bytes": 123966542,
+      "parquet_bytes": 2941190,
+      "source_mtime_ns": 1794834177000000000,
+      "read_s": 0.4667202765122056,
+      "write_s": 0.1266877083107829
+    },
+    {
+      "source": "data/OSPC_Flight_Data/raw/2019/BTS_Flights_August_2019.csv",
+      "output": "data/OSPC_Flight_Data/parquet/43577/2019/BTS_Flights_August_2019.parquet",
+      "rows": 658461,
+      "csv_bytes": 123875891,
+      "parquet_bytes": 2931699,
+      "source_mtime_ns": 1794834434000000000,
+      "read_s": 0.47154663875699043,
+      "write_s": 0.13359574601054192
+    },
+    {
+      "source": "data/OSPC_Flight_Data/raw/2019/BTS_Flights_September_2019.csv",
+      "output": "data/OSPC_Flight_Data/parquet/43577/2019/BTS_Flights_September_2019.parquet",
+      "rows": 605979,
+      "csv_bytes": 113079118,
+      "parquet_bytes": 2500547,
+      "source_mtime_ns": 1794834681000000000,
+      "read_s": 0.4218098372220993,
+      "write_s": 0.10897963587194681
+    },
+    {
+      "source": "data/OSPC_Flight_Data/raw/2019/BTS_Flights_October_2019.csv",
+      "output": "data/OSPC_Flight_Data/parquet/43577/2019/BTS_Flights_October_2019.parquet",
+      "rows": 636014,
+      "csv_bytes": 119918688,
+      "parquet_bytes": 2641434,
+      "source_mtime_ns": 1794834955000000000,
+      "read_s": 0.44740434642881155,
+      "write_s": 0.11084207519888878
+    },
+    {
+      "source": "data/OSPC_Flight_Data/raw/2019/BTS_Flights_November_2019.csv",
+      "output": "data/OSPC_Flight_Data/parquet/43577/2019/BTS_Flights_November_2019.parquet",
+      "rows": 602453,
+      "csv_bytes": 113350040,
+      "parquet_bytes": 2578295,
+      "source_mtime_ns": 1794835089000000000,
+      "read_s": 0.41653214022517204,
+      "write_s": 0.11000051815062761
+    },
+    {
+      "source": "data/OSPC_Flight_Data/raw/2019/BTS_Flights_December_2019.csv",
+      "output": "data/OSPC_Flight_Data/parquet/43577/2019/BTS_Flights_December_2019.parquet",
+      "rows": 625763,
+      "csv_bytes": 118572992,
+      "parquet_bytes": 2983453,
+      "source_mtime_ns": 1794835746000000000,
+      "read_s": 0.4525939151644707,
+      "write_s": 0.12248335964977741
+    },
+    {
+      "source": "data/OSPC_Flight_Data/raw/2020/BTS_Flights_January_2020.csv",
+      "output": "data/OSPC_Flight_Data/parquet/43577/2020/BTS_Flights_January_2020.parquet",
+      "rows": 607346,
+      "csv_bytes": 113512138,
+      "parquet_bytes": 2602786,
+      "source_mtime_ns": 1794835853000000000,
+      "read_s": 0.42486134730279446,
+      "write_s": 0.10281864739954472
+    },
+    {
+      "source": "data/OSPC_Flight_Data/raw/2020/BTS_Flights_February_2020.csv",
+      "output": "data/OSPC_Flight_Data/parquet/43577/2020/BTS_Flights_February_2020.parquet",
+      "rows": 574268,
+      "csv_bytes": 107572651,
+      "parquet_bytes": 2414562,
+      "source_mtime_ns": 1794835947000000000,
+      "read_s": 0.40251759346574545,
+      "write_s": 0.10282077081501484
+    },
+    {
+      "source": "data/OSPC_Flight_Data/raw/2020/BTS_Flights_March_2020.csv",
+      "output": "data/OSPC_Flight_Data/parquet/43577/2020/BTS_Flights_March_2020.parquet",
+      "rows": 648229,
+      "csv_bytes": 115774196,
+      "parquet_bytes": 2549648,
+      "source_mtime_ns": 1794836053000000000,
+      "read_s": 0.42862200271338224,
+      "write_s": 0.10742607899010181
+    },
+    {
+      "source": "data/OSPC_Flight_Data/raw/2020/BTS_Flights_April_2020.csv",
+      "output": "data/OSPC_Flight_Data/parquet/43577/2020/BTS_Flights_April_2020.parquet",
+      "rows": 313382,
+      "csv_bytes": 51878302,
+      "parquet_bytes": 1071741,
+      "source_mtime_ns": 1794836105000000000,
+      "read_s": 0.1974657690152526,
+      "write_s": 0.0543191060423851
+    },
+    {
+      "source": "data/OSPC_Flight_Data/raw/2020/BTS_Flights_May_2020.csv",
+      "output": "data/OSPC_Flight_Data/parquet/43577/2020/BTS_Flights_May_2020.parquet",
+      "rows": 180617,
+      "csv_bytes": 32941428,
+      "parquet_bytes": 599861,
+      "source_mtime_ns": 1794836206000000000,
+      "read_s": 0.12438084278255701,
+      "write_s": 0.027571299113333225
+    },
+    {
+      "source": "data/OSPC_Flight_Data/raw/2020/BTS_Flights_June_2020.csv",
+      "output": "data/OSPC_Flight_Data/parquet/43577/2020/BTS_Flights_June_2020.parquet",
+      "rows": 223732,
+      "csv_bytes": 41474288,
+      "parquet_bytes": 763361,
+      "source_mtime_ns": 1794836269000000000,
+      "read_s": 0.15510015562176704,
+      "write_s": 0.03218825347721577
+    },
+    {
+      "source": "data/OSPC_Flight_Data/raw/2020/BTS_Flights_July_2020.csv",
+      "output": "data/OSPC_Flight_Data/parquet/43577/2020/BTS_Flights_July_2020.parquet",
+      "rows": 352888,
+      "csv_bytes": 65565330,
+      "parquet_bytes": 1243420,
+      "source_mtime_ns": 1794836351000000000,
+      "read_s": 0.24130653403699398,
+      "write_s": 0.06762715242803097
+    },
+    {
+      "source": "data/OSPC_Flight_Data/raw/2020/BTS_Flights_August_2020.csv",
+      "output": "data/OSPC_Flight_Data/parquet/43577/2020/BTS_Flights_August_2020.parquet",
+      "rows": 376715,
+      "csv_bytes": 69849239,
+      "parquet_bytes": 1305354,
+      "source_mtime_ns": 1794836464000000000,
+      "read_s": 0.255524018779397,
+      "write_s": 0.058138868771493435
+    },
+    {
+      "source": "data/OSPC_Flight_Data/raw/2020/BTS_Flights_September_2020.csv",
+      "output": "data/OSPC_Flight_Data/parquet/43577/2020/BTS_Flights_September_2020.parquet",
+      "rows": 323347,
+      "csv_bytes": 59950917,
+      "parquet_bytes": 1148310,
+      "source_mtime_ns": 1794836566000000000,
+      "read_s": 0.22115900088101625,
+      "write_s": 0.04874985013157129
+    },
+    {
+      "source": "data/OSPC_Flight_Data/raw/2020/BTS_Flights_October_2020.csv",
+      "output": "data/OSPC_Flight_Data/parquet/43577/2020/BTS_Flights_October_2020.parquet",
+      "rows": 352106,
+      "csv_bytes": 65821140,
+      "parquet_bytes": 1323234,
+      "source_mtime_ns": 1794836642000000000,
+      "read_s": 0.24284218437969685,
+      "write_s": 0.0551706301048398
+    },
+    {
+      "source": "data/OSPC_Flight_Data/raw/2020/BTS_Flights_November_2020.csv",
+      "output": "data/OSPC_Flight_Data/parquet/43577/2020/BTS_Flights_November_2020.parquet",
+      "rows": 364367,
+      "csv_bytes": 68048195,
+      "parquet_bytes": 1393644,
+      "source_mtime_ns": 1794836698000000000,
+      "read_s": 0.25184197910130024,
+      "write_s": 0.05716376379132271
+    },
+    {
+      "source": "data/OSPC_Flight_Data/raw/2020/BTS_Flights_December_2020.csv",
+      "output": "data/OSPC_Flight_Data/parquet/43577/2020/BTS_Flights_December_2020.parquet",
+      "rows": 371357,
+      "csv_bytes": 69662054,
+      "parquet_bytes": 1508430,
+      "source_mtime_ns": 1794836776000000000,
+      "read_s": 0.25871445517987013,
+      "write_s": 0.06149899400770664
+    },
+    {
+      "source": "data/OSPC_Flight_Data/raw/2021/BTS_Flights_January_2021.csv",
+      "output": "data/OSPC_Flight_Data/parquet/43577/2021/BTS_Flights_January_2021.parquet",
+      "rows": 361428,
+      "csv_bytes": 67313406,
+      "parquet_bytes": 1466728,
+      "source_mtime_ns": 1794836883000000000,
+      "read_s": 0.24819868709892035,
+      "write_s": 0.05911659635603428
+    },
+    {
+      "source": "data/OSPC_Flight_Data/raw/2021/BTS_Flights_February_2021.csv",
+      "output": "data/OSPC_Flight_Data/parquet/43577/2021/BTS_Flights_February_2021.parquet",
+      "rows": 332468,
+      "csv_bytes": 61546417,
+      "parquet_bytes": 1394652,
+      "source_mtime_ns": 1794837000000000000,
+      "read_s": 0.23315186146646738,
+      "write_s": 0.05933673121035099
+    },
+    {
+      "source": "data/OSPC_Flight_Data/raw/2021/BTS_Flights_March_2021.csv",
+      "output": "data/OSPC_Flight_Data/parquet/43577/2021/BTS_Flights_March_2021.parquet",
+      "rows": 444476,
+      "csv_bytes": 82718045,
+      "parquet_bytes": 1763343,
+      "source_mtime_ns": 1794837146000000000,
+      "read_s": 0.30628445837646723,
+      "write_s": 0.07188086304813623
+    },
+    {
+      "source": "data/OSPC_Flight_Data/raw/2021/BTS_Flights_April_2021.csv",
+      "output": "data/OSPC_Flight_Data/parquet/43577/2021/BTS_Flights_April_2021.parquet",
+      "rows": 450637,
+      "csv_bytes": 84027498,
+      "parquet_bytes": 1729451,
+      "source_mtime_ns": 1794837348000000000,
+      "read_s": 0.31044719368219376,
+      "write_s": 0.07210237998515368
+    },
+    {
+      "source": "data/OSPC_Flight_Data/raw/2021/BTS_Flights_May_2021.csv",
+      "output": "data/OSPC_Flight_Data/parquet/43577/2021/BTS_Flights_May_2021.parquet",
+      "rows": 495544,
+      "csv_bytes": 92703743,
+      "parquet_bytes": 1950998,
+      "source_mtime_ns": 1794837598000000000,
+      "read_s": 0.34468551632016897,
+      "write_s": 0.08145478460937738
+    },
+    {
+      "source": "data/OSPC_Flight_Data/raw/2021/BTS_Flights_June_2021.csv",
+      "output": "data/OSPC_Flight_Data/parquet/43577/2021/BTS_Flights_June_2021.parquet",
+      "rows": 546124,
+      "csv_bytes": 103161606,
+      "parquet_bytes": 2466205,
+      "source_mtime_ns": 1794837760000000000,
+      "read_s": 0.3963163550943136,
+      "write_s": 0.1168255927041173
+    },
+    {
+      "source": "data/OSPC_Flight_Data/raw/2021/BTS_Flights_July_2021.csv",
+      "output": "data/OSPC_Flight_Data/parquet/43577/2021/BTS_Flights_July_2021.parquet",
+      "rows": 583258,
+      "csv_bytes": 110332740,
+      "parquet_bytes": 2662194,
+      "source_mtime_ns": 1794837958000000000,
+      "read_s": 0.4209254151210189,
+      "write_s": 0.1149447550997138
+    },
+    {
+      "source": "data/OSPC_Flight_Data/raw/2021/BTS_Flights_August_2021.csv",
+      "output": "data/OSPC_Flight_Data/parquet/43577/2021/BTS_Flights_August_2021.parquet",
+      "rows": 579179,
+      "csv_bytes": 108842024,
+      "parquet_bytes": 2606638,
+      "source_mtime_ns": 1794838101000000000,
+      "read_s": 0.41318918857723475,
+      "write_s": 0.11031543184071779
+    },
+    {
+      "source": "data/OSPC_Flight_Data/raw/2021/BTS_Flights_September_2021.csv",
+      "output": "data/OSPC_Flight_Data/parquet/43577/2021/BTS_Flights_September_2021.parquet",
+      "rows": 538051,
+      "csv_bytes": 100436056,
+      "parquet_bytes": 2278180,
+      "source_mtime_ns": 1794838214000000000,
+      "read_s": 0.37333106622099876,
+      "write_s": 0.09326748177409172
+    },
+    {
+      "source": "data/OSPC_Flight_Data/raw/2021/BTS_Flights_October_2021.csv",
+      "output": "data/OSPC_Flight_Data/parquet/43577/2021/BTS_Flights_October_2021.parquet",
+      "rows": 564788,
+      "csv_bytes": 106323149,
+      "parquet_bytes": 2505613,
+      "source_mtime_ns": 1794838629000000000,
+      "read_s": 0.4015412963926792,
+      "write_s": 0.10410240851342678
+    },
+    {
+      "source": "data/OSPC_Flight_Data/raw/2021/BTS_Flights_November_2021.csv",
+      "output": "data/OSPC_Flight_Data/parquet/43577/2021/BTS_Flights_November_2021.parquet",
+      "rows": 547559,
+      "csv_bytes": 103051012,
+      "parquet_bytes": 2464691,
+      "source_mtime_ns": 1794838781000000000,
+      "read_s": 0.3856002427637577,
+      "write_s": 0.09619459882378578
+    },
+    {
+      "source": "data/OSPC_Flight_Data/raw/2021/BTS_Flights_December_2021.csv",
+      "output": "data/OSPC_Flight_Data/parquet/43577/2021/BTS_Flights_December_2021.parquet",
+      "rows": 551885,
+      "csv_bytes": 104344948,
+      "parquet_bytes": 2584243,
+      "source_mtime_ns": 1794838966000000000,
+      "read_s": 0.3931356752291322,
+      "write_s": 0.10294291097670794
+    },
+    {
+      "source": "data/OSPC_Flight_Data/raw/2022/BTS_Flights_January_2022.csv",
+      "output": "data/OSPC_Flight_Data/parquet/43577/2022/BTS_Flights_January_2022.parquet",
+      "rows": 537902,
+      "csv_bytes": 99876470,
+      "parquet_bytes": 2415854,
+      "source_mtime_ns": 1794839256000000000,
+      "read_s": 0.37831974867731333,
+      "write_s": 0.11202029976993799
+    },
+    {
+      "source": "data/OSPC_Flight_Data/raw/2022/BTS_Flights_February_2022.csv",
+      "output": "data/OSPC_Flight_Data/parquet/43577/2022/BTS_Flights_February_2022.parquet",
+      "rows": 495713,
+      "csv_bytes": 92455646,
+      "parquet_bytes": 2151713,
+      "source_mtime_ns": 1794839549000000000,
+      "read_s": 0.34804469998925924,
+      "write_s": 0.0978901544585824
+    },
+    {
+      "source": "data/OSPC_Flight_Data/raw/2022/BTS_Flights_March_2022.csv",
+      "output": "data/OSPC_Flight_Data/parquet/43577/2022/BTS_Flights_March_2022.parquet",
+      "rows": 564853,
+      "csv_bytes": 106337540,
+      "parquet_bytes": 2536220,
+      "source_mtime_ns": 1794839947000000000,
+      "read_s": 0.3995643062517047,
+      "write_s": 0.10579318553209305
+    },
+    {
+      "source": "data/OSPC_Flight_Data/raw/2022/BTS_Flights_April_2022.csv",
+      "output": "data/OSPC_Flight_Data/parquet/43577/2022/BTS_Flights_April_2022.parquet",
+      "rows": 556502,
+      "csv_bytes": 104626997,
+      "parquet_bytes": 2506621,
+      "source_mtime_ns": 1794841423000000000,
+      "read_s": 0.3957924349233508,
+      "write_s": 0.1035423930734396
+    },
+    {
+      "source": "data/OSPC_Flight_Data/raw/2022/BTS_Flights_May_2022.csv",
+      "output": "data/OSPC_Flight_Data/parquet/43577/2022/BTS_Flights_May_2022.parquet",
+      "rows": 578819,
+      "csv_bytes": 108729605,
+      "parquet_bytes": 2568784,
+      "source_mtime_ns": 1794841583000000000,
+      "read_s": 0.4117877371609211,
+      "write_s": 0.10575665161013603
+    },
+    {
+      "source": "data/OSPC_Flight_Data/raw/2022/BTS_Flights_June_2022.csv",
+      "output": "data/OSPC_Flight_Data/parquet/43577/2022/BTS_Flights_June_2022.parquet",
+      "rows": 577283,
+      "csv_bytes": 108550047,
+      "parquet_bytes": 2623096,
+      "source_mtime_ns": 1794841787000000000,
+      "read_s": 0.4115322809666395,
+      "write_s": 0.1251795683056116
+    },
+    {
+      "source": "data/OSPC_Flight_Data/raw/2022/BTS_Flights_July_2022.csv",
+      "output": "data/OSPC_Flight_Data/parquet/43577/2022/BTS_Flights_July_2022.parquet",
+      "rows": 594957,
+      "csv_bytes": 112208115,
+      "parquet_bytes": 2636923,
+      "source_mtime_ns": 1794842108000000000,
+      "read_s": 0.4245407562702894,
+      "write_s": 0.11375658679753542
+    },
+    {
+      "source": "data/OSPC_Flight_Data/raw/2022/BTS_Flights_August_2022.csv",
+      "output": "data/OSPC_Flight_Data/parquet/43577/2022/BTS_Flights_August_2022.parquet",
+      "rows": 589810,
+      "csv_bytes": 110870371,
+      "parquet_bytes": 2506610,
+      "source_mtime_ns": 1794842383000000000,
+      "read_s": 0.4170361515134573,
+      "write_s": 0.1246534837409854
+    },
+    {
+      "source": "data/OSPC_Flight_Data/raw/2022/BTS_Flights_September_2022.csv",
+      "output": "data/OSPC_Flight_Data/parquet/43577/2022/BTS_Flights_September_2022.parquet",
+      "rows": 557494,
+      "csv_bytes": 104237617,
+      "parquet_bytes": 2367645,
+      "source_mtime_ns": 1794842534000000000,
+      "read_s": 0.38933162577450275,
+      "write_s": 0.09910712484270334
+    },
+    {
+      "source": "data/OSPC_Flight_Data/raw/2022/BTS_Flights_October_2022.csv",
+      "output": "data/OSPC_Flight_Data/parquet/43577/2022/BTS_Flights_October_2022.parquet",
+      "rows": 572287,
+      "csv_bytes": 107661729,
+      "parquet_bytes": 2346145,
+      "source_mtime_ns": 1794842678000000000,
+      "read_s": 0.3997086687013507,
+      "write_s": 0.11023396160453558
+    },
+    {
+      "source": "data/OSPC_Flight_Data/raw/2022/BTS_Flights_November_2022.csv",
+      "output": "data/OSPC_Flight_Data/parquet/43577/2022/BTS_Flights_November_2022.parquet",
+      "rows": 546410,
+      "csv_bytes": 103092749,
+      "parquet_bytes": 2427371,
+      "source_mtime_ns": 1794842788000000000,
+      "read_s": 0.3825412718579173,
+      "write_s": 0.09730663616210222
+    },
+    {
+      "source": "data/OSPC_Flight_Data/raw/2022/BTS_Flights_December_2022.csv",
+      "output": "data/OSPC_Flight_Data/parquet/43577/2022/BTS_Flights_December_2022.parquet",
+      "rows": 557095,
+      "csv_bytes": 105011301,
+      "parquet_bytes": 2617085,
+      "source_mtime_ns": 1794842897000000000,
+      "read_s": 0.3965358790010214,
+      "write_s": 0.1109415041282773
+    },
+    {
+      "source": "data/OSPC_Flight_Data/raw/2023/BTS_Flights_January_2023.csv",
+      "output": "data/OSPC_Flight_Data/parquet/43577/2023/BTS_Flights_January_2023.parquet",
+      "rows": 538837,
+      "csv_bytes": 101401328,
+      "parquet_bytes": 2419414,
+      "source_mtime_ns": 1794731259000000000,
+      "read_s": 0.37852092552930117,
+      "write_s": 0.10184500459581614
+    },
+    {
+      "source": "data/OSPC_Flight_Data/raw/2023/BTS_Flights_February_2023.csv",
+      "output": "data/OSPC_Flight_Data/parquet/43577/2023/BTS_Flights_February_2023.parquet",
+      "rows": 502749,
+      "csv_bytes": 94265276,
+      "parquet_bytes": 2176911,
+      "source_mtime_ns": 1794731396000000000,
+      "read_s": 0.3466789098456502,
+      "write_s": 0.09017682168632746
+    },
+    {
+      "source": "data/OSPC_Flight_Data/raw/2023/BTS_Flights_March_2023.csv",
+      "output": "data/OSPC_Flight_Data/parquet/43577/2023/BTS_Flights_March_2023.parquet",
+      "rows": 580322,
+      "csv_bytes": 109588135,
+      "parquet_bytes": 2606371,
+      "source_mtime_ns": 1794731526000000000,
+      "read_s": 0.40897602774202824,
+      "write_s": 0.11528673861175776
+    },
+    {
+      "source": "data/OSPC_Flight_Data/raw/2023/BTS_Flights_April_2023.csv",
+      "output": "data/OSPC_Flight_Data/parquet/43577/2023/BTS_Flights_April_2023.parquet",
+      "rows": 561441,
+      "csv_bytes": 105827946,
+      "parquet_bytes": 2468478,
+      "source_mtime_ns": 1794731644000000000,
+      "read_s": 0.39752111956477165,
+      "write_s": 0.10783214587718248
+    },
+    {
+      "source": "data/OSPC_Flight_Data/raw/2023/BTS_Flights_May_2023.csv",
+      "output": "data/OSPC_Flight_Data/parquet/43577/2023/BTS_Flights_May_2023.parquet",
+      "rows": 579958,
+      "csv_bytes": 108972438,
+      "parquet_bytes": 2479271,
+      "source_mtime_ns": 1794731771000000000,
+      "read_s": 0.40203066635876894,
+      "write_s": 0.11218425258994102
+    },
+    {
+      "source": "data/OSPC_Flight_Data/raw/2023/BTS_Flights_June_2023.csv",
+      "output": "data/OSPC_Flight_Data/parquet/43577/2023/BTS_Flights_June_2023.parquet",
+      "rows": 577262,
+      "csv_bytes": 109251440,
+      "parquet_bytes": 2702355,
+      "source_mtime_ns": 1794731923000000000,
+      "read_s": 0.4105719868093729,
+      "write_s": 0.11611932422965765
+    },
+    {
+      "source": "data/OSPC_Flight_Data/raw/2023/BTS_Flights_July_2023.csv",
+      "output": "data/OSPC_Flight_Data/parquet/43577/2023/BTS_Flights_July_2023.parquet",
+      "rows": 601866,
+      "csv_bytes": 114070123,
+      "parquet_bytes": 2850976,
+      "source_mtime_ns": 1794732140000000000,
+      "read_s": 0.4283666480332613,
+      "write_s": 0.1253341855481267
+    },
+    {
+      "source": "data/OSPC_Flight_Data/raw/2023/BTS_Flights_August_2023.csv",
+      "output": "data/OSPC_Flight_Data/parquet/43577/2023/BTS_Flights_August_2023.parquet",
+      "rows": 602987,
+      "csv_bytes": 113587656,
+      "parquet_bytes": 2644982,
+      "source_mtime_ns": 1794732258000000000,
+      "read_s": 0.4215592285618186,
+      "write_s": 0.11447306163609028
+    },
+    {
+      "source": "data/OSPC_Flight_Data/raw/2023/BTS_Flights_September_2023.csv",
+      "output": "data/OSPC_Flight_Data/parquet/43577/2023/BTS_Flights_September_2023.parquet",
+      "rows": 569338,
+      "csv_bytes": 106919158,
+      "parquet_bytes": 2493332,
+      "source_mtime_ns": 1794732400000000000,
+      "read_s": 0.41361321322619915,
+      "write_s": 0.11415459215641022
+    },
+    {
+      "source": "data/OSPC_Flight_Data/raw/2023/BTS_Flights_October_2023.csv",
+      "output": "data/OSPC_Flight_Data/parquet/43577/2023/BTS_Flights_October_2023.parquet",
+      "rows": 598968,
+      "csv_bytes": 112907980,
+      "parquet_bytes": 2510904,
+      "source_mtime_ns": 1794732566000000000,
+      "read_s": 0.4117169724777341,
+      "write_s": 0.09885668754577637
+    },
+    {
+      "source": "data/OSPC_Flight_Data/raw/2023/BTS_Flights_November_2023.csv",
+      "output": "data/OSPC_Flight_Data/parquet/43577/2023/BTS_Flights_November_2023.parquet",
+      "rows": 563777,
+      "csv_bytes": 106089202,
+      "parquet_bytes": 2325665,
+      "source_mtime_ns": 1794732712000000000,
+      "read_s": 0.38646691013127565,
+      "write_s": 0.09487681929022074
+    },
+    {
+      "source": "data/OSPC_Flight_Data/raw/2023/BTS_Flights_December_2023.csv",
+      "output": "data/OSPC_Flight_Data/parquet/43577/2023/BTS_Flights_December_2023.parquet",
+      "rows": 570394,
+      "csv_bytes": 107569021,
+      "parquet_bytes": 2518807,
+      "source_mtime_ns": 1794732833000000000,
+      "read_s": 0.3936923732981086,
+      "write_s": 0.09820319432765245
+    },
+    {
+      "source": "data/OSPC_Flight_Data/raw/2024/BTS_Flights_January_2024.csv",
+      "output": "data/OSPC_Flight_Data/parquet/43577/2024/BTS_Flights_January_2024.parquet",
+      "rows": 547271,
+      "csv_bytes": 102898705,
+      "parquet_bytes": 2604570,
+      "source_mtime_ns": 1794732972000000000,
+      "read_s": 0.38673788867890835,
+      "write_s": 0.10438388213515282
+    },
+    {
+      "source": "data/OSPC_Flight_Data/raw/2024/BTS_Flights_February_2024.csv",
+      "output": "data/OSPC_Flight_Data/parquet/43577/2024/BTS_Flights_February_2024.parquet",
+      "rows": 519221,
+      "csv_bytes": 97441142,
+      "parquet_bytes": 2168974,
+      "source_mtime_ns": 1794733140000000000,
+      "read_s": 0.35831116046756506,
+      "write_s": 0.08699868433177471
+    },
+    {
+      "source": "data/OSPC_Flight_Data/raw/2024/BTS_Flights_March_2024.csv",
+      "output": "data/OSPC_Flight_Data/parquet/43577/2024/BTS_Flights_March_2024.parquet",
+      "rows": 591767,
+      "csv_bytes": 111658262,
+      "parquet_bytes": 2627775,
+      "source_mtime_ns": 1794733293000000000,
+      "read_s": 0.4192517716437578,
+      "write_s": 0.10809091851115227
+    },
+    {
+      "source": "data/OSPC_Flight_Data/raw/2024/BTS_Flights_April_2024.csv",
+      "output": "data/OSPC_Flight_Data/parquet/43577/2024/BTS_Flights_April_2024.parquet",
+      "rows": 582185,
+      "csv_bytes": 109608438,
+      "parquet_bytes": 2501338,
+      "source_mtime_ns": 1794733450000000000,
+      "read_s": 0.4079012665897608,
+      "write_s": 0.11444221436977386
+    },
+    {
+      "source": "data/OSPC_Flight_Data/raw/2024/BTS_Flights_May_2024.csv",
+      "output": "data/OSPC_Flight_Data/parquet/43577/2024/BTS_Flights_May_2024.parquet",
+      "rows": 609743,
+      "csv_bytes": 115638462,
+      "parquet_bytes": 2885201,
+      "source_mtime_ns": 1794733608000000000,
+      "read_s": 0.43782300502061844,
+      "write_s": 0.11869071889668703
+    },
+    {
+      "source": "data/OSPC_Flight_Data/raw/2024/BTS_Flights_June_2024.csv",
+      "output": "data/OSPC_Flight_Data/parquet/43577/2024/BTS_Flights_June_2024.parquet",
+      "rows": 611132,
+      "csv_bytes": 115717478,
+      "parquet_bytes": 2849095,
+      "source_mtime_ns": 1794733702000000000,
+      "read_s": 0.4344430696219206,
+      "write_s": 0.12885774206370115
+    },
+    {
+      "source": "data/OSPC_Flight_Data/raw/2024/BTS_Flights_July_2024.csv",
+      "output": "data/OSPC_Flight_Data/parquet/43577/2024/BTS_Flights_July_2024.parquet",
+      "rows": 634613,
+      "csv_bytes": 120407884,
+      "parquet_bytes": 3160644,
+      "source_mtime_ns": 1794733856000000000,
+      "read_s": 0.4608651576563716,
+      "write_s": 0.12421304546296597
+    },
+    {
+      "source": "data/OSPC_Flight_Data/raw/2024/BTS_Flights_August_2024.csv",
+      "output": "data/OSPC_Flight_Data/parquet/43577/2024/BTS_Flights_August_2024.parquet",
+      "rows": 619025,
+      "csv_bytes": 116795645,
+      "parquet_bytes": 2839336,
+      "source_mtime_ns": 1794733965000000000,
+      "read_s": 0.43464668933302164,
+      "write_s": 0.12437770888209343
+    },
+    {
+      "source": "data/OSPC_Flight_Data/raw/2024/BTS_Flights_September_2024.csv",
+      "output": "data/OSPC_Flight_Data/parquet/43577/2024/BTS_Flights_September_2024.parquet",
+      "rows": 582622,
+      "csv_bytes": 109239640,
+      "parquet_bytes": 2290688,
+      "source_mtime_ns": 1794734035000000000,
+      "read_s": 0.4047611756250262,
+      "write_s": 0.09761341661214828
+    },
+    {
+      "source": "data/OSPC_Flight_Data/raw/2024/BTS_Flights_October_2024.csv",
+      "output": "data/OSPC_Flight_Data/parquet/43577/2024/BTS_Flights_October_2024.parquet",
+      "rows": 615497,
+      "csv_bytes": 115621349,
+      "parquet_bytes": 2421624,
+      "source_mtime_ns": 1794734115000000000,
+      "read_s": 0.42444860097020864,
+      "write_s": 0.10450564976781607
+    },
+    {
+      "source": "data/OSPC_Flight_Data/raw/2024/BTS_Flights_November_2024.csv",
+      "output": "data/OSPC_Flight_Data/parquet/43577/2024/BTS_Flights_November_2024.parquet",
+      "rows": 575404,
+      "csv_bytes": 108445512,
+      "parquet_bytes": 2373051,
+      "source_mtime_ns": 1794734200000000000,
+      "read_s": 0.3974814610555768,
+      "write_s": 0.09622029680758715
+    },
+    {
+      "source": "data/OSPC_Flight_Data/raw/2024/BTS_Flights_December_2024.csv",
+      "output": "data/OSPC_Flight_Data/parquet/43577/2024/BTS_Flights_December_2024.parquet",
+      "rows": 590581,
+      "csv_bytes": 112129360,
+      "parquet_bytes": 2687776,
+      "source_mtime_ns": 1794734278000000000,
+      "read_s": 0.41534566320478916,
+      "write_s": 0.11767762713134289
+    },
+    {
+      "source": "data/OSPC_Flight_Data/raw/2025/BTS_Flights_January_2025.csv",
+      "output": "data/OSPC_Flight_Data/parquet/43577/2025/BTS_Flights_January_2025.parquet",
+      "rows": 539747,
+      "csv_bytes": 101097437,
+      "parquet_bytes": 2387348,
+      "source_mtime_ns": 1794734389000000000,
+      "read_s": 0.3739753747358918,
+      "write_s": 0.0981768760830164
+    },
+    {
+      "source": "data/OSPC_Flight_Data/raw/2025/BTS_Flights_February_2025.csv",
+      "output": "data/OSPC_Flight_Data/parquet/43577/2025/BTS_Flights_February_2025.parquet",
+      "rows": 504884,
+      "csv_bytes": 95176447,
+      "parquet_bytes": 2215122,
+      "source_mtime_ns": 1794734484000000000,
+      "read_s": 0.3527149148285389,
+      "write_s": 0.0917480243369937
+    },
+    {
+      "source": "data/OSPC_Flight_Data/raw/2025/BTS_Flights_March_2025.csv",
+      "output": "data/OSPC_Flight_Data/parquet/43577/2025/BTS_Flights_March_2025.parquet",
+      "rows": 600872,
+      "csv_bytes": 113193328,
+      "parquet_bytes": 2621264,
+      "source_mtime_ns": 1794734581000000000,
+      "read_s": 0.4177967309951782,
+      "write_s": 0.1150977797806263
+    },
+    {
+      "source": "data/OSPC_Flight_Data/raw/2025/BTS_Flights_April_2025.csv",
+      "output": "data/OSPC_Flight_Data/parquet/43577/2025/BTS_Flights_April_2025.parquet",
+      "rows": 583950,
+      "csv_bytes": 110054904,
+      "parquet_bytes": 2496792,
+      "source_mtime_ns": 1794734755000000000,
+      "read_s": 0.4070359030738473,
+      "write_s": 0.10374886728823185
+    },
+    {
+      "source": "data/OSPC_Flight_Data/raw/2025/BTS_Flights_May_2025.csv",
+      "output": "data/OSPC_Flight_Data/parquet/43577/2025/BTS_Flights_May_2025.parquet",
+      "rows": 605648,
+      "csv_bytes": 114625767,
+      "parquet_bytes": 2716534,
+      "source_mtime_ns": 1794734937000000000,
+      "read_s": 0.4282685536891222,
+      "write_s": 0.12461227364838123
+    },
+    {
+      "source": "data/OSPC_Flight_Data/raw/2025/BTS_Flights_June_2025.csv",
+      "output": "data/OSPC_Flight_Data/parquet/43577/2025/BTS_Flights_June_2025.parquet",
+      "rows": 611575,
+      "csv_bytes": 116232731,
+      "parquet_bytes": 2906778,
+      "source_mtime_ns": 1794735082000000000,
+      "read_s": 0.4373799925670028,
+      "write_s": 0.12591566145420074
+    },
+    {
+      "source": "data/OSPC_Flight_Data/raw/2025/BTS_Flights_July_2025.csv",
+      "output": "data/OSPC_Flight_Data/parquet/43577/2025/BTS_Flights_July_2025.parquet",
+      "rows": 631428,
+      "csv_bytes": 119847303,
+      "parquet_bytes": 2999161,
+      "source_mtime_ns": 1794735260000000000,
+      "read_s": 0.45227219071239233,
+      "write_s": 0.13243539817631245
+    },
+    {
+      "source": "data/OSPC_Flight_Data/raw/2025/BTS_Flights_August_2025.csv",
+      "output": "data/OSPC_Flight_Data/parquet/43577/2025/BTS_Flights_August_2025.parquet",
+      "rows": 602378,
+      "csv_bytes": 113827715,
+      "parquet_bytes": 2803774,
+      "source_mtime_ns": 1794735400000000000,
+      "read_s": 0.42517801467329264,
+      "write_s": 0.11072426289319992
+    },
+    {
+      "source": "data/OSPC_Flight_Data/raw/2025/BTS_Flights_September_2025.csv",
+      "output": "data/OSPC_Flight_Data/parquet/43577/2025/BTS_Flights_September_2025.parquet",
+      "rows": 562439,
+      "csv_bytes": 105668010,
+      "parquet_bytes": 2429017,
+      "source_mtime_ns": 1794735498000000000,
+      "read_s": 0.38786743115633726,
+      "write_s": 0.1115530226379633
+    },
+    {
+      "source": "data/OSPC_Flight_Data/raw/2025/BTS_Flights_October_2025.csv",
+      "output": "data/OSPC_Flight_Data/parquet/43577/2025/BTS_Flights_October_2025.parquet",
+      "rows": 605844,
+      "csv_bytes": 114934371,
+      "parquet_bytes": 2693845,
+      "source_mtime_ns": 1794735668000000000,
+      "read_s": 0.42362010199576616,
+      "write_s": 0.1114012598991394
+    },
+    {
+      "source": "data/OSPC_Flight_Data/raw/2025/BTS_Flights_November_2025.csv",
+      "output": "data/OSPC_Flight_Data/parquet/43577/2025/BTS_Flights_November_2025.parquet",
+      "rows": 570550,
+      "csv_bytes": 107826561,
+      "parquet_bytes": 2616084,
+      "source_mtime_ns": 1794735791000000000,
+      "read_s": 0.3949835039675236,
+      "write_s": 0.10691008996218443
+    },
+    {
+      "source": "data/OSPC_Flight_Data/raw/2025/BTS_Flights_December_2025.csv",
+      "output": "data/OSPC_Flight_Data/parquet/43577/2025/BTS_Flights_December_2025.parquet",
+      "rows": 582304,
+      "csv_bytes": 111146247,
+      "parquet_bytes": 2865048,
+      "source_mtime_ns": 1794735867000000000,
+      "read_s": 0.4176986776292324,
+      "write_s": 0.11352449376136065
+    }
+  ],
+  "python": "3.12.15",
+  "pandas": "3.0.6",
+  "pyarrow": "25.0.0",
+  "git_commit": "a29cd712c2c83272b0bd9c9995cc454ec2a23f65",
+  "baseline_sha256": "053bc4b8f95372171536ec1b640207eb51ac988fcd98a0f04199c304dd2bf706",
+  "benchmark_sha256": "5c1318e893e2a0510da1e42131fef31c2a8c6c2ffeece46752a3aed1aabc5e52"
+}

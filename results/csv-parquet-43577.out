@@ -1,0 +1,79 @@
+================ EXPERIMENTAL CONDITIONS ================
+Date:            2026-12-07T18:20:28+01:00
+Node:            haskell
+Job ID:          43577
+CPUs (Slurm):    2
+Memory (Slurm):  1024 MiB
+CPU IDs allowed: 16,272
+Load (1/5/15m):  3.63 3.94 7.53
+Git commit:      a29cd71
+Python:          Python 3.12.15
+pandas:          3.0.6
+--- CPU topology (lscpu) ---
+CPU(s):                                  512
+Model name:                              AMD EPYC 9755 128-Core Processor
+Thread(s) per core:                      2
+Core(s) per socket:                      128
+Socket(s):                               2
+CPU(s) scaling MHz:                      52%
+NUMA node(s):                            2
+--- Which core each allowed CPU belongs to (CPU,CORE,SOCKET,NODE) ---
+16,16,0,0
+272,16,0,0
+==========================================================
+PyArrow: 25.0.0
+--- Warming the file cache: reading every CSV in data/OSPC_Flight_Data/raw once (not timed in the results) ---
+Cold read: 13.157 GB in 3.2 s (4.110 GB/s)
+Load after warm-up (1/5/15m): 3.74 3.96 7.51
+------------------------------------------------------------------------------------
+Pair 1/5: CSV/Parquet results match
+Pair 2/5: CSV/Parquet results match
+Pair 3/5: CSV/Parquet results match
+Pair 4/5: CSV/Parquet results match
+Pair 5/5: CSV/Parquet results match
+{
+  "months": 132,
+  "repetitions_per_format": 5,
+  "csv_gb": 13.156659351,
+  "parquet_gb": 0.304892661,
+  "parquet_columns": [
+    "FL_DATE",
+    "DAY_OF_WEEK",
+    "OP_UNIQUE_CARRIER",
+    "ORIGIN",
+    "CRS_DEP_TIME",
+    "DEP_DELAY",
+    "DEP_DEL15",
+    "TAXI_OUT",
+    "CANCELLED",
+    "CARRIER_DELAY",
+    "WEATHER_DELAY",
+    "NAS_DELAY",
+    "SECURITY_DELAY",
+    "LATE_AIRCRAFT_DELAY"
+  ],
+  "conversion_s": 62.61593564134091,
+  "csv_median_s": 82.51071199867874,
+  "parquet_median_s": 44.49102815333754,
+  "median_saving_s": 38.019683845341206,
+  "parquet_speedup": 1.8545472070078273,
+  "break_even_runs": 2,
+  "break_even_definition": "ceil(conversion_s / (CSV median analysis_s - Parquet median analysis_s)); null if no saving",
+  "runtime_definition": "load + compute + combine; output writing recorded separately",
+  "scope": "Slurm paired benchmark",
+  "cache_note": "Untimed pre-read only; cold/resident cache state is not guaranteed.",
+  "peak_memory_note": "RSS is lifetime high-water mark, not reset between runs; use sacct for batch-job accounting.",
+  "correctness": "PASS",
+  "python": "3.12.15",
+  "pandas": "3.0.6",
+  "pyarrow": "25.0.0",
+  "git_commit": "a29cd712c2c83272b0bd9c9995cc454ec2a23f65",
+  "baseline_sha256": "053bc4b8f95372171536ec1b640207eb51ac988fcd98a0f04199c304dd2bf706",
+  "benchmark_sha256": "5c1318e893e2a0510da1e42131fef31c2a8c6c2ffeece46752a3aed1aabc5e52",
+  "csv_min_s": 77.95920816157013,
+  "csv_max_s": 90.29537303280085,
+  "parquet_min_s": 36.38541014492512,
+  "parquet_max_s": 49.647306939587
+}
+Results: results/parquet/43577
+Converted 14-column data: data/OSPC_Flight_Data/parquet/43577
