@@ -43,6 +43,26 @@ checks. Median analysis time dropped from 82.51 s for CSV to 44.49 s for
 Parquet. The one-time conversion took 62.62 s and paid back by the
 second analysis. See the [benchmark summary](results/parquet/43577/parquet_summary.json).
 
+### Hyperthreading
+
+On `haskell`, the 32-worker and 64-worker process-pool runs each had
+access to 64 logical CPUs across 32 physical cores. Both processed the
+same 132 months. Across five runs per configuration, median runtime fell
+from 8.431 s to 8.193 s (2.8%). The timing ranges overlapped, and node load
+and total memory allocation differed, so this comparison does not isolate
+the effect of hyperthreading.
+
+The figure and summary tables are in `results/hyperthreading/`.
+We verified that the following command regenerated them from a clean
+checkout of `main` using the course Python environment:
+
+```bash
+export PATH=/data/software/envs/ospc/bin:$PATH
+python jobs/plot_hyperthreading.py \
+  --main results/submissions/20261202-170502_haskell_r5_c2.csv \
+  --extra results/submissions/20261207-192655_haskell_r5_c1.csv
+```
+
 ## Contributor Account Mapping
 
 | Git account | Team member |
