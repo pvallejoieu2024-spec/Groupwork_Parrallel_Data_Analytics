@@ -1,0 +1,51 @@
+================ EXPERIMENTAL CONDITIONS ================
+Date:            2026-12-07T19:59:42+01:00
+Node:            haskell
+Job ID:          43603
+CPUs (Slurm):    16
+Memory (Slurm):  16384 MiB
+CPU IDs allowed: 30,43-49,286,299-305
+Load (1/5/15m):  34.66 36.91 45.29
+Git commit:      55d0b19
+Python:          Python 3.12.15
+pandas:          3.0.6
+--- CPU topology (lscpu) ---
+CPU(s):                                  512
+Model name:                              AMD EPYC 9755 128-Core Processor
+Thread(s) per core:                      2
+Core(s) per socket:                      128
+Socket(s):                               2
+CPU(s) scaling MHz:                      55%
+NUMA node(s):                            2
+--- Which core each allowed CPU belongs to (CPU,CORE,SOCKET,NODE) ---
+30,30,0,0
+43,43,0,0
+44,44,0,0
+45,45,0,0
+46,46,0,0
+47,47,0,0
+48,48,0,0
+49,49,0,0
+286,30,0,0
+299,43,0,0
+300,44,0,0
+301,45,0,0
+302,46,0,0
+303,47,0,0
+304,48,0,0
+305,49,0,0
+==========================================================
+--- Warming the file cache: reading every CSV in data/OSPC_Flight_Data/raw once (not timed in the results) ---
+Cold read: 13.157 GB in 2.5 s (5.289 GB/s)
+Load after warm-up (1/5/15m): 34.45 36.83 45.22
+------------------------------------------------------------------------------------
+Repetition: 1
+pool  workers=16  months=132  rep=1  total=13.28s  (start workers 0.02s, parallel part 13.06s, 13.157 GB of CSV)
+Repetition: 2
+pool  workers=16  months=132  rep=2  total=12.74s  (start workers 0.02s, parallel part 12.52s, 13.157 GB of CSV)
+Repetition: 3
+pool  workers=16  months=132  rep=3  total=12.42s  (start workers 0.02s, parallel part 12.20s, 13.157 GB of CSV)
+Repetition: 4
+pool  workers=16  months=132  rep=4  total=14.57s  (start workers 0.02s, parallel part 14.34s, 13.157 GB of CSV)
+Repetition: 5
+pool  workers=16  months=132  rep=5  total=13.87s  (start workers 0.02s, parallel part 13.64s, 13.157 GB of CSV)
