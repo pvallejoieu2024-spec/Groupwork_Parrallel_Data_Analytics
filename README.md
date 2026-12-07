@@ -24,6 +24,25 @@ The new scaling sweeps use one fixed 64-CPU/32-GiB allocation per complete
 sweep and are kept separate from the historical per-configuration pool chains
 documented below. The raw flight dataset remains outside Git.
 
+## Dask weak scaling and CSV vs. Parquet (7 December 2026)
+
+Dask weak scaling used 1, 2, 4, 8, 16, and 32 process workers on `haskell`,
+with four months per worker and five repetitions per configuration.
+Jobs 43564, 43566, and 43568 failed during worker startup. Their successful
+retries were 43571, 43572, and 43573. Both submission logs are retained.
+The [completed-job manifest](results/submissions/dask_weak4_completed.csv)
+lists the six jobs used in the analysis.
+
+The [weak-scaling comparison](results/weak_scaling/weak_scaling_comparison.png)
+shows Dask, the process pool, and DuckDB. At 32 workers, Dask took 9.94 s
+and the process pool took 7.00 s. Dask's runtime grew less relative to its
+own one-worker median, although that reference varied substantially.
+
+The paired CSV vs. Parquet benchmark (job 43577) passed its correctness
+checks. Median analysis time dropped from 82.51 s for CSV to 44.49 s for
+Parquet. The one-time conversion took 62.62 s and paid back by the
+second analysis. See the [benchmark summary](results/parquet/43577/parquet_summary.json).
+
 ## Contributor Account Mapping
 
 | Git account | Team member |
