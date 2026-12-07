@@ -205,9 +205,9 @@ def main():
     j2, b2, t2 = load_series(args.main, 2, args.results_dir)
     j1, b1, t1 = load_series(args.extra, 1, args.results_dir)
 
-    # Ensure that both experiments were conducted on the same node,
-    # using the same code version and number of repetitions
-    for col in ['node', 'commit', 'repetitions']:
+    # Require the same node and repetition count across submissions.
+    # Each series keeps its own recorded commit below.
+    for col in ['node', 'repetitions']:
         if set(j2[col]) != set(j1[col]):
             raise ValueError(f'Submissions differ in {col}')
 
@@ -243,7 +243,10 @@ def main():
 
     # Include experimental metadata to support reproducibility
     table['node'] = j2.node.iloc[0]
-    table['commit'] = j2.commit.iloc[0]
+    table['commit'] = table['cpus_per_worker'].map({
+        2: j2.commit.iloc[0],
+        1: j1.commit.iloc[0],
+    })
     table['csv_gb'] = b2.csv_gb.iloc[0]
     table['baseline_s'] = b2.total_s.median()
     table['extra_baseline_s'] = b1.total_s.median()
