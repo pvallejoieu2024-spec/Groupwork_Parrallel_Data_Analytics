@@ -517,24 +517,32 @@ The new scaling sweeps use one fixed 64-CPU/32-GiB allocation per complete
 sweep and are kept separate from the historical per-configuration pool chains
 documented below. The raw flight dataset remains outside Git.
 
-## Dask weak scaling and CSV vs. Parquet (7 December 2026)
+## Dask weak scaling and CSV vs. Parquet
 
 Dask weak scaling used 1, 2, 4, 8, 16, and 32 process workers on `haskell`,
 with four months per worker and five repetitions per configuration.
-Jobs 43564, 43566, and 43568 failed during worker startup. Their successful
-retries were 43571, 43572, and 43573. Both submission logs are retained.
-The [completed-job manifest](results/submissions/dask_weak4_completed.csv)
-lists the six jobs used in the analysis.
+Jobs 43802–43806 completed in the 8 December rerun. The one-worker job
+(43801) failed during multiprocessing startup and was retried separately
+as job 43853. The [completed-job manifest](results/submissions/dask_weak4_20261208_completed.csv)
+lists the six jobs used in the updated analysis. The 7 December runs are
+retained as an earlier attempt.
 
 The [weak-scaling comparison](results/weak_scaling/weak_scaling_comparison.png)
-shows Dask, the process pool, and DuckDB. At 32 workers, Dask took 9.94 s
-and the process pool took 7.00 s. Dask's runtime grew less relative to its
-own one-worker median, although that reference varied substantially.
+shows Dask, the process pool, and DuckDB. Dask's median runtime rose from
+3.163 s at one worker to 8.292 s at 32 workers, giving 38.1% weak-scaling
+efficiency. At 32 workers, the process pool took 6.997 s. The one-worker
+Dask retry was consistent across repetitions (3.129–3.203 s), but it ran
+at a higher recorded node load (7.03–7.34) than the two- and four-worker
+jobs (0.83–1.50). Interpret the comparison in light of those shared-node
+conditions.
 
 The paired CSV vs. Parquet benchmark (job 43577) passed its correctness
 checks. Median analysis time dropped from 82.51 s for CSV to 44.49 s for
-Parquet. The one-time conversion took 62.62 s and paid back by the
-second analysis. See the [benchmark summary](results/parquet/43577/parquet_summary.json).
+Parquet. The one-time conversion took 62.62 s and paid back by the second
+analysis. Both analyses used the same 14 columns. The source CSVs stored
+36 columns, while the Parquet files stored the 14 required columns with
+compression. The observed read-time improvement reflects these storage
+choices together. See the [benchmark summary](results/parquet/43577/parquet_summary.json).
 
 ### Hyperthreading
 
@@ -544,6 +552,10 @@ same 132 months. Across five runs per configuration, median runtime fell
 from 8.431 s to 8.193 s (2.8%). The timing ranges overlapped, and node load
 and total memory allocation differed, so this comparison does not isolate
 the effect of hyperthreading.
+
+The two-worker run with one requested CPU per worker
+(job 43600) ranged from 68 to 189 s across five repetitions.
+This point was too variable to support a performance conclusion.
 
 The figure and summary tables are in `results/hyperthreading/`.
 We verified that the following command regenerated them from a clean
