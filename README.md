@@ -212,27 +212,34 @@ cannot say whether the program waits for the disk or works on the CPU.
 tools, using the same resources as the experiments (2 Slurm CPUs = 1
 physical core, 1 GiB) and a warm page cache.
 
-Measurements (job 44017, node **fortran**, 9 December 2026, node load
-2.4-3.1):
+Measurements on 9 December 2026: job 44036 on **haskell**, the node of
+the final experiments (node load 22.5 at the start), and job 44017 on
+**fortran** as a reference with an almost idle node (load 2.4):
 
-| Tool | Measurement | Result |
-|---|---|---|
-| `/usr/bin/time -v`, 132 months | Elapsed time | 81.0 s |
-| | User time + system time | 69.8 s + 3.2 s = 73.0 s |
-| | CPU usage | **90%** |
-| | Voluntary / involuntary context switches | 2,258 / 8,567 |
-| | Maximum resident memory | 367 MiB (of 1 GiB allocated) |
-| `cProfile`, 12 months | Time inside `pandas.read_csv` | 5.4 s of 8.4 s (**65%**) |
-| `strace -c -f`, 12 months | Time in all system calls | about 0.05 s (**< 1%**); `read`: 6,093 calls, 0.013 s |
-| `jobs/warm_cache.sh` | Cold read of the 13.157 GB from disk | 33.4 s (0.394 GB/s) |
+| Tool | Measurement | haskell (44036) | fortran (44017) |
+|---|---|---:|---:|
+| `/usr/bin/time -v`, 132 months | Elapsed time | 88.6 s | 81.0 s |
+| | User time + system time | 76.9 s + 9.5 s | 69.8 s + 3.2 s |
+| | CPU usage | **97%** | **90%** |
+| | Voluntary / involuntary context switches | 6,698 / 6,742 | 2,258 / 8,567 |
+| | Maximum resident memory (of 1 GiB) | 371 MiB | 367 MiB |
+| `cProfile`, 12 months | Time inside `pandas.read_csv` | 4.8 of 8.4 s (**57%**) | 5.4 of 8.4 s (**65%**) |
+| `strace -c -f`, 12 months | Time in all system calls | see the `.out` file | about 0.05 s (**< 1%**); `read`: 6,093 calls, 0.013 s |
+| `jobs/warm_cache.sh` | First read of the 13.157 GB | 16.8 s (0.784 GB/s) | 33.4 s (0.394 GB/s) |
+
+The first read on haskell is probably not fully cold: the team had been
+running its experiments on haskell for days, so part of the data was
+likely still in that node's page cache. On 1 December, the same read on
+haskell took 77.7 s.
 
 **Conclusion.** With the files in the page cache, the baseline is
-**CPU-bound**: the processor is busy 90% of the elapsed time, and only
-4% of it is spent in the kernel. Two thirds of the time is spent in
-`pandas.read_csv`, but almost none of it in system calls, so that time
-is **parsing** the text, not waiting for the disk. Reading the data from
-disk only matters the first time it is read (cold read: 33.4 s here, and
-77.7 s on haskell on 1 December, when the storage was more loaded).
+**CPU-bound** on both nodes: the processor is busy 97% (haskell) and 90%
+(fortran) of the elapsed time. More than half of the time is spent in
+`pandas.read_csv`, but almost none of it in system calls (strace), so
+that time is **parsing** the text, not waiting for the disk. Reading the
+data from disk only matters the first time it is read (33.4 s on fortran
+on 9 December, 77.7 s on haskell on 1 December, depending on the load of
+the storage).
 Parsing is independent for each monthly file, which is why the months
 can be split among workers; how far this scales on haskell is analysed
 in "Verified benchmark results".
@@ -245,8 +252,6 @@ sbatch --nodelist=<NODE> jobs/profile_baseline_job.sh
 cat results/profile-baseline-<JOB_ID>.out
 ```
 
-*The same profiling on haskell, the node of the final experiments, is
-pending.*
 
 
 ## Quick test (less than 5 minutes)
