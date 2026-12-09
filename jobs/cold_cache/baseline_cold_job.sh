@@ -1,4 +1,3 @@
-
 #!/bin/bash
 #SBATCH --job-name=baseline-cold
 #SBATCH --partition=cpu
