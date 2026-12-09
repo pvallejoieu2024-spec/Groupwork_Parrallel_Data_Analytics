@@ -67,7 +67,7 @@ import pandas as pd
 # 1. CONFIGURATION
 # ============================================================
 
-PROJECT_ROOT = Path(__file__).resolve().parents[1]
+PROJECT_ROOT = Path(__file__).resolve().parents[2]
 
 DEFAULT_DATA_DIR = Path(
     os.environ.get(
