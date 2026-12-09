@@ -203,6 +203,51 @@ This approach allows the complete dataset to be processed within the allocated m
 
 The actual peak memory consumption, execution time and resource allocation are documented alongside the HPC benchmark results.
 
+### Workload characterization: CPU-bound or I/O-bound? (Section 3.2)
+
+The baseline's `read_s` measures `pandas.read_csv`, which both **reads**
+the CSV files and **parses** their text into numbers, so on its own it
+cannot say whether the program waits for the disk or works on the CPU.
+`jobs/profile_baseline_job.sh` separates the two with operating-system
+tools, using the same resources as the experiments (2 Slurm CPUs = 1
+physical core, 1 GiB) and a warm page cache.
+
+Measurements (job 44017, node **fortran**, 9 December 2026, node load
+2.4-3.1):
+
+| Tool | Measurement | Result |
+|---|---|---|
+| `/usr/bin/time -v`, 132 months | Elapsed time | 81.0 s |
+| | User time + system time | 69.8 s + 3.2 s = 73.0 s |
+| | CPU usage | **90%** |
+| | Voluntary / involuntary context switches | 2,258 / 8,567 |
+| | Maximum resident memory | 367 MiB (of 1 GiB allocated) |
+| `cProfile`, 12 months | Time inside `pandas.read_csv` | 5.4 s of 8.4 s (**65%**) |
+| `strace -c -f`, 12 months | Time in all system calls | about 0.05 s (**< 1%**); `read`: 6,093 calls, 0.013 s |
+| `jobs/warm_cache.sh` | Cold read of the 13.157 GB from disk | 33.4 s (0.394 GB/s) |
+
+**Conclusion.** With the files in the page cache, the baseline is
+**CPU-bound**: the processor is busy 90% of the elapsed time, and only
+4% of it is spent in the kernel. Two thirds of the time is spent in
+`pandas.read_csv`, but almost none of it in system calls, so that time
+is **parsing** the text, not waiting for the disk. Reading the data from
+disk only matters the first time it is read (cold read: 33.4 s here, and
+77.7 s on haskell on 1 December, when the storage was more loaded).
+Parsing is independent for each monthly file, which is why the months
+can be split among workers; how far this scales on haskell is analysed
+in "Verified benchmark results".
+
+`strace` slows the program down, so only its counts and relative shares
+are meaningful. To run the profiling (from the repository root):
+
+```bash
+sbatch --nodelist=<NODE> jobs/profile_baseline_job.sh
+cat results/profile-baseline-<JOB_ID>.out
+```
+
+*The same profiling on haskell, the node of the final experiments, is
+pending.*
+
 
 ## Quick test (less than 5 minutes)
 
