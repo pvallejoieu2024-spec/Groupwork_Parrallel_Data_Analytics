@@ -311,7 +311,69 @@ sbatch --nodelist=haskell --cpus-per-task=2 --mem=1G jobs/cold_cache/cold_vs_war
 sbatch --nodelist=haskell --cpus-per-task=64 --mem=32G jobs/cold_cache/cold_vs_warm_job.sh pool 32
 ```
 
-*Results: pending.*
+**Results, baseline** (job 44103, haskell, 9 December 2026, node load
+34-42, 2 Slurm CPUs and 1 GiB, 5 repetitions per mode, order alternated):
+
+| Repetition | Order | Cached before the run (cold / warm) | `read_s` cold | `read_s` warm | `total_s` cold | `total_s` warm |
+|---|---|---|---:|---:|---:|---:|
+| 1 | cold first | 0% / 8% | 61.5 s | 60.9 s | 104.0 s | 103.2 s |
+| 2 | warm first | 0% / 8% | 62.6 s | 61.5 s | 111.7 s | 112.3 s |
+| 3 | cold first | 0% / 8% | 61.3 s | 58.6 s | 107.3 s | 92.9 s |
+| 4 | warm first | 0% / 8% | 58.8 s | 57.0 s | 96.5 s | 87.4 s |
+| 5 | cold first | 0% / 8% | 59.0 s | 57.3 s | 97.0 s | 94.0 s |
+| **Median** | | | **61.3 s** | **58.6 s** | **104.0 s** | **94.0 s** |
+
+- A "warm" run of the baseline finds only **8%** of the dataset in the
+  page cache (about 1 GB of 13.157 GB), because the cache counts against
+  the job's 1 GiB memory limit; a cold run finds 0%.
+- Reading with a cold cache was slower in all 5 repetitions, but only by
+  0.6-2.7 s (median **+1.7 s, about 3%** of `read_s`), consistent with
+  the 8% of the data that a warm run finds in memory.
+- The total times vary far more (87-112 s), in both modes, because the
+  **computing time varies with the node load**: `compute_s`, the same
+  work in every run, ranged from 30.2 to 50.7 s. The difference between
+  the cold and warm medians of `total_s` (10 s) therefore comes mostly
+  from `compute_s`, not from reading. This is why cold and warm had to
+  be measured in the same job, alternated.
+- **Conclusion for the baseline:** with 1 GiB per job, a cold cache
+  barely matters (about 3% of the reading time). One process is limited
+  by parsing, not by the storage.
+
+**Results, process pool with 32 workers** (job 44104, haskell,
+9 December 2026, 64 Slurm CPUs and 32 GiB, 5 repetitions per mode,
+order alternated). Here a warm run finds **100%** of the dataset in the
+page cache and a cold run 0%:
+
+| Repetition | Order | `total_s` cold | `total_s` warm | Cold - warm |
+|---|---|---:|---:|---:|
+| 1 | cold first | 8.95 s | 7.23 s | +1.72 s |
+| 2 | warm first | 8.24 s | 7.76 s | +0.48 s |
+| 3 | cold first | 8.86 s | 8.26 s | +0.60 s |
+| 4 | warm first | 9.24 s | 8.19 s | +1.05 s |
+| 5 | cold first | 10.94 s | 10.41 s | +0.53 s |
+| **Median** | | **8.95 s** | **8.19 s** | **+0.76 s (about 9%)** |
+
+- The cold run was slower in all 5 repetitions, by 0.5-1.7 s; the
+  medians differ by **0.76 s, about 9%**. Repetition 5 was slower in both
+  modes (probably a load peak on the node), which the pairing absorbs.
+- With a cold cache, the 32 workers read and processed the 13.157 GB at
+  about **1.5 GB/s**, much faster than a single sequential read
+  (0.4-0.8 GB/s with `cat`): the storage delivers more when 32 files are
+  read in parallel. With everything in memory, the pool reached only
+  about **1.6 GB/s**. So, contrary to what we expected, the storage does
+  not become the bottleneck at 32 workers; what limits the pool is the
+  parsing itself, the distribution of 132 months over 32 workers and the
+  load of the node.
+
+**Conclusion (instructor's question: is a cold cache very heavy?).** No.
+With the baseline (1 GiB), a cold cache adds about 3% to the reading time,
+because even a "warm" run finds only 8% of the data in memory. With the
+process pool and 32 workers (32 GiB), where warm means 100% in memory, a
+cold cache adds about 9% to the total time (8.95 s vs 8.19 s). The
+storage delivers data faster than the program can parse it, even with 32
+workers. It also means that the cache advantage of the configurations
+with more memory in the strong-scaling series is small: at most about 9%
+at 32 workers.
 
 ## Quick test (less than 5 minutes)
 
