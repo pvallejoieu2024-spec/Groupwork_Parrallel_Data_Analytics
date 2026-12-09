@@ -1,0 +1,4 @@
+version,workers,months,csv_gb,repetition,read_s,compute_s,pool_start_s,work_s,combine_s,total_s,throughput_gb_s,peak_mem_main_mib,peak_mem_worker_mib,cpus_available,node,job_id,load_1min_before,load_1min_after,date
+pool,4,132,13.157,1,82.444,30.875,0.009,28.637,0.154,28.815,0.457,231.3,266.2,8,fortran,41650,38.23,40.35,2026-12-02T11:27:50
+pool,4,132,13.157,2,168.583,35.043,0.007,51.308,0.153,51.48,0.256,230.3,256.2,8,fortran,41650,40.35,46.61,2026-12-02T11:28:42
+pool,4,132,13.157,3,206.205,36.2,0.009,60.927,0.154,61.106,0.215,229.6,261.7,8,fortran,41650,46.61,51.32,2026-12-02T11:29:43

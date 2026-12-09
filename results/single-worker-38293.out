@@ -1,0 +1,33 @@
+================ EXPERIMENTAL CONDITIONS ================
+Date:            2026-11-26T13:40:34+01:00
+Node:            julia
+Job ID:          38293
+CPUs (Slurm):    1
+Memory (Slurm):  1024 MiB
+CPU IDs allowed: 4,260
+Load (1/5/15m):  2.28 2.13 2.10
+Git commit:      b9637ba
+Python:          Python 3.12.15
+pandas:          3.0.6
+--- CPU topology (lscpu) ---
+CPU(s):                                  512
+Model name:                              AMD EPYC 9745 128-Core Processor
+Thread(s) per core:                      2
+Core(s) per socket:                      128
+Socket(s):                               2
+CPU(s) scaling MHz:                      52%
+NUMA node(s):                            2
+--- Which core each allowed CPU belongs to (CPU,CORE,SOCKET,NODE) ---
+4,4,0,0
+260,4,0,0
+==========================================================
+Repetition 1
+baseline,1,132,13.157,1,87.406,28.113,0.444,115.97,0.113,360.3,2,julia,38293,2.97,2026-11-26T13:42:34
+pool  workers= 1  months=132  rep=1  total=81.96s  (start workers 0.01s, parallel part 81.75s, 13.157 GB of CSV)
+Comparing baseline and pool tables in results/single_worker/38293 (132 months):
+  OK  airport_hour  (6449 rows)
+  OK  by_level  (6 rows)
+  OK  carrier_level  (120 rows)
+  OK  weekday_level  (42 rows)
+  OK  summary  (flights=70,081,043, correlation=0.042763)
+PASSED: the pool output matches the baseline output.

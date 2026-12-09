@@ -1,0 +1,2 @@
+version,workers,months,csv_gb,repetition,read_s,compute_s,combine_s,total_s,throughput_gb_s,peak_mem_mib,cpus_available,node,job_id,load_1min,date
+baseline,1,132,13.157,1,87.406,28.113,0.444,115.97,0.113,360.3,2,julia,38293,2.97,2026-11-26T13:42:34

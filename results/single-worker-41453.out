@@ -1,0 +1,49 @@
+================ EXPERIMENTAL CONDITIONS ================
+Date:            2026-12-02T03:00:28+01:00
+Node:            haskell
+Job ID:          41453
+CPUs (Slurm):    2
+Memory (Slurm):  1024 MiB
+CPU IDs allowed: 103,359
+Load (1/5/15m):  144.83 148.11 151.32
+Git commit:      ff2627a
+Python:          Python 3.12.15
+pandas:          3.0.6
+--- CPU topology (lscpu) ---
+CPU(s):                                  512
+Model name:                              AMD EPYC 9755 128-Core Processor
+Thread(s) per core:                      2
+Core(s) per socket:                      128
+Socket(s):                               2
+CPU(s) scaling MHz:                      68%
+NUMA node(s):                            2
+--- Which core each allowed CPU belongs to (CPU,CORE,SOCKET,NODE) ---
+103,103,0,0
+359,103,0,0
+==========================================================
+--- Warming the file cache: reading every CSV in data/OSPC_Flight_Data/raw once (not timed in the results) ---
+Cold read: 13.157 GB in 49.2 s (0.268 GB/s)
+Load after warm-up (1/5/15m): 146.73 148.31 151.22
+------------------------------------------------------------------------------------
+Repetition 1
+baseline,1,132,13.157,1,195.814,520.508,1.228,717.58,0.018,381.2,2,haskell,41453,146.73,147.34,2026-12-02T03:13:21
+pool  workers= 1  months=132  rep=1  total=834.43s  (start workers 0.01s, parallel part 834.02s, 13.157 GB of CSV)
+Repetition 2
+pool  workers= 1  months=132  rep=2  total=622.87s  (start workers 0.01s, parallel part 622.35s, 13.157 GB of CSV)
+baseline,1,132,13.157,2,198.481,465.407,0.4,664.311,0.02,366.8,2,haskell,41453,152.0,150.97,2026-12-02T03:48:46
+Repetition 3
+baseline,1,132,13.157,3,197.852,468.012,1.258,667.145,0.02,374.6,2,haskell,41453,150.33,151.23,2026-12-02T03:59:55
+pool  workers= 1  months=132  rep=3  total=697.45s  (start workers 0.01s, parallel part 697.00s, 13.157 GB of CSV)
+Repetition 4
+pool  workers= 1  months=132  rep=4  total=746.44s  (start workers 0.01s, parallel part 746.03s, 13.157 GB of CSV)
+baseline,1,132,13.157,4,206.589,467.349,1.421,675.38,0.019,369.8,2,haskell,41453,151.83,146.67,2026-12-02T04:35:18
+Repetition 5
+baseline,1,132,13.157,5,200.687,469.032,1.203,670.944,0.02,373.4,2,haskell,41453,146.67,148.91,2026-12-02T04:46:31
+pool  workers= 1  months=132  rep=5  total=749.97s  (start workers 0.01s, parallel part 749.47s, 13.157 GB of CSV)
+Comparing baseline and pool tables in results/single_worker/41453 (132 months):
+  OK  airport_hour  (6449 rows)
+  OK  by_level  (6 rows)
+  OK  carrier_level  (120 rows)
+  OK  weekday_level  (42 rows)
+  OK  summary  (flights=70,081,043, correlation=0.042763)
+PASSED: the pool output matches the baseline output.

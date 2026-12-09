@@ -1,0 +1,67 @@
+================ EXPERIMENTAL CONDITIONS ================
+Date:            2026-12-01T20:29:42+01:00
+Node:            haskell
+Job ID:          41307
+CPUs (Slurm):    32
+Memory (Slurm):  16384 MiB
+CPU IDs allowed: 88-102,111,344-358,367
+Load (1/5/15m):  179.26 162.34 160.07
+Git commit:      2394ad0
+Python:          Python 3.12.15
+pandas:          3.0.6
+--- CPU topology (lscpu) ---
+CPU(s):                                  512
+Model name:                              AMD EPYC 9755 128-Core Processor
+Thread(s) per core:                      2
+Core(s) per socket:                      128
+Socket(s):                               2
+CPU(s) scaling MHz:                      71%
+NUMA node(s):                            2
+--- Which core each allowed CPU belongs to (CPU,CORE,SOCKET,NODE) ---
+88,88,0,0
+89,89,0,0
+90,90,0,0
+91,91,0,0
+92,92,0,0
+93,93,0,0
+94,94,0,0
+95,95,0,0
+96,96,0,0
+97,97,0,0
+98,98,0,0
+99,99,0,0
+100,100,0,0
+101,101,0,0
+102,102,0,0
+111,111,0,0
+344,88,0,0
+345,89,0,0
+346,90,0,0
+347,91,0,0
+348,92,0,0
+349,93,0,0
+350,94,0,0
+351,95,0,0
+352,96,0,0
+353,97,0,0
+354,98,0,0
+355,99,0,0
+356,100,0,0
+357,101,0,0
+358,102,0,0
+367,111,0,0
+==========================================================
+--- Warming the file cache: reading every CSV in data/OSPC_Flight_Data/raw once (not timed in the results) ---
+Cold read: 13.157 GB in 17.9 s (0.735 GB/s)
+Load after warm-up (1/5/15m): 186.22 165.34 161.12
+------------------------------------------------------------------------------------
+Repetition: 1
+pool  workers=16  months=132  rep=1  total=38.69s  (start workers 0.03s, parallel part 38.33s, 13.157 GB of CSV)
+Repetition: 2
+pool  workers=16  months=132  rep=2  total=38.16s  (start workers 0.03s, parallel part 37.81s, 13.157 GB of CSV)
+Repetition: 3
+pool  workers=16  months=132  rep=3  total=42.11s  (start workers 0.03s, parallel part 41.66s, 13.157 GB of CSV)
+Repetition: 4
+pool  workers=16  months=132  rep=4  total=44.14s  (start workers 0.05s, parallel part 43.76s, 13.157 GB of CSV)
+Repetition: 5
+pool  workers=16  months=132  rep=5  total=45.02s  (start workers 0.04s, parallel part 44.56s, 13.157 GB of CSV)

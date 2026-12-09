@@ -1,0 +1,64 @@
+
+==========================================
+ SEQUENTIAL AIRPORT CONGESTION BASELINE
+==========================================
+Data directory: data/OSPC_Flight_Data/raw
+Months requested: 132 (from 2015-01)
+
+Top 10 airport-hours by delay share:
+             scheduled_flights  valid_departures  delay_share  mean_dep_delay_min  mean_taxi_out_min
+ORIGIN HOUR                                                                                         
+SPI    20                  111               102        0.549              55.284              7.647
+FCA    22                  110               105        0.543              59.895             14.962
+PSE    21                  150               147        0.517              46.122             13.415
+CKB    21                  203               197        0.513              77.482              9.350
+HGR    20                  194               192        0.495              56.823             10.542
+BDL    22                  820               801        0.493              35.120             14.446
+EVV    20                  242               230        0.491              54.383              9.226
+DAL    22                18712             18239        0.488              25.668             11.040
+LYH    17                  187               177        0.486              36.689             13.192
+TRI    21                  210               207        0.483              46.145              8.507
+
+By congestion level
+(flights scheduled from one airport in one hour of one day):
+                 airport_date_hours  valid_departures  delay_share  mean_dep_delay_min  mean_taxi_out_min  nas_share  late_aircraft_share  weather_share  carrier_share
+flights_in_hour                                                                                                                                                        
+1-2                         5868306           7353651        0.159               9.067             14.672      0.184                0.396          0.076          0.342
+3-5                         1961382           7206668        0.167               9.172             14.281      0.211                0.406          0.055          0.327
+6-10                        1235931           9298369        0.173               9.098             14.270      0.219                0.404          0.043          0.333
+11-20                        957446          13767794        0.196              10.840             16.481      0.222                0.389          0.048          0.339
+21-40                        676950          18568603        0.197              11.162             19.173      0.220                0.380          0.049          0.348
+41+                          226386          12542902        0.198              11.492             19.323      0.197                0.374          0.071          0.356
+
+Delay share by day of week (1 = Monday) and congestion level:
+LEVEL          1-2    3-5   6-10  11-20  21-40    41+
+DAY_OF_WEEK                                          
+1            0.167  0.172  0.176  0.200  0.206  0.205
+2            0.144  0.147  0.152  0.176  0.176  0.179
+3            0.145  0.149  0.156  0.179  0.177  0.181
+4            0.164  0.173  0.182  0.208  0.207  0.205
+5            0.170  0.182  0.190  0.214  0.216  0.211
+6            0.153  0.164  0.167  0.189  0.185  0.193
+7            0.167  0.177  0.184  0.209  0.211  0.210
+
+Correlation between flights in an airport-date-hour and its delay share: 0.043
+
+------------------------------------------
+ DATA SUMMARY
+------------------------------------------
+Months processed:      132
+Scheduled flights:     70,081,043
+Valid departures:      68,737,987
+Delayed departures:    12,830,637
+Airport-date-hours:    10,926,401
+
+------------------------------------------
+ EXECUTION TIMES
+------------------------------------------
+CSV reading:           55.12 seconds
+Monthly computation:   25.29 seconds
+Final aggregation:     0.11 seconds
+TOTAL:                 80.52 seconds
+CSV data processed:    13.157 GB
+
+Results saved in results/profile/44017/time/

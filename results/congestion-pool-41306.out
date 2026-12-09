@@ -1,0 +1,51 @@
+================ EXPERIMENTAL CONDITIONS ================
+Date:            2026-12-01T19:56:43+01:00
+Node:            haskell
+Job ID:          41306
+CPUs (Slurm):    16
+Memory (Slurm):  8192 MiB
+CPU IDs allowed: 100-102,111,120-123,356-358,367,376-379
+Load (1/5/15m):  163.04 164.62 159.79
+Git commit:      2394ad0
+Python:          Python 3.12.15
+pandas:          3.0.6
+--- CPU topology (lscpu) ---
+CPU(s):                                  512
+Model name:                              AMD EPYC 9755 128-Core Processor
+Thread(s) per core:                      2
+Core(s) per socket:                      128
+Socket(s):                               2
+CPU(s) scaling MHz:                      69%
+NUMA node(s):                            2
+--- Which core each allowed CPU belongs to (CPU,CORE,SOCKET,NODE) ---
+100,100,0,0
+101,101,0,0
+102,102,0,0
+111,111,0,0
+120,120,0,0
+121,121,0,0
+122,122,0,0
+123,123,0,0
+356,100,0,0
+357,101,0,0
+358,102,0,0
+367,111,0,0
+376,120,0,0
+377,121,0,0
+378,122,0,0
+379,123,0,0
+==========================================================
+--- Warming the file cache: reading every CSV in data/OSPC_Flight_Data/raw once (not timed in the results) ---
+Cold read: 13.157 GB in 50.5 s (0.260 GB/s)
+Load after warm-up (1/5/15m): 166.15 165.22 160.25
+------------------------------------------------------------------------------------
+Repetition: 1
+pool  workers= 8  months=132  rep=1  total=85.80s  (start workers 0.08s, parallel part 85.32s, 13.157 GB of CSV)
+Repetition: 2
+pool  workers= 8  months=132  rep=2  total=97.28s  (start workers 0.03s, parallel part 96.44s, 13.157 GB of CSV)
+Repetition: 3
+pool  workers= 8  months=132  rep=3  total=131.37s  (start workers 0.02s, parallel part 130.55s, 13.157 GB of CSV)
+Repetition: 4
+pool  workers= 8  months=132  rep=4  total=108.62s  (start workers 0.08s, parallel part 107.99s, 13.157 GB of CSV)
+Repetition: 5
+pool  workers= 8  months=132  rep=5  total=115.06s  (start workers 0.08s, parallel part 114.17s, 13.157 GB of CSV)

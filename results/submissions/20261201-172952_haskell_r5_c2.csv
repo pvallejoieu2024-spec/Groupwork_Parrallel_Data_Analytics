@@ -1,0 +1,8 @@
+kind,workers,cpus,mem_gb,repetitions,node,job_id,commit,submitted
+single_worker,1,2,1,5,haskell,41302,2394ad0,2026-12-01T17:29:52+01:00
+pool,1,2,1,5,haskell,41303,2394ad0,2026-12-01T17:29:52+01:00
+pool,2,4,2,5,haskell,41304,2394ad0,2026-12-01T17:29:52+01:00
+pool,4,8,4,5,haskell,41305,2394ad0,2026-12-01T17:29:52+01:00
+pool,8,16,8,5,haskell,41306,2394ad0,2026-12-01T17:29:52+01:00
+pool,16,32,16,5,haskell,41307,2394ad0,2026-12-01T17:29:52+01:00
+pool,32,64,32,5,haskell,41308,2394ad0,2026-12-01T17:29:52+01:00

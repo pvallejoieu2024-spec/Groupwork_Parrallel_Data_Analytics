@@ -1,0 +1,39 @@
+================ EXPERIMENTAL CONDITIONS ================
+Date:            2026-11-26T13:47:36+01:00
+Node:            julia
+Job ID:          38298
+CPUs (Slurm):    16
+Memory (Slurm):  16384 MiB
+CPU IDs allowed: 4-11,260-267
+Load (1/5/15m):  5.78 3.88 2.87
+Git commit:      b9637ba
+Python:          Python 3.12.15
+pandas:          3.0.6
+--- CPU topology (lscpu) ---
+CPU(s):                                  512
+Model name:                              AMD EPYC 9745 128-Core Processor
+Thread(s) per core:                      2
+Core(s) per socket:                      128
+Socket(s):                               2
+CPU(s) scaling MHz:                      53%
+NUMA node(s):                            2
+--- Which core each allowed CPU belongs to (CPU,CORE,SOCKET,NODE) ---
+4,4,0,0
+5,5,0,0
+6,6,0,0
+7,7,0,0
+8,8,0,0
+9,9,0,0
+10,10,0,0
+11,11,0,0
+260,4,0,0
+261,5,0,0
+262,6,0,0
+263,7,0,0
+264,8,0,0
+265,9,0,0
+266,10,0,0
+267,11,0,0
+==========================================================
+Repetition: 1
+pool  workers=16  months=132  rep=1  total=11.64s  (start workers 0.02s, parallel part 11.42s, 13.157 GB of CSV)

@@ -1,0 +1,8 @@
+kind,workers,cpus,mem_gb,repetitions,node,job_id,commit,submitted
+single_worker,1,1,1,1,julia,38293,b9637ba,2026-11-26T13:40:31+01:00
+pool,1,1,1,1,julia,38294,b9637ba,2026-11-26T13:40:31+01:00
+pool,2,2,2,1,julia,38295,b9637ba,2026-11-26T13:40:31+01:00
+pool,4,4,4,1,julia,38296,b9637ba,2026-11-26T13:40:31+01:00
+pool,8,8,8,1,julia,38297,b9637ba,2026-11-26T13:40:31+01:00
+pool,16,16,16,1,julia,38298,b9637ba,2026-11-26T13:40:31+01:00
+pool,32,32,32,1,julia,38299,b9637ba,2026-11-26T13:40:31+01:00

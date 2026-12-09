@@ -1,0 +1,87 @@
+================ EXPERIMENTAL CONDITIONS ================
+Date:            2026-12-02T11:15:17+01:00
+Node:            fortran
+Job ID:          41648
+CPUs (Slurm):    2
+Memory (Slurm):  1024 MiB
+CPU IDs allowed: 62,318
+Load (1/5/15m):  46.87 45.13 44.58
+Git commit:      ff2627a
+Python:          Python 3.12.15
+pandas:          3.0.6
+--- CPU topology (lscpu) ---
+CPU(s):                                  512
+Model name:                              AMD EPYC 9755 128-Core Processor
+Thread(s) per core:                      2
+Core(s) per socket:                      128
+Socket(s):                               2
+CPU(s) scaling MHz:                      57%
+NUMA node(s):                            2
+--- Which core each allowed CPU belongs to (CPU,CORE,SOCKET,NODE) ---
+62,62,0,0
+318,62,0,0
+==========================================================
+--- Warming the file cache: reading every CSV in data/OSPC_Flight_Data/raw once (not timed in the results) ---
+Cold read: 13.157 GB in 102.4 s (0.129 GB/s)
+Load after warm-up (1/5/15m): 49.65 46.67 45.20
+------------------------------------------------------------------------------------
+Repetition: 1
+concurrent.futures.process._RemoteTraceback: 
+"""
+Traceback (most recent call last):
+  File "/data/software/envs/ospc/lib/python3.12/concurrent/futures/process.py", line 264, in _process_worker
+    r = call_item.fn(*call_item.args, **call_item.kwargs)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/data/software/envs/ospc/lib/python3.12/concurrent/futures/process.py", line 213, in _process_chunk
+    return [fn(*args) for args in chunk]
+            ^^^^^^^^^
+  File "/home/pc37/Groupwork_Parrallel_Data_Analytics/jobs/parallel_pool.py", line 34, in work_on_month
+    df = base.read_month(path)
+         ^^^^^^^^^^^^^^^^^^^^^
+  File "/home/pc37/Groupwork_Parrallel_Data_Analytics/jobs/baseline_congestion2.py", line 171, in read_month
+    return pd.read_csv(
+           ^^^^^^^^^^^^
+  File "/data/software/envs/ospc/lib/python3.12/site-packages/pandas/io/parsers/readers.py", line 872, in read_csv
+    return _read(filepath_or_buffer, kwds)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/data/software/envs/ospc/lib/python3.12/site-packages/pandas/io/parsers/readers.py", line 300, in _read
+    parser = TextFileReader(filepath_or_buffer, **kwds)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/data/software/envs/ospc/lib/python3.12/site-packages/pandas/io/parsers/readers.py", line 1643, in __init__
+    self._engine = self._make_engine(f, self.engine)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/data/software/envs/ospc/lib/python3.12/site-packages/pandas/io/parsers/readers.py", line 1907, in _make_engine
+    self.handles = get_handle(
+                   ^^^^^^^^^^^
+  File "/data/software/envs/ospc/lib/python3.12/site-packages/pandas/io/common.py", line 930, in get_handle
+    handle = open(
+             ^^^^^
+OSError: [Errno 5] Input/output error: 'data/OSPC_Flight_Data/raw/2020/BTS_Flights_March_2020.csv'
+"""
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/home/pc37/Groupwork_Parrallel_Data_Analytics/jobs/parallel_pool.py", line 143, in <module>
+    main()
+  File "/home/pc37/Groupwork_Parrallel_Data_Analytics/jobs/parallel_pool.py", line 109, in main
+    results, corr, times = run_pool(files, args.workers)
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/pc37/Groupwork_Parrallel_Data_Analytics/jobs/parallel_pool.py", line 59, in run_pool
+    outputs = list(pool.map(work_on_month, files, chunksize=1))
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/data/software/envs/ospc/lib/python3.12/concurrent/futures/process.py", line 636, in _chain_from_iterable_of_lists
+    for element in iterable:
+                   ^^^^^^^^
+  File "/data/software/envs/ospc/lib/python3.12/concurrent/futures/_base.py", line 619, in result_iterator
+    yield _result_or_cancel(fs.pop())
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/data/software/envs/ospc/lib/python3.12/concurrent/futures/_base.py", line 317, in _result_or_cancel
+    return fut.result(timeout)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/data/software/envs/ospc/lib/python3.12/concurrent/futures/_base.py", line 456, in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+  File "/data/software/envs/ospc/lib/python3.12/concurrent/futures/_base.py", line 401, in __get_result
+    raise self._exception
+OSError: [Errno 5] Input/output error: 'data/OSPC_Flight_Data/raw/2020/BTS_Flights_March_2020.csv'
