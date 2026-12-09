@@ -1,0 +1,125 @@
+================ EXPERIMENTAL CONDITIONS ================
+Date:            2026-12-09T12:12:25+01:00
+Node:            haskell
+Job ID:          44036
+CPUs (Slurm):    2
+Memory (Slurm):  1024 MiB
+CPU IDs allowed: 20,276
+Load (1/5/15m):  22.53 19.64 12.31
+Git commit:      193ca97
+Python:          Python 3.12.15
+pandas:          3.0.6
+--- CPU topology (lscpu) ---
+CPU(s):                                  512
+Model name:                              AMD EPYC 9755 128-Core Processor
+Thread(s) per core:                      2
+Core(s) per socket:                      128
+Socket(s):                               2
+CPU(s) scaling MHz:                      54%
+NUMA node(s):                            2
+--- Which core each allowed CPU belongs to (CPU,CORE,SOCKET,NODE) ---
+20,20,0,0
+276,20,0,0
+==========================================================
+--- Warming the file cache: reading every CSV in data/OSPC_Flight_Data/raw once (not timed in the results) ---
+Cold read: 13.157 GB in 16.8 s (0.784 GB/s)
+Load after warm-up (1/5/15m): 22.43 19.75 12.47
+------------------------------------------------------------------------------------
+
+================ 1. /usr/bin/time -v, 132 months ================
+	Command being timed: "python jobs/baseline_congestion2.py --data-dir data/OSPC_Flight_Data/raw --months 132 --results-dir results/profile/44036/time"
+	User time (seconds): 76.94
+	System time (seconds): 9.48
+	Percent of CPU this job got: 97%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 1:28.56
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 380372
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 242
+	Minor (reclaiming a frame) page faults: 1886125
+	Voluntary context switches: 6698
+	Involuntary context switches: 6742
+	Swaps: 0
+	File system inputs: 20074256
+	File system outputs: 2512
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0
+ EXECUTION TIMES
+------------------------------------------
+CSV reading:           53.17 seconds
+Monthly computation:   34.71 seconds
+Final aggregation:     0.20 seconds
+baseline,1,132,13.157,1,53.175,34.713,0.205,88.104,0.149,371.5,2,haskell,44036,22.43,23.82,2026-12-09T12:14:11
+
+================ 3. cProfile, 12 months (top 25 by cumulative time) ================
+Wed Dec  9 12:14:19 2026    results/profile/44036/baseline_12m.prof
+
+         3350696 function calls (3259441 primitive calls) in 8.363 seconds
+
+   Ordered by: cumulative time
+   List reduced from 3827 to 25 due to restriction <25>
+
+   ncalls  tottime  percall  cumtime  percall filename:lineno(function)
+    455/1    0.003    0.000    8.364    8.364 {built-in method builtins.exec}
+        1    0.000    0.000    8.364    8.364 jobs/baseline_congestion2.py:1(<module>)
+        1    0.001    0.001    7.940    7.940 jobs/baseline_congestion2.py:638(main)
+        1    0.025    0.025    7.887    7.887 jobs/baseline_congestion2.py:411(run_baseline)
+       12    0.000    0.000    4.756    0.396 jobs/baseline_congestion2.py:161(read_month)
+       12    0.000    0.000    4.756    0.396 /data/software/envs/ospc/lib/python3.12/site-packages/pandas/io/parsers/readers.py:349(read_csv)
+       12    0.000    0.000    4.755    0.396 /data/software/envs/ospc/lib/python3.12/site-packages/pandas/io/parsers/readers.py:258(_read)
+       12    0.001    0.000    4.715    0.393 /data/software/envs/ospc/lib/python3.12/site-packages/pandas/io/parsers/readers.py:1934(read)
+       12    3.890    0.324    4.695    0.391 /data/software/envs/ospc/lib/python3.12/site-packages/pandas/io/parsers/c_parser_wrapper.py:226(read)
+       12    0.003    0.000    3.059    0.255 jobs/baseline_congestion2.py:237(process_month)
+       60    0.001    0.000    1.177    0.020 /data/software/envs/ospc/lib/python3.12/site-packages/pandas/core/groupby/generic.py:2110(aggregate)
+       48    0.001    0.000    1.052    0.022 jobs/baseline_congestion2.py:227(totals)
+       60    0.000    0.000    0.990    0.016 /data/software/envs/ospc/lib/python3.12/site-packages/pandas/core/apply.py:279(agg)
+       60    0.001    0.000    0.989    0.016 /data/software/envs/ospc/lib/python3.12/site-packages/pandas/core/apply.py:503(agg_dict_like)
+       60    0.001    0.000    0.989    0.016 /data/software/envs/ospc/lib/python3.12/site-packages/pandas/core/apply.py:1644(agg_or_apply_dict_like)
+       60    0.002    0.000    0.920    0.015 /data/software/envs/ospc/lib/python3.12/site-packages/pandas/core/apply.py:513(compute_dict_like)
+  612/276    0.002    0.000    0.871    0.003 /data/software/envs/ospc/lib/python3.12/site-packages/pandas/core/groupby/generic.py:314(aggregate)
+      276    0.004    0.000    0.867    0.003 /data/software/envs/ospc/lib/python3.12/site-packages/pandas/core/groupby/generic.py:505(_aggregate_multiple_funcs)
+      108    0.001    0.000    0.816    0.008 /data/software/envs/ospc/lib/python3.12/site-packages/pandas/core/groupby/groupby.py:2855(size)
+      108    0.094    0.001    0.800    0.007 /data/software/envs/ospc/lib/python3.12/site-packages/pandas/core/groupby/ops.py:715(size)
+      484    0.000    0.000    0.691    0.001 /data/software/envs/ospc/lib/python3.12/site-packages/pandas/core/groupby/ops.py:772(ids)
+      112    0.003    0.000    0.690    0.006 /data/software/envs/ospc/lib/python3.12/site-packages/pandas/core/groupby/ops.py:776(result_index_and_ids)
+       12    0.001    0.000    0.648    0.054 jobs/baseline_congestion2.py:205(valid_departures)
+       12    0.001    0.000    0.542    0.045 jobs/baseline_congestion2.py:177(prepare)
+     1083    0.007    0.000    0.532    0.000 /data/software/envs/ospc/lib/python3.12/site-packages/pandas/core/arrays/categorical.py:642(_from_inferred_categories)
+
+
+Time inside pandas.read_csv (reading + parsing): 4.8 s of 8.4 s profiled (57%)
+
+================ 4. strace -c -f, 12 months ================
+% time     seconds  usecs/call     calls    errors syscall
+------ ----------- ----------- --------- --------- ------------------
+ 37.27    0.027710           4      6093           read
+ 26.01    0.019340          68       282           brk
+ 14.17    0.010532           8      1222        74 openat
+  5.04    0.003749          17       213           munmap
+  4.63    0.003443           1      2247       250 stat
+  3.92    0.002914           2      1212           mmap
+  2.70    0.002011           1      1972           fstat
+  1.69    0.001256           1      1153           close
+  1.53    0.001134           0      1675           lseek
+  0.82    0.000609           0       844       843 ioctl
+  0.51    0.000382           1       233           mprotect
+  0.41    0.000306          25        12           mremap
+  0.40    0.000297           1       159           getdents64
+  0.37    0.000272           2       105           madvise
+  0.14    0.000107           0       316           futex
+  0.09    0.000069          69         1           mkdir
+  0.09    0.000067           1        53        49 newfstatat
+  0.06    0.000041           0        67           rt_sigaction
+  0.04    0.000033          33         1           clone3
+  0.03    0.000021           2         8           rt_sigprocmask
+  0.02    0.000017           4         4           open
+  0.01    0.000010           0        21           lstat
+  0.01    0.000007           1         5           getrandom
+
+Load at the end (1/5/15m): 23.68 21.08 13.73
