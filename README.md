@@ -210,7 +210,10 @@ the CSV files and **parses** their text into numbers, so on its own it
 cannot say whether the program waits for the disk or works on the CPU.
 `jobs/profile_baseline_job.sh` separates the two with operating-system
 tools, using the same resources as the experiments (2 Slurm CPUs = 1
-physical core, 1 GiB) and a warm page cache.
+physical core, 1 GiB), after reading every CSV file once
+(`jobs/warm_cache.sh`). With 1 GiB, however, only about 0.7 GB of the
+13 GB can stay in the page cache (see "Page cache and memory limit"
+below), so most of the data still comes from the storage.
 
 Measurements on 9 December 2026: job 44036 on **haskell**, the node of
 the final experiments (node load 22.5 at the start), and job 44017 on
@@ -224,7 +227,7 @@ the final experiments (node load 22.5 at the start), and job 44017 on
 | | Voluntary / involuntary context switches | 6,698 / 6,742 | 2,258 / 8,567 |
 | | Maximum resident memory (of 1 GiB) | 371 MiB | 367 MiB |
 | `cProfile`, 12 months | Time inside `pandas.read_csv` | 4.8 of 8.4 s (**57%**) | 5.4 of 8.4 s (**65%**) |
-| `strace -c -f`, 12 months | Time in all system calls | see the `.out` file | about 0.05 s (**< 1%**); `read`: 6,093 calls, 0.013 s |
+| `strace -c -f`, 12 months | Kernel CPU time in system calls (not waiting time) | see the `.out` file | about 0.05 s (**< 1%**); `read`: 6,093 calls, 0.013 s |
 | `jobs/warm_cache.sh` | First read of the 13.157 GB | 16.8 s (0.784 GB/s) | 33.4 s (0.394 GB/s) |
 
 The first read on haskell is probably not fully cold: the team had been
@@ -232,20 +235,25 @@ running its experiments on haskell for days, so part of the data was
 likely still in that node's page cache. On 1 December, the same read on
 haskell took 77.7 s.
 
-**Conclusion.** With the files in the page cache, the baseline is
-**CPU-bound** on both nodes: the processor is busy 97% (haskell) and 90%
-(fortran) of the elapsed time. More than half of the time is spent in
-`pandas.read_csv`, but almost none of it in system calls (strace), so
-that time is **parsing** the text, not waiting for the disk. Reading the
-data from disk only matters the first time it is read (33.4 s on fortran
-on 9 December, 77.7 s on haskell on 1 December, depending on the load of
-the storage).
+**Conclusion.** The sequential baseline is **CPU-bound** on both nodes:
+the processor is busy 97% (haskell) and 90% (fortran) of the elapsed
+time, so the process spends very little time waiting. More than half of
+the time is spent in `pandas.read_csv`, and since the process is almost
+never waiting, that time is mostly **parsing** the text. This holds even
+though most of the data comes from the storage and not from the page
+cache (1 GiB per job): the storage delivers data faster (0.4-0.8 GB/s
+in the first reads above) than one process parses it (about 0.25 GB/s:
+13 GB in about 52 s of `read_s`), and the operating system reads ahead
+while pandas parses. `strace -c` agrees but does not prove it on its
+own: it reports the CPU time spent inside system calls, not the time the
+process is blocked waiting for them.
 Parsing is independent for each monthly file, which is why the months
 can be split among workers; how far this scales on haskell is analysed
 in "Verified benchmark results".
 
 `strace` slows the program down, so only its counts and relative shares
-are meaningful. To run the profiling (from the repository root):
+are meaningful, and `strace -c` reports CPU time inside system calls, not
+time spent waiting for them. To run the profiling (from the repository root):
 
 ```bash
 sbatch --nodelist=<NODE> jobs/profile_baseline_job.sh
@@ -253,6 +261,57 @@ cat results/profile-baseline-<JOB_ID>.out
 ```
 
 
+
+### Page cache and memory limit: cold vs warm cache
+
+**What we found (job 44056, haskell, 9 December 2026, node load about 5).**
+`jobs/cold_cache/baseline_cold_job.sh` evicts the dataset from the page
+cache before every repetition (`jobs/cold_cache/cold_cache.sh`,
+`posix_fadvise(DONTNEED)`, no administrator rights needed; it only
+affects our files) and measures with `fincore` how much of the dataset
+is cached before and after the eviction:
+
+| | Cached bytes of the 13.157 GB dataset |
+|---|---:|
+| Before each eviction, i.e. right after a full run that read every file | 0.73-0.75 GB (**about 6%**) |
+| After each eviction | 0 |
+
+Even right after reading all 13 GB, only about 0.75 GB stays cached. The
+page cache counts against the job's memory limit (cgroup): with 1 GiB,
+and about 0.37 GB used by the process, only about 0.7 GB is left for
+cached file data. Consequences:
+
+- **With 1 GiB (baseline, pool with 1 worker), "warm" and "cold" are
+  almost the same:** about 94% of the data comes from the storage either
+  way. The cold baseline took 80.3 s (median of 5; 79.4-81.2 s), with
+  `compute_s` = 27.8 s, the same as in the quiet pilot, so the difference
+  with the warm medians measured on other days (102.8 s) comes from the
+  node load on those days, not from the cache.
+- **With W GiB (pool with W workers), more of the dataset fits in the
+  cache:** with 32 workers (32 GiB) all 13 GB fit. So in the warm runs,
+  the configurations with many workers read from memory and those with
+  few workers mostly from the storage, which favours the larger
+  configurations in the strong-scaling comparison.
+- **Expected effect of a cold cache:** one process parses about
+  0.25 GB/s, slower than the storage (0.4-0.8 GB/s), so the baseline
+  barely notices a cold cache. 32 workers would parse about 8 GB/s, far
+  more than the storage delivers, so with a cold cache and many workers
+  the storage should become the bottleneck.
+
+**Experiment: cold vs warm in the same job.**
+`jobs/cold_cache/cold_vs_warm_job.sh` runs cold and warm repetitions in
+the same job, alternating which mode goes first, so that both run under
+the same conditions, and records the cached bytes before every run
+(`cache_residency.csv`). Same resources as the main series:
+
+```bash
+# Baseline: 1 physical core, 1 GiB
+sbatch --nodelist=haskell --cpus-per-task=2 --mem=1G jobs/cold_cache/cold_vs_warm_job.sh baseline
+# Process pool, 32 workers: 64 CPUs, 32 GiB
+sbatch --nodelist=haskell --cpus-per-task=64 --mem=32G jobs/cold_cache/cold_vs_warm_job.sh pool 32
+```
+
+*Results: pending.*
 
 ## Quick test (less than 5 minutes)
 
@@ -292,7 +351,7 @@ environment variable).
 | Speedup must use the sequential baseline as the reference. | `jobs/plot_scaling.py` divides the **median time of the sequential baseline** by the median time with W workers. The pool with one worker is reported separately, to measure the overhead of the pool. |
 | Report how much data each run processes. | Every timing row records `csv_gb` (GB of CSV read, 10⁹ bytes) and `throughput_gb_s`. |
 | All runs must be on the same hardware and not overlap. | `jobs/submit_pool_scaling.sh` submits every configuration to **one node** (`--nodelist`) as a **chain**: each job starts only after the previous one has finished. |
-| Whichever version runs first reads the files from disk; the others find them in the page cache (found in the pilot, see Results). | Every job first reads all the CSV files once, untimed (`jobs/warm_cache.sh`), so that every measured run starts with a warm cache. The time of that cold read is printed in the job's `.out` file. |
+| Whichever version runs first reads the files from disk; the others find them in the page cache (found in the pilot, see Results). | Every job first reads all the CSV files once, untimed (`jobs/warm_cache.sh`), and prints the time of that first read. **Correction (9 Dec):** the page cache counts against each job's memory limit, so with 1 GiB only about 0.7 GB of the 13 GB stays cached and the warm-up only makes the runs with many workers (W GiB) really warm. See "Page cache and memory limit". |
 | Record the load before and after each run. | Every timing row records `load_1min_before` and `load_1min_after` (1-minute load average of the node). |
 | Check the CPU topology. | Every job prints its conditions (`jobs/log_conditions.sh`): node, allocated CPU IDs, the physical core each CPU belongs to, memory, load, Git commit, Python and pandas versions. `jobs/check_node_job.sh` does the same before the experiments. |
 
@@ -486,15 +545,16 @@ for all configurations and timing ranges.
   - **Page cache effect:** in the same job and with the same resources, the
     baseline (run first) took 116.0 s and the pool with one worker (run
     second) 82.0 s. The computing time was the same (28.1 s vs 27.8 s);
-    the whole difference was reading the CSV files: 87.4 s from disk vs
-    53.8 s from the page cache. `read_s` is about 75% of the baseline's
-    time, but it measures `pandas.read_csv`, which **reads and parses**
-    the text, so on its own it does not show that the workload is
-    I/O-bound: the 38% drop with a warm cache is the disk part, and the
-    remaining 53.8 s is mostly parsing, which is CPU work. The OS-level
-    profiling job (`jobs/profile_baseline_job.sh`) separates the two.
-    Because of this effect, every job now warms the cache before measuring
-    (`jobs/warm_cache.sh`).
+    the whole difference was reading the CSV files: 87.4 s vs 53.8 s.
+    We first attributed this to the job's page cache and added a cache
+    warm-up to every job (`jobs/warm_cache.sh`). **Correction (9 Dec):**
+    a 1 GiB job can keep only about 0.7 GB of the 13 GB in its page cache
+    (job 44056, see "Page cache and memory limit"), so this difference did
+    not come from the job's page cache, but from the storage system (its
+    own caching or a change in its load), which we cannot control.
+    `read_s` measures `pandas.read_csv`, which **reads and parses** the
+    text; the OS-level profiling job (`jobs/profile_baseline_job.sh`)
+    later showed that the baseline is CPU-bound (parsing).
   - **Two workers on one core:** with 1 CPU per worker, the pool with 2
     workers got a single physical core and was only 1.19x faster than
     the pool with 1 worker (80.9 s to 68.3 s), while 4 workers (2 cores)

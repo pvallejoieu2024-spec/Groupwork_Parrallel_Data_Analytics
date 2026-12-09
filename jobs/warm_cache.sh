@@ -8,6 +8,13 @@
 # the same (28.1 s vs 27.8 s). Without this step, whichever version runs first
 # is penalised.
 #
+# CORRECTION (9 Dec 2026): the page cache counts against the job's memory
+# limit. A job with 1 GiB keeps only about 0.7 GB of the 13 GB in its page
+# cache (fincore, job 44056), so this step only makes the runs really warm
+# in jobs with enough memory (the pool with many workers, W GiB). The
+# difference seen in the pilot did not come from the job's page cache.
+# See README, "Page cache and memory limit".
+#
 # The time of this first ("cold") read is printed in the job's .out file,
 # as a measurement of reading the data from disk. It is not part of any
 # timing in the results.
