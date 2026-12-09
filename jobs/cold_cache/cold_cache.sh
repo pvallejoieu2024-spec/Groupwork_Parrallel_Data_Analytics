@@ -1,4 +1,3 @@
-
 #!/bin/bash
 
 # Request eviction of dataset files from the Linux page cache.
