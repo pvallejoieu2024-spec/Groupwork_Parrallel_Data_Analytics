@@ -28,6 +28,12 @@
 #   Process pool with 32 workers (2 CPUs and 1 GiB per worker):
 #     sbatch --nodelist=haskell --cpus-per-task=64 --mem=32G \
 #            jobs/cold_cache/cold_vs_warm_job.sh pool 32
+#   Dask (processes scheduler) with 32 workers, same resources:
+#     sbatch --nodelist=haskell --cpus-per-task=64 --mem=32G \
+#            jobs/cold_cache/cold_vs_warm_job.sh dask 32
+#   DuckDB with 32 threads (2 CPUs and 1 GiB per thread):
+#     sbatch --nodelist=haskell --cpus-per-task=64 --mem=32G \
+#            jobs/cold_cache/cold_vs_warm_job.sh duckdb 32
 #
 # Results: results/cold_cache/cold_vs_warm/<JOB_ID>/{cold,warm}/timings*.csv
 # and, per run, the cached bytes in results/cold_cache/cold_vs_warm/<JOB_ID>/cache_residency.csv
@@ -39,15 +45,15 @@ export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 NUMEXPR_NUM_TH
 
 cd "$SLURM_SUBMIT_DIR"
 
-VERSION="${1:?Usage: cold_vs_warm_job.sh baseline | pool <WORKERS> [REPETITIONS]}"
-if [[ "$VERSION" == "pool" ]]; then
-    WORKERS="${2:?pool needs the number of workers}"
+VERSION="${1:?Usage: cold_vs_warm_job.sh baseline | pool|dask|duckdb <WORKERS> [REPETITIONS]}"
+if [[ "$VERSION" == "pool" || "$VERSION" == "dask" || "$VERSION" == "duckdb" ]]; then
+    WORKERS="${2:?$VERSION needs the number of workers (DuckDB: threads)}"
     REPETITIONS="${3:-5}"
 elif [[ "$VERSION" == "baseline" ]]; then
     WORKERS=1
     REPETITIONS="${2:-5}"
 else
-    echo "Error: version must be 'baseline' or 'pool'"
+    echo "Error: version must be 'baseline', 'pool', 'dask' or 'duckdb'"
     exit 1
 fi
 MONTHS=132
@@ -100,14 +106,27 @@ run() {   # run <cold|warm> <repetition>
     echo "$VERSION,$WORKERS,$rep,$mode,$cached,$DATASET_BYTES,$(cut -d' ' -f1 /proc/loadavg),$(date --iso-8601=seconds)" >> "$RESIDENCY"
     printf "  %-4s rep %s: %5.1f%% of the dataset in cache before the run\n" \
         "$mode" "$rep" "$(python -c "print(100 * $cached / $DATASET_BYTES)")"
-    if [[ "$VERSION" == "baseline" ]]; then
-        python jobs/baseline_congestion2.py --data-dir "$DATA" --months "$MONTHS" \
-            --repetition "$rep" --results-dir "$RESULTS/$mode" > /dev/null
-        tail -n 1 "$RESULTS/$mode/timings.csv"
-    else
-        python jobs/parallel_pool.py --data-dir "$DATA" --months "$MONTHS" \
-            --workers "$WORKERS" --repetition "$rep" --results-dir "$RESULTS/$mode"
-    fi
+    case "$VERSION" in
+        baseline)
+            python jobs/baseline_congestion2.py --data-dir "$DATA" --months "$MONTHS" \
+                --repetition "$rep" --results-dir "$RESULTS/$mode" > /dev/null
+            tail -n 1 "$RESULTS/$mode/timings.csv" ;;
+        pool)
+            python jobs/parallel_pool.py --data-dir "$DATA" --months "$MONTHS" \
+                --workers "$WORKERS" --repetition "$rep" --results-dir "$RESULTS/$mode" ;;
+        dask)
+            # Same settings as jobs/dask_job.sh (processes scheduler)
+            python jobs/dask_congestion.py --data-dir "$DATA" --months "$MONTHS" \
+                --workers "$WORKERS" --scheduler processes \
+                --repetition "$rep" --results-dir "$RESULTS/$mode" > /dev/null
+            tail -n 1 "$RESULTS/$mode/timings_dask.csv" ;;
+        duckdb)
+            # Same settings as jobs/duckdb_job.sh (memory limit: 75% of the job)
+            python jobs/duckdb_congestion.py --data-dir "$DATA" --months "$MONTHS" \
+                --threads "$WORKERS" \
+                --repetition "$rep" --results-dir "$RESULTS/$mode" > /dev/null
+            tail -n 1 "$RESULTS/$mode/timings_duckdb.csv" ;;
+    esac
 }
 
 for ((rep=1; rep<=REPETITIONS; rep++)); do

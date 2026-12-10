@@ -99,3 +99,10 @@ results/quick_test/
 # provenance, worker-placement and plotting evidence together.
 !results/gabi_20261206/
 !results/gabi_20261206/**
+
+# Cold vs warm experiment: results/cold_cache/cold_vs_warm/<JOB_ID>/{cold,warm}/*.csv
+!results/cold_cache/cold_vs_warm/
+!results/cold_cache/cold_vs_warm/*/
+!results/cold_cache/cold_vs_warm/*/*.csv
+!results/cold_cache/cold_vs_warm/*/*/
+!results/cold_cache/cold_vs_warm/*/*/*.csv

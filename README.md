@@ -309,7 +309,14 @@ the same conditions, and records the cached bytes before every run
 sbatch --nodelist=haskell --cpus-per-task=2 --mem=1G jobs/cold_cache/cold_vs_warm_job.sh baseline
 # Process pool, 32 workers: 64 CPUs, 32 GiB
 sbatch --nodelist=haskell --cpus-per-task=64 --mem=32G jobs/cold_cache/cold_vs_warm_job.sh pool 32
+# Dask (processes scheduler), 32 workers, and DuckDB, 32 threads: same resources
+sbatch --nodelist=haskell --cpus-per-task=64 --mem=32G jobs/cold_cache/cold_vs_warm_job.sh dask 32
+sbatch --nodelist=haskell --cpus-per-task=64 --mem=32G jobs/cold_cache/cold_vs_warm_job.sh duckdb 32
 ```
+
+The raw timings of every run are saved in
+`results/cold_cache/cold_vs_warm/<JOB_ID>/{cold,warm}/` and the cached
+bytes before each run in `results/cold_cache/cold_vs_warm/<JOB_ID>/cache_residency.csv`.
 
 **Results, baseline** (job 44103, haskell, 9 December 2026, node load
 34-42, 2 Slurm CPUs and 1 GiB, 5 repetitions per mode, order alternated):
@@ -374,6 +381,9 @@ storage delivers data faster than the program can parse it, even with 32
 workers. It also means that the cache advantage of the configurations
 with more memory in the strong-scaling series is small: at most about 9%
 at 32 workers.
+
+**Results, Dask (processes, 32 workers) and DuckDB (32 threads)**, same
+resources (64 Slurm CPUs, 32 GiB): *pending*.
 
 ## Quick test (less than 5 minutes)
 
