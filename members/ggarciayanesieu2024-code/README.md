@@ -1,12 +1,12 @@
 # Gabriela Garcia-Yanes (Gabi, pc90)
 
-## Completed contribution - 6 December 2026
+##  Dask, weak scaling, CSV/Parquet conversion and benchmarking, correctness checks, figures and the report contribution - 6 December 2026
 
 Shared work area with Mateo and Sofia: Dask, weak scaling, CSV/Parquet
 conversion and benchmarking, correctness checks, figures and the report.
 
 - Added Dask DataFrame execution using one complete month per partition and
-  the team's existing analytical reducer. The measured course version uses
+  the existing analytical reducer. The measured course version uses
   task threads in one Python process.
 - Ran full Dask strong scaling, with 132 months fixed, in job **43119**.
   Eight threads achieved the best median: **35.825 s**, or **2.737x** versus
