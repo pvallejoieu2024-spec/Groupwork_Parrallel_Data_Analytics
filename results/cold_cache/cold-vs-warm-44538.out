@@ -1,0 +1,112 @@
+================ EXPERIMENTAL CONDITIONS ================
+Date:            2026-12-10T22:34:33+01:00
+Node:            haskell
+Job ID:          44538
+CPUs (Slurm):    64
+Memory (Slurm):  32768 MiB
+CPU IDs allowed: 21-52,277-308
+Load (1/5/15m):  33.23 35.19 34.69
+Git commit:      375bd01
+Python:          Python 3.12.15
+pandas:          3.0.6
+--- CPU topology (lscpu) ---
+CPU(s):                                  512
+Model name:                              AMD EPYC 9755 128-Core Processor
+Thread(s) per core:                      2
+Core(s) per socket:                      128
+Socket(s):                               2
+CPU(s) scaling MHz:                      52%
+NUMA node(s):                            2
+--- Which core each allowed CPU belongs to (CPU,CORE,SOCKET,NODE) ---
+21,21,0,0
+22,22,0,0
+23,23,0,0
+24,24,0,0
+25,25,0,0
+26,26,0,0
+27,27,0,0
+28,28,0,0
+29,29,0,0
+30,30,0,0
+31,31,0,0
+32,32,0,0
+33,33,0,0
+34,34,0,0
+35,35,0,0
+36,36,0,0
+37,37,0,0
+38,38,0,0
+39,39,0,0
+40,40,0,0
+41,41,0,0
+42,42,0,0
+43,43,0,0
+44,44,0,0
+45,45,0,0
+46,46,0,0
+47,47,0,0
+48,48,0,0
+49,49,0,0
+50,50,0,0
+51,51,0,0
+52,52,0,0
+277,21,0,0
+278,22,0,0
+279,23,0,0
+280,24,0,0
+281,25,0,0
+282,26,0,0
+283,27,0,0
+284,28,0,0
+285,29,0,0
+286,30,0,0
+287,31,0,0
+288,32,0,0
+289,33,0,0
+290,34,0,0
+291,35,0,0
+292,36,0,0
+293,37,0,0
+294,38,0,0
+295,39,0,0
+296,40,0,0
+297,41,0,0
+298,42,0,0
+299,43,0,0
+300,44,0,0
+301,45,0,0
+302,46,0,0
+303,47,0,0
+304,48,0,0
+305,49,0,0
+306,50,0,0
+307,51,0,0
+308,52,0,0
+==========================================================
+Version: dask, workers: 32, repetitions: 5
+Repetition 1
+  cold rep 1:   0.0% of the dataset in cache before the run
+dask,slurm,32,1,True,processes,132,13.157,1,0.943,217.764,35.414,14.435,3.833,0.176,19.387,427.6,492.9,0.049,0.679,"Slurm allocation, 1 GiB per worker",132,64,64,32768,haskell,44538,28.98,27.14,3.12.15,3.0.6,2026.8.0,2026.8.0,25.0.0,2026-12-10T22:35:03
+  warm rep 1: 100.0% of the dataset in cache before the run
+dask,slurm,32,1,True,processes,132,13.157,1,0.929,78.383,48.543,6.739,0.367,0.163,8.198,441.9,494.5,0.048,1.605,"Slurm allocation, 1 GiB per worker",132,64,64,32768,haskell,44538,25.21,25.19,3.12.15,3.0.6,2026.8.0,2026.8.0,25.0.0,2026-12-10T22:35:13
+Repetition 2
+  warm rep 2: 100.0% of the dataset in cache before the run
+dask,slurm,32,1,True,processes,132,13.157,2,0.958,80.308,46.934,7.058,0.362,0.163,8.541,442.2,496.8,0.052,1.54,"Slurm allocation, 1 GiB per worker",132,64,64,32768,haskell,44538,23.49,23.53,3.12.15,3.0.6,2026.8.0,2026.8.0,25.0.0,2026-12-10T22:35:23
+  cold rep 2:   0.0% of the dataset in cache before the run
+dask,slurm,32,1,True,processes,132,13.157,2,0.918,94.713,48.398,7.605,0.368,0.172,9.063,441.5,500.5,0.052,1.452,"Slurm allocation, 1 GiB per worker",132,64,64,32768,haskell,44538,21.89,22.78,3.12.15,3.0.6,2026.8.0,2026.8.0,25.0.0,2026-12-10T22:35:33
+Repetition 3
+  cold rep 3:   0.0% of the dataset in cache before the run
+dask,slurm,32,1,True,processes,132,13.157,3,0.933,92.611,49.12,7.557,0.35,0.163,9.003,445.1,498.3,0.05,1.461,"Slurm allocation, 1 GiB per worker",132,64,64,32768,haskell,44538,21.76,21.94,3.12.15,3.0.6,2026.8.0,2026.8.0,25.0.0,2026-12-10T22:35:44
+  warm rep 3: 100.0% of the dataset in cache before the run
+dask,slurm,32,1,True,processes,132,13.157,3,0.935,80.775,48.258,7.001,0.358,0.171,8.466,439.4,487.6,0.052,1.554,"Slurm allocation, 1 GiB per worker",132,64,64,32768,haskell,44538,20.42,22.31,3.12.15,3.0.6,2026.8.0,2026.8.0,25.0.0,2026-12-10T22:35:54
+Repetition 4
+  warm rep 4: 100.0% of the dataset in cache before the run
+dask,slurm,32,1,True,processes,132,13.157,4,0.93,80.691,47.933,6.949,0.356,0.18,8.415,443.0,500.4,0.05,1.564,"Slurm allocation, 1 GiB per worker",132,64,64,32768,haskell,44538,20.76,21.02,3.12.15,3.0.6,2026.8.0,2026.8.0,25.0.0,2026-12-10T22:36:04
+  cold rep 4:   0.0% of the dataset in cache before the run
+dask,slurm,32,1,True,processes,132,13.157,4,0.941,93.021,46.681,7.884,0.351,0.163,9.34,436.1,500.2,0.049,1.409,"Slurm allocation, 1 GiB per worker",132,64,64,32768,haskell,44538,19.58,20.01,3.12.15,3.0.6,2026.8.0,2026.8.0,25.0.0,2026-12-10T22:36:14
+Repetition 5
+  cold rep 5:   0.0% of the dataset in cache before the run
+dask,slurm,32,1,True,processes,132,13.157,5,0.91,89.504,46.133,7.396,0.355,0.163,8.824,434.9,490.6,0.05,1.491,"Slurm allocation, 1 GiB per worker",132,64,64,32768,haskell,44538,18.65,19.08,3.12.15,3.0.6,2026.8.0,2026.8.0,25.0.0,2026-12-10T22:36:24
+  warm rep 5: 100.0% of the dataset in cache before the run
+dask,slurm,32,1,True,processes,132,13.157,5,0.951,80.689,45.414,6.926,0.337,0.163,8.377,442.7,501.5,0.057,1.571,"Slurm allocation, 1 GiB per worker",132,64,64,32768,haskell,44538,17.79,18.37,3.12.15,3.0.6,2026.8.0,2026.8.0,25.0.0,2026-12-10T22:36:34
+Load at the end (1/5/15m): 18.37 28.90 32.45
