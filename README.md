@@ -382,8 +382,52 @@ workers. It also means that the cache advantage of the configurations
 with more memory in the strong-scaling series is small: at most about 9%
 at 32 workers.
 
-**Results, Dask (processes, 32 workers) and DuckDB (32 threads)**, same
-resources (64 Slurm CPUs, 32 GiB): *pending*.
+**Results, Dask (processes scheduler, 32 workers; job 44538) and DuckDB
+(32 threads; job 44539)**, haskell, 10 December 2026, node load 5-29,
+same resources (64 Slurm CPUs, 32 GiB), 5 repetitions per mode, order
+alternated. A warm run finds 100% of the dataset in the page cache, a
+cold run 0%.
+
+| Repetition | Order | Dask cold | Dask warm | DuckDB cold | DuckDB warm |
+|---|---|---:|---:|---:|---:|
+| 1 | cold first | 19.39 s | 8.20 s | 44.57 s | 39.72 s |
+| 2 | warm first | 9.06 s | 8.54 s | 44.12 s | 39.76 s |
+| 3 | cold first | 9.00 s | 8.47 s | 45.71 s | 39.25 s |
+| 4 | warm first | 9.34 s | 8.42 s | 45.52 s | 39.69 s |
+| 5 | cold first | 8.82 s | 8.38 s | 44.66 s | 39.54 s |
+| **Median** | | **9.06 s** | **8.42 s** | **44.66 s** | **39.69 s** |
+
+- **Dask:** a cold cache adds 0.65 s (about 8%), like the process pool.
+  The first cold run of the job took 19.4 s, twice the others: our
+  eviction empties the node's page cache, but not the caches of the
+  cluster's storage system, so the first read of the job was colder than
+  the next ones. The medians are not affected by this single run.
+- **DuckDB:** a cold cache adds 4.98 s (about 13%). DuckDB's reading phase
+  is longer than in the other versions: 29.5 s cold vs 24.5 s warm
+  (medians, +20%), while its computing time is the same in both modes
+  (about 15.0 s). Repetitions are very stable (cold 44.1-45.7 s, warm
+  39.3-39.8 s).
+
+**Summary: cold vs warm cache for each method** (medians, same job,
+alternated; the baseline compares `read_s` because its total time is
+dominated by the load of the node):
+
+| Method (resources) | Dataset in cache, warm | Cold | Warm | Cold - warm |
+|---|---:|---:|---:|---:|
+| Sequential baseline (1 core, 1 GiB) | 8% | `read_s` 61.3 s | `read_s` 58.6 s | +1.7 s (**+3%**) |
+| Process pool, 32 workers (32 GiB) | 100% | 8.95 s | 8.19 s | +0.76 s (**+9%**) |
+| Dask processes, 32 workers (32 GiB) | 100% | 9.06 s | 8.42 s | +0.65 s (**+8%**) |
+| DuckDB, 32 threads (32 GiB) | 100% | 44.66 s | 39.69 s | +4.98 s (**+13%**) |
+
+**Overall conclusion.** A cold page cache is not a heavy cost for any of
+the four methods: it makes them 3-13% slower. The reason is that the
+cluster's storage delivers the data faster than the methods can parse
+it (one process parses about 0.25 GB/s; 32 workers process the 13 GB at
+about 1.5 GB/s from a cold cache). DuckDB is the most affected in
+absolute terms (+5 s), because reading the CSV files is the largest
+part of its run. Our "cold" means cold in the node's page cache: the
+storage system's own caches are outside our control, which is why the
+very first cold read of a job can be slower (Dask, repetition 1).
 
 ## Quick test (less than 5 minutes)
 
