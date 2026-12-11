@@ -1,7 +1,10 @@
-# OSPC Parallel Data Analytics
+# OSPC Parallel Data Analytics - Airport Congestion and Flight Delay Analysis
 
 Group project for Operating Systems and Parallel Computing.
 
+This project investigates the relationship between airport congestion and flight departure delays using approximately 70 million US domestic flight records from 2015 to 2025.
+
+The computational objective is to evaluate how different parallel computing approaches improve the performance of large-scale data analytics. We compare a sequential baseline with Process Pool, Dask and DuckDB implementations through experiments conducted on the university's HPC cluster using Slurm.
 
 ## Contributor Account Mapping
 
