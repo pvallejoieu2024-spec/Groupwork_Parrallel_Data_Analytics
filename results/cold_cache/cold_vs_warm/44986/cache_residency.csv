@@ -1,0 +1,3 @@
+version,workers,repetition,mode,cached_bytes_before_run,dataset_bytes,load_1min,date
+duckdb,32,1,cold,0,13156659351,25.18,2026-12-12T13:28:29+01:00
+duckdb,32,1,warm,13156900864,13156659351,27.23,2026-12-12T13:28:52+01:00

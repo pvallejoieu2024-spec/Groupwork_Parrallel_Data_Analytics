@@ -796,3 +796,165 @@ python jobs/plot_hyperthreading.py \
   --main results/submissions/20261202-170502_haskell_r5_c2.csv \
   --extra results/submissions/20261207-192655_haskell_r5_c1.csv
 ```
+
+## DuckDB optimisation (12 December 2026)
+
+Following the instructor's feedback, we investigated two
+optimisations to the original DuckDB implementation.
+
+### Optimisation 1: Heavy months first
+
+The original implementation processes monthly CSV files in
+chronological order. Monthly file sizes range from approximately
+33 MB to 124 MB, indicating substantial workload heterogeneity.
+
+We introduced an optional largest-first ordering, using file size
+as a proxy for processing cost. The default chronological behaviour
+was preserved.
+
+The experiment showed no clear performance improvement. Unlike
+a process pool that schedules independent tasks concurrently,
+our original DuckDB implementation processes months sequentially
+and parallelises operations within each month. Consequently,
+reordering months does not provide the same load-balancing benefit.
+
+The cold-cache measurements also exhibited substantial variability,
+including an 81.146-second observation.
+
+### Optimisation 2: Batched DuckDB processing
+
+The original implementation loads and processes each of the 132
+monthly CSV files separately, repeatedly creating intermediate
+tables and executing aggregation queries.
+
+The batched implementation passes multiple CSV files to DuckDB
+in each processing cycle. This provides a larger workload per
+query and reduces repeated execution and materialisation overhead.
+
+We tested batch sizes of 4, 12, 33, 44 and 66 months, using one
+cold and one warm repetition for each exploratory configuration.
+
+| Months per batch | Cold (s) | Warm (s) | Maximum peak RSS (GiB) | Job |
+|---:|---:|---:|---:|---:|
+| 4 | 28.880 | 24.175 | 3.30 | 44985 |
+| 12 | 21.326 | 13.293 | 5.73 | 44986 |
+| 33 | 12.612 | 8.974 | 10.73 | 44987 |
+| 44 | 17.234 | 8.903 | 13.76 | 45006 |
+| 66 | 9.101 | 6.749 | 19.93 | 45007 |
+
+![Batch-size exploration](results/duckdb_optimization/batch_size_comparison.png)
+
+Batch size 66 was the fastest tested configuration in both cache
+conditions. It reduces the number of processing cycles from 132
+to two. Larger batches require more memory, so we did not test a
+single 132-month batch under the existing memory allocation.
+
+![Memory-performance trade-off](results/duckdb_optimization/memory_tradeoff.png)
+
+### Final controlled benchmarks
+
+All configurations used the same 132-month dataset (13.157 GB),
+the haskell node, 32 DuckDB threads, 64 allocated logical CPUs,
+32 GiB of allocated memory and a DuckDB memory limit of 24 GiB.
+
+Each final configuration was evaluated with five cold and five
+warm repetitions. Cache residency was verified using fincore:
+0% before cold runs and 100% before warm runs.
+
+| Implementation | Cold median (s) | Warm median (s) | Job |
+|---|---:|---:|---:|
+| Original chronological | 45.305 | 41.420 | 45009 |
+| Heavy months first | 46.996 | 41.063 | 44984 |
+| Batched (66 months) | 9.296 | 7.228 | 45008 |
+
+![Final optimisation comparison](results/duckdb_optimization/optimization_comparison.png)
+
+Compared with the repeated original benchmark, batching achieved:
+
+- Cold-cache speedup: 4.874x (79.48% runtime reduction).
+- Warm-cache speedup: 5.730x (82.55% runtime reduction).
+- Peak process memory increased from approximately 1.62 GiB
+  to 20.20 GiB, without increasing the allocated memory.
+- Cold-cache overhead increased from 9.4% to 28.6% relative
+  to warm execution.
+
+The results are consistent with improved utilisation of DuckDB's
+parallel execution capabilities and reduced repeated query
+overhead, although these mechanisms were not independently
+isolated through profiling.
+
+### Correctness
+
+Both optimisations passed the three-month correctness test
+against the sequential baseline.
+
+Full-dataset comparisons against the original DuckDB outputs
+also passed for all tested batch sizes, heavy-first ordering,
+and the two final benchmark jobs, under both cache conditions.
+
+Validation included:
+
+- Airport-hour results (6,449 rows).
+- Congestion-level results (6 rows).
+- Carrier-level results (120 rows).
+- Weekday-level results (42 rows).
+- Total scheduled flights, valid departures and delayed flights.
+- Correlation between flight volume and delay share.
+
+### Comparison with other implementations
+
+| Method | Cold median (s) | Warm median (s) |
+|---|---:|---:|
+| Process Pool (32 workers) | 8.95 | 8.19 |
+| Dask Processes (32 workers) | 9.06 | 8.42 |
+| Original DuckDB (32 threads) | 45.31 | 41.42 |
+| Optimised DuckDB (32 threads) | 9.30 | 7.23 |
+
+Optimised DuckDB is competitive with the other parallel
+implementations in cold cache and achieves the lowest observed
+warm-cache median. These benchmarks were conducted in separate
+jobs, so small differences should not be interpreted as a
+definitive performance ranking.
+
+### Limitations
+
+The main scaling, hyperthreading and profiling experiments used
+the original implementation and warm-cache methodology. The
+additional cold-cache comparison does not establish scaling
+behaviour under cold-cache conditions at every worker count.
+
+Cold cache refers to the node's operating-system page cache,
+not necessarily caches within the underlying storage system.
+
+The final original and optimised benchmarks ran in separate
+Slurm allocations on a shared node. Intermediate batch sizes
+were evaluated with only one repetition per cache condition.
+Batch size 66 is therefore the best tested configuration,
+not a proven global optimum.
+
+### Reproduction
+
+Heavy months first:
+
+    sbatch --nodelist=haskell --cpus-per-task=64 --mem=32G \
+      --export=ALL,DUCKDB_FILE_ORDER=largest-first \
+      jobs/cold_cache/cold_vs_warm_job.sh duckdb 32 5
+
+Batched DuckDB:
+
+    sbatch --nodelist=haskell --cpus-per-task=64 --mem=32G \
+      --export=ALL,DUCKDB_BATCH_SIZE=66 \
+      jobs/cold_cache/cold_vs_warm_batched.sh duckdb 32 5
+
+Regenerate the historical figures and statistics:
+
+    python jobs/plot_duckdb_optimization.py
+
+Experimental evidence:
+
+- [Individual runs](results/duckdb_optimization/all_runs.csv)
+- [Summary statistics](results/duckdb_optimization/summary.csv)
+- [Raw benchmark logs](results/cold_cache/)
+- [Batched implementation](jobs/duckdb_batched.py)
+- [Batched correctness test](tests/check_duckdb_batched.py)
+

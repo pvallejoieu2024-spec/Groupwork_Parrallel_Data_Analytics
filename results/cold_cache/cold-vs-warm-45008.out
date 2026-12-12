@@ -1,0 +1,112 @@
+================ EXPERIMENTAL CONDITIONS ================
+Date:            2026-12-12T13:58:28+01:00
+Node:            haskell
+Job ID:          45008
+CPUs (Slurm):    64
+Memory (Slurm):  32768 MiB
+CPU IDs allowed: 8-39,264-295
+Load (1/5/15m):  22.08 21.81 19.74
+Git commit:      84af4ce
+Python:          Python 3.12.15
+pandas:          3.0.6
+--- CPU topology (lscpu) ---
+CPU(s):                                  512
+Model name:                              AMD EPYC 9755 128-Core Processor
+Thread(s) per core:                      2
+Core(s) per socket:                      128
+Socket(s):                               2
+CPU(s) scaling MHz:                      54%
+NUMA node(s):                            2
+--- Which core each allowed CPU belongs to (CPU,CORE,SOCKET,NODE) ---
+8,8,0,0
+9,9,0,0
+10,10,0,0
+11,11,0,0
+12,12,0,0
+13,13,0,0
+14,14,0,0
+15,15,0,0
+16,16,0,0
+17,17,0,0
+18,18,0,0
+19,19,0,0
+20,20,0,0
+21,21,0,0
+22,22,0,0
+23,23,0,0
+24,24,0,0
+25,25,0,0
+26,26,0,0
+27,27,0,0
+28,28,0,0
+29,29,0,0
+30,30,0,0
+31,31,0,0
+32,32,0,0
+33,33,0,0
+34,34,0,0
+35,35,0,0
+36,36,0,0
+37,37,0,0
+38,38,0,0
+39,39,0,0
+264,8,0,0
+265,9,0,0
+266,10,0,0
+267,11,0,0
+268,12,0,0
+269,13,0,0
+270,14,0,0
+271,15,0,0
+272,16,0,0
+273,17,0,0
+274,18,0,0
+275,19,0,0
+276,20,0,0
+277,21,0,0
+278,22,0,0
+279,23,0,0
+280,24,0,0
+281,25,0,0
+282,26,0,0
+283,27,0,0
+284,28,0,0
+285,29,0,0
+286,30,0,0
+287,31,0,0
+288,32,0,0
+289,33,0,0
+290,34,0,0
+291,35,0,0
+292,36,0,0
+293,37,0,0
+294,38,0,0
+295,39,0,0
+==========================================================
+Version: duckdb, workers: 32, repetitions: 5
+Repetition 1
+  cold rep 1:   0.0% of the dataset in cache before the run
+duckdb,32,132,13.157,1,5.123,3.111,0.015,8.882,1.481,20379.8,24576MiB,64,haskell,45008,22.47,23.87,2026-12-12T13:58:42
+  warm rep 1: 100.0% of the dataset in cache before the run
+duckdb,32,132,13.157,1,2.975,3.226,0.015,6.785,1.939,20444.8,24576MiB,64,haskell,45008,24.04,25.88,2026-12-12T13:58:51
+Repetition 2
+  warm rep 2: 100.0% of the dataset in cache before the run
+duckdb,32,132,13.157,2,2.772,3.958,0.037,7.269,1.81,20680.7,24576MiB,64,haskell,45008,25.88,29.83,2026-12-12T13:59:00
+  cold rep 2:   0.0% of the dataset in cache before the run
+duckdb,32,132,13.157,2,5.304,3.359,0.015,9.296,1.415,19746.2,24576MiB,64,haskell,45008,29.83,33.09,2026-12-12T13:59:10
+Repetition 3
+  cold rep 3:   0.0% of the dataset in cache before the run
+duckdb,32,132,13.157,3,4.894,3.252,0.015,8.728,1.507,19553.1,24576MiB,64,haskell,45008,33.09,36.3,2026-12-12T13:59:20
+  warm rep 3: 100.0% of the dataset in cache before the run
+duckdb,32,132,13.157,3,3.19,3.45,0.015,7.228,1.82,19909.6,24576MiB,64,haskell,45008,36.3,38.48,2026-12-12T13:59:28
+Repetition 4
+  warm rep 4: 100.0% of the dataset in cache before the run
+duckdb,32,132,13.157,4,3.315,3.209,0.016,7.199,1.828,19630.3,24576MiB,64,haskell,45008,38.48,37.0,2026-12-12T13:59:37
+  cold rep 4:   0.0% of the dataset in cache before the run
+duckdb,32,132,13.157,4,5.983,3.213,0.078,9.964,1.32,19813.3,24576MiB,64,haskell,45008,35.48,38.1,2026-12-12T13:59:48
+Repetition 5
+  cold rep 5:   0.0% of the dataset in cache before the run
+duckdb,32,132,13.157,5,5.68,3.198,0.135,9.555,1.377,20036.7,24576MiB,64,haskell,45008,38.1,38.45,2026-12-12T13:59:58
+  warm rep 5: 100.0% of the dataset in cache before the run
+duckdb,32,132,13.157,5,3.192,3.382,0.139,7.238,1.818,19672.6,24576MiB,64,haskell,45008,38.45,38.73,2026-12-12T14:00:07
+Load at the end (1/5/15m): 38.73 27.65 22.03

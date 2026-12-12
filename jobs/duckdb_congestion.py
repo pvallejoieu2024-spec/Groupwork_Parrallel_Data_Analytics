@@ -229,6 +229,19 @@ def run_duckdb(files, threads, memory_limit):
 
     total_start = time.perf_counter()
 
+    file_order = os.environ.get(
+        "DUCKDB_FILE_ORDER", "chronological"
+    )
+
+    if file_order == "largest-first":
+        files = sorted(
+            files,
+            key=lambda path: Path(path).stat().st_size,
+            reverse=True
+        )
+    elif file_order != "chronological":
+        raise ValueError(f"Unknown file order: {file_order}")
+
     # In-memory database inside this Python process. The thread count and
     # the memory limit MUST be set: by default DuckDB uses every core and
     # 80% of the RAM of the whole node, not what Slurm gave the job.
