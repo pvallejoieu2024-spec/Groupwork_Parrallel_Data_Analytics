@@ -98,11 +98,19 @@ def main():
     parser.add_argument("--workers", type=int, required=True)
     parser.add_argument("--repetition", type=int, default=1)
     parser.add_argument("--results-dir", type=Path, default=base.PROJECT_ROOT / "results")
+    parser.add_argument("--order", choices=["chronological", "largest-first"],
+                    default="chronological",
+                    help="order in which the months are given to the workers")
     args = parser.parse_args()
 
     files = base.list_month_files(
-        args.data_dir.expanduser(), args.months, args.first_year, args.last_year
-    )
+        args.data_dir.expanduser(), args.months, args.first_year, args.last_year)
+
+    # Largest months first: the big months start early, so no worker is left
+    # alone with a big month at the end while the others wait (load balancing)
+    if args.order == "largest-first":
+        files = sorted(files, key=lambda path: path.stat().st_size, reverse=True)
+    
 
     load_before = round(os.getloadavg()[0], 2)
 
