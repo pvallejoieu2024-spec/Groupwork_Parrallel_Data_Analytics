@@ -1,0 +1,5 @@
+version,amdahl_serial_fraction,amdahl_ceiling,speedup_at_32,best_speedup,best_workers
+Process pool,0.0504,19.8,12.19,12.19,32
+DuckDB,0.4087,2.4,2.35,2.35,32
+Dask (processes),0.0568,17.6,12.0,12.0,32
+Dask (threads),0.273,3.7,2.89,3.16,8
