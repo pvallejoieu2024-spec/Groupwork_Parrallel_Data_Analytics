@@ -93,7 +93,7 @@ All commands must be executed from the root directory of the cloned repository.
 
 The final sequential implementation is `jobs/baseline_congestion2.py`.
 
-The previous implementation, `jobs/baseline_congestion.py`, is retained for historical comparison and workload characterization, but is not used as the reference implementation for the final parallel experiments.
+The previous implementation, `development/previous_baselines/baseline_congestion.py`, is retained for historical comparison and workload characterization, but is not used as the reference implementation for the final parallel experiments.
 
 ### Step 1: Navigate to the project directory
 
@@ -600,9 +600,10 @@ results/
 └── *.out                                      Slurm logs with the experimental conditions
 ```
 
-Older files directly in `results/` (`timings.csv`, `timings_pool.csv`,
-`strong_scaling_pool.png`, `congestion_*_36m.csv`) and in `results/v2/`
-come from the **previous methodology** (512 MiB for the baseline and
+Older result files (`timings.csv`, `timings_pool.csv`,
+`strong_scaling_pool.png`, `congestion_*_36m.csv` and the `v2/` folder),
+now in `development/preliminary_experiments/`, come from the
+**previous methodology** (512 MiB for the baseline and
 24 GiB for the pool whatever the number of workers, speedup against the
 pool with one worker). They are kept for reference only and are not used
 in the revised analysis.
@@ -741,7 +742,7 @@ per configuration. The evidence contains **165 timing records**, all marked
 
 Start with the [reproduction instructions](docs/gabi_verified_work.md),
 [Gabi's contribution summary](members/ggarciayanesieu2024-code/README.md),
-and [verified results, report contribution and figures](results/gabi_20261206/README.md).
+and [verified results, report contribution and figures](development/one_job_runs_gabi/gabi_20261206/README.md).
 The new scaling sweeps use one fixed 64-CPU/32-GiB allocation per complete
 sweep and are kept separate from the historical per-configuration pool chains
 documented below. The raw flight dataset remains outside Git.
