@@ -1,0 +1,330 @@
+================ EXPERIMENTAL CONDITIONS ================
+Date:            2026-12-14T19:39:26+01:00
+Node:            haskell
+Job ID:          46245
+CPUs (Slurm):    64
+Memory (Slurm):  32768 MiB
+CPU IDs allowed: 4-6,9-16,18-38,260-262,265-272,274-294
+Load (1/5/15m):  11.42 11.63 12.36
+Git commit:      d59b71c
+Python:          Python 3.12.15
+pandas:          3.0.6
+--- CPU topology (lscpu) ---
+CPU(s):                                  512
+Model name:                              AMD EPYC 9755 128-Core Processor
+Thread(s) per core:                      2
+Core(s) per socket:                      128
+Socket(s):                               2
+CPU(s) scaling MHz:                      52%
+NUMA node(s):                            2
+--- Which core each allowed CPU belongs to (CPU,CORE,SOCKET,NODE) ---
+4,4,0,0
+5,5,0,0
+6,6,0,0
+9,9,0,0
+10,10,0,0
+11,11,0,0
+12,12,0,0
+13,13,0,0
+14,14,0,0
+15,15,0,0
+16,16,0,0
+18,18,0,0
+19,19,0,0
+20,20,0,0
+21,21,0,0
+22,22,0,0
+23,23,0,0
+24,24,0,0
+25,25,0,0
+26,26,0,0
+27,27,0,0
+28,28,0,0
+29,29,0,0
+30,30,0,0
+31,31,0,0
+32,32,0,0
+33,33,0,0
+34,34,0,0
+35,35,0,0
+36,36,0,0
+37,37,0,0
+38,38,0,0
+260,4,0,0
+261,5,0,0
+262,6,0,0
+265,9,0,0
+266,10,0,0
+267,11,0,0
+268,12,0,0
+269,13,0,0
+270,14,0,0
+271,15,0,0
+272,16,0,0
+274,18,0,0
+275,19,0,0
+276,20,0,0
+277,21,0,0
+278,22,0,0
+279,23,0,0
+280,24,0,0
+281,25,0,0
+282,26,0,0
+283,27,0,0
+284,28,0,0
+285,29,0,0
+286,30,0,0
+287,31,0,0
+288,32,0,0
+289,33,0,0
+290,34,0,0
+291,35,0,0
+292,36,0,0
+293,37,0,0
+294,38,0,0
+==========================================================
+DuckDB version: 1.5.6
+Batch size: 66
+Memory limit: 24576MiB
+======================================
+Threads: 1 | Repetition: 1
+--- Warming the file cache: reading every CSV in data/OSPC_Flight_Data/raw once (not timed in the results) ---
+Cold read: 13.157 GB in 7.7 s (1.710 GB/s)
+Load after warm-up (1/5/15m): 11.31 11.59 12.33
+------------------------------------------------------------------------------------
+Cache residency: 100.00%
+duckdb  threads= 1  months=132  rep=1  total=98.34s  (read 51.21s, compute 46.59s)  peak 16565.3 MiB
+======================================
+Threads: 2 | Repetition: 1
+--- Warming the file cache: reading every CSV in data/OSPC_Flight_Data/raw once (not timed in the results) ---
+Cold read: 13.157 GB in 2.2 s (5.966 GB/s)
+Load after warm-up (1/5/15m): 9.53 10.91 12.00
+------------------------------------------------------------------------------------
+Cache residency: 100.00%
+duckdb  threads= 2  months=132  rep=1  total=52.80s  (read 25.66s, compute 26.48s)  peak 16700.8 MiB
+======================================
+Threads: 4 | Repetition: 1
+--- Warming the file cache: reading every CSV in data/OSPC_Flight_Data/raw once (not timed in the results) ---
+Cold read: 13.157 GB in 2.3 s (5.792 GB/s)
+Load after warm-up (1/5/15m): 10.08 11.03 11.99
+------------------------------------------------------------------------------------
+Cache residency: 100.00%
+duckdb  threads= 4  months=132  rep=1  total=26.32s  (read 13.32s, compute 12.48s)  peak 16824.2 MiB
+======================================
+Threads: 8 | Repetition: 1
+--- Warming the file cache: reading every CSV in data/OSPC_Flight_Data/raw once (not timed in the results) ---
+Cold read: 13.157 GB in 2.4 s (5.428 GB/s)
+Load after warm-up (1/5/15m): 10.21 10.99 11.95
+------------------------------------------------------------------------------------
+Cache residency: 100.00%
+duckdb  threads= 8  months=132  rep=1  total=14.22s  (read 6.91s, compute 6.79s)  peak 19167.0 MiB
+======================================
+Threads: 16 | Repetition: 1
+--- Warming the file cache: reading every CSV in data/OSPC_Flight_Data/raw once (not timed in the results) ---
+Cold read: 13.157 GB in 2.4 s (5.397 GB/s)
+Load after warm-up (1/5/15m): 12.12 11.39 12.06
+------------------------------------------------------------------------------------
+Cache residency: 100.00%
+duckdb  threads=16  months=132  rep=1  total=8.24s  (read 3.86s, compute 3.81s)  peak 18619.9 MiB
+======================================
+Threads: 32 | Repetition: 1
+--- Warming the file cache: reading every CSV in data/OSPC_Flight_Data/raw once (not timed in the results) ---
+Cold read: 13.157 GB in 2.3 s (5.773 GB/s)
+Load after warm-up (1/5/15m): 13.05 11.61 12.13
+------------------------------------------------------------------------------------
+Cache residency: 100.00%
+duckdb  threads=32  months=132  rep=1  total=6.35s  (read 3.05s, compute 2.82s)  peak 20285.6 MiB
+======================================
+Threads: 32 | Repetition: 2
+--- Warming the file cache: reading every CSV in data/OSPC_Flight_Data/raw once (not timed in the results) ---
+Cold read: 13.157 GB in 2.7 s (4.814 GB/s)
+Load after warm-up (1/5/15m): 16.57 12.41 12.39
+------------------------------------------------------------------------------------
+Cache residency: 100.00%
+duckdb  threads=32  months=132  rep=2  total=6.26s  (read 2.99s, compute 2.75s)  peak 20170.1 MiB
+======================================
+Threads: 16 | Repetition: 2
+--- Warming the file cache: reading every CSV in data/OSPC_Flight_Data/raw once (not timed in the results) ---
+Cold read: 13.157 GB in 2.6 s (4.987 GB/s)
+Load after warm-up (1/5/15m): 16.42 12.53 12.42
+------------------------------------------------------------------------------------
+Cache residency: 100.00%
+duckdb  threads=16  months=132  rep=2  total=8.43s  (read 3.86s, compute 3.94s)  peak 18284.3 MiB
+======================================
+Threads: 8 | Repetition: 2
+--- Warming the file cache: reading every CSV in data/OSPC_Flight_Data/raw once (not timed in the results) ---
+Cold read: 13.157 GB in 3.1 s (4.280 GB/s)
+Load after warm-up (1/5/15m): 16.24 12.70 12.48
+------------------------------------------------------------------------------------
+Cache residency: 100.00%
+duckdb  threads= 8  months=132  rep=2  total=14.26s  (read 7.05s, compute 6.75s)  peak 18613.3 MiB
+======================================
+Threads: 4 | Repetition: 2
+--- Warming the file cache: reading every CSV in data/OSPC_Flight_Data/raw once (not timed in the results) ---
+Cold read: 13.157 GB in 2.2 s (5.997 GB/s)
+Load after warm-up (1/5/15m): 15.57 12.73 12.49
+------------------------------------------------------------------------------------
+Cache residency: 100.00%
+duckdb  threads= 4  months=132  rep=2  total=26.66s  (read 13.41s, compute 12.68s)  peak 16825.2 MiB
+======================================
+Threads: 2 | Repetition: 2
+--- Warming the file cache: reading every CSV in data/OSPC_Flight_Data/raw once (not timed in the results) ---
+Cold read: 13.157 GB in 2.4 s (5.510 GB/s)
+Load after warm-up (1/5/15m): 13.42 12.47 12.41
+------------------------------------------------------------------------------------
+Cache residency: 100.00%
+duckdb  threads= 2  months=132  rep=2  total=52.59s  (read 26.11s, compute 25.76s)  peak 16703.8 MiB
+======================================
+Threads: 1 | Repetition: 2
+--- Warming the file cache: reading every CSV in data/OSPC_Flight_Data/raw once (not timed in the results) ---
+Cold read: 13.157 GB in 2.7 s (4.841 GB/s)
+Load after warm-up (1/5/15m): 12.63 12.38 12.39
+------------------------------------------------------------------------------------
+Cache residency: 100.00%
+duckdb  threads= 1  months=132  rep=2  total=97.77s  (read 51.67s, compute 45.45s)  peak 16550.1 MiB
+======================================
+Threads: 1 | Repetition: 3
+--- Warming the file cache: reading every CSV in data/OSPC_Flight_Data/raw once (not timed in the results) ---
+Cold read: 13.157 GB in 2.4 s (5.553 GB/s)
+Load after warm-up (1/5/15m): 9.07 11.29 11.99
+------------------------------------------------------------------------------------
+Cache residency: 100.00%
+duckdb  threads= 1  months=132  rep=3  total=98.78s  (read 51.77s, compute 46.35s)  peak 16553.4 MiB
+======================================
+Threads: 2 | Repetition: 3
+--- Warming the file cache: reading every CSV in data/OSPC_Flight_Data/raw once (not timed in the results) ---
+Cold read: 13.157 GB in 2.3 s (5.653 GB/s)
+Load after warm-up (1/5/15m): 11.58 11.34 11.92
+------------------------------------------------------------------------------------
+Cache residency: 100.00%
+duckdb  threads= 2  months=132  rep=3  total=51.46s  (read 25.62s, compute 25.26s)  peak 16695.7 MiB
+======================================
+Threads: 4 | Repetition: 3
+--- Warming the file cache: reading every CSV in data/OSPC_Flight_Data/raw once (not timed in the results) ---
+Cold read: 13.157 GB in 2.5 s (5.351 GB/s)
+Load after warm-up (1/5/15m): 8.98 10.61 11.64
+------------------------------------------------------------------------------------
+Cache residency: 100.00%
+duckdb  threads= 4  months=132  rep=3  total=26.51s  (read 13.19s, compute 12.66s)  peak 16836.6 MiB
+======================================
+Threads: 8 | Repetition: 3
+--- Warming the file cache: reading every CSV in data/OSPC_Flight_Data/raw once (not timed in the results) ---
+Cold read: 13.157 GB in 2.4 s (5.525 GB/s)
+Load after warm-up (1/5/15m): 9.59 10.63 11.61
+------------------------------------------------------------------------------------
+Cache residency: 100.00%
+duckdb  threads= 8  months=132  rep=3  total=14.42s  (read 6.98s, compute 6.88s)  peak 18598.4 MiB
+======================================
+Threads: 16 | Repetition: 3
+--- Warming the file cache: reading every CSV in data/OSPC_Flight_Data/raw once (not timed in the results) ---
+Cold read: 13.157 GB in 2.1 s (6.184 GB/s)
+Load after warm-up (1/5/15m): 12.02 11.09 11.74
+------------------------------------------------------------------------------------
+Cache residency: 100.00%
+duckdb  threads=16  months=132  rep=3  total=8.79s  (read 4.13s, compute 4.05s)  peak 18300.5 MiB
+======================================
+Threads: 32 | Repetition: 3
+--- Warming the file cache: reading every CSV in data/OSPC_Flight_Data/raw once (not timed in the results) ---
+Cold read: 13.157 GB in 2.4 s (5.497 GB/s)
+Load after warm-up (1/5/15m): 14.61 11.67 11.92
+------------------------------------------------------------------------------------
+Cache residency: 100.00%
+duckdb  threads=32  months=132  rep=3  total=6.50s  (read 2.92s, compute 3.01s)  peak 20154.6 MiB
+======================================
+Threads: 32 | Repetition: 4
+--- Warming the file cache: reading every CSV in data/OSPC_Flight_Data/raw once (not timed in the results) ---
+Cold read: 13.157 GB in 2.6 s (5.080 GB/s)
+Load after warm-up (1/5/15m): 18.36 12.57 12.22
+------------------------------------------------------------------------------------
+Cache residency: 100.00%
+duckdb  threads=32  months=132  rep=4  total=7.86s  (read 2.74s, compute 4.62s)  peak 20254.4 MiB
+======================================
+Threads: 16 | Repetition: 4
+--- Warming the file cache: reading every CSV in data/OSPC_Flight_Data/raw once (not timed in the results) ---
+Cold read: 13.157 GB in 2.6 s (5.017 GB/s)
+Load after warm-up (1/5/15m): 19.17 12.95 12.34
+------------------------------------------------------------------------------------
+Cache residency: 100.00%
+duckdb  threads=16  months=132  rep=4  total=8.94s  (read 4.21s, compute 4.15s)  peak 18475.1 MiB
+======================================
+Threads: 8 | Repetition: 4
+--- Warming the file cache: reading every CSV in data/OSPC_Flight_Data/raw once (not timed in the results) ---
+Cold read: 13.157 GB in 2.3 s (5.605 GB/s)
+Load after warm-up (1/5/15m): 17.59 12.90 12.34
+------------------------------------------------------------------------------------
+Cache residency: 100.00%
+duckdb  threads= 8  months=132  rep=4  total=14.29s  (read 6.98s, compute 6.71s)  peak 18992.6 MiB
+======================================
+Threads: 4 | Repetition: 4
+--- Warming the file cache: reading every CSV in data/OSPC_Flight_Data/raw once (not timed in the results) ---
+Cold read: 13.157 GB in 2.7 s (4.939 GB/s)
+Load after warm-up (1/5/15m): 17.62 13.15 12.43
+------------------------------------------------------------------------------------
+Cache residency: 100.00%
+duckdb  threads= 4  months=132  rep=4  total=26.57s  (read 13.29s, compute 12.75s)  peak 16843.4 MiB
+======================================
+Threads: 2 | Repetition: 4
+--- Warming the file cache: reading every CSV in data/OSPC_Flight_Data/raw once (not timed in the results) ---
+Cold read: 13.157 GB in 2.2 s (5.996 GB/s)
+Load after warm-up (1/5/15m): 14.20 12.75 12.32
+------------------------------------------------------------------------------------
+Cache residency: 100.00%
+duckdb  threads= 2  months=132  rep=4  total=52.72s  (read 25.99s, compute 25.97s)  peak 16744.5 MiB
+======================================
+Threads: 1 | Repetition: 4
+--- Warming the file cache: reading every CSV in data/OSPC_Flight_Data/raw once (not timed in the results) ---
+Cold read: 13.157 GB in 2.6 s (5.090 GB/s)
+Load after warm-up (1/5/15m): 11.17 12.10 12.11
+------------------------------------------------------------------------------------
+Cache residency: 100.00%
+duckdb  threads= 1  months=132  rep=4  total=98.53s  (read 51.67s, compute 46.27s)  peak 16555.6 MiB
+======================================
+Threads: 1 | Repetition: 5
+--- Warming the file cache: reading every CSV in data/OSPC_Flight_Data/raw once (not timed in the results) ---
+Cold read: 13.157 GB in 2.5 s (5.317 GB/s)
+Load after warm-up (1/5/15m): 7.93 10.66 11.59
+------------------------------------------------------------------------------------
+Cache residency: 100.00%
+duckdb  threads= 1  months=132  rep=5  total=99.12s  (read 51.80s, compute 46.70s)  peak 16529.2 MiB
+======================================
+Threads: 2 | Repetition: 5
+--- Warming the file cache: reading every CSV in data/OSPC_Flight_Data/raw once (not timed in the results) ---
+Cold read: 13.157 GB in 2.4 s (5.494 GB/s)
+Load after warm-up (1/5/15m): 8.24 9.89 11.21
+------------------------------------------------------------------------------------
+Cache residency: 100.00%
+duckdb  threads= 2  months=132  rep=5  total=51.81s  (read 25.71s, compute 25.50s)  peak 16719.0 MiB
+======================================
+Threads: 4 | Repetition: 5
+--- Warming the file cache: reading every CSV in data/OSPC_Flight_Data/raw once (not timed in the results) ---
+Cold read: 13.157 GB in 2.5 s (5.161 GB/s)
+Load after warm-up (1/5/15m): 7.48 9.47 10.99
+------------------------------------------------------------------------------------
+Cache residency: 100.00%
+duckdb  threads= 4  months=132  rep=5  total=26.13s  (read 13.21s, compute 12.39s)  peak 16851.3 MiB
+======================================
+Threads: 8 | Repetition: 5
+--- Warming the file cache: reading every CSV in data/OSPC_Flight_Data/raw once (not timed in the results) ---
+Cold read: 13.157 GB in 2.3 s (5.732 GB/s)
+Load after warm-up (1/5/15m): 7.95 9.43 10.93
+------------------------------------------------------------------------------------
+Cache residency: 100.00%
+duckdb  threads= 8  months=132  rep=5  total=14.79s  (read 7.18s, compute 6.90s)  peak 18779.3 MiB
+======================================
+Threads: 16 | Repetition: 5
+--- Warming the file cache: reading every CSV in data/OSPC_Flight_Data/raw once (not timed in the results) ---
+Cold read: 13.157 GB in 2.3 s (5.639 GB/s)
+Load after warm-up (1/5/15m): 9.41 9.67 10.98
+------------------------------------------------------------------------------------
+Cache residency: 100.00%
+duckdb  threads=16  months=132  rep=5  total=8.40s  (read 4.00s, compute 3.77s)  peak 18557.2 MiB
+======================================
+Threads: 32 | Repetition: 5
+--- Warming the file cache: reading every CSV in data/OSPC_Flight_Data/raw once (not timed in the results) ---
+Cold read: 13.157 GB in 2.9 s (4.475 GB/s)
+Load after warm-up (1/5/15m): 11.18 10.05 11.09
+------------------------------------------------------------------------------------
+Cache residency: 100.00%
+duckdb  threads=32  months=132  rep=5  total=7.00s  (read 2.42s, compute 4.12s)  peak 20156.8 MiB
+Load at the end: 13.26 10.51 11.23
+SUCCESS: Batched DuckDB strong scaling completed

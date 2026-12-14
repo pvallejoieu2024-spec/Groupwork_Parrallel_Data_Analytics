@@ -959,3 +959,96 @@ Experimental evidence:
 - [Batched implementation](jobs/duckdb_batched.py)
 - [Batched correctness test](tests/check_duckdb_batched.py)
 
+
+### Batched DuckDB strong scaling (14 December 2026)
+
+Following the instructor's feedback, we measured strong scaling
+of the optimised DuckDB implementation with a fixed batch size
+of 66 months.
+
+All 30 measurements were performed within a single Slurm job
+(46245) on haskell, using the complete 132-month dataset.
+
+Experimental configuration:
+
+- Threads: 1, 2, 4, 8, 16 and 32.
+- Five repetitions per configuration.
+- Warm cache, verified before each measurement using fincore.
+- Fixed allocation: 64 logical CPUs and 32 GiB of RAM.
+- DuckDB memory limit: 24 GiB.
+- Alternating ascending and descending thread counts.
+
+| Threads | Median runtime (s) | Speedup vs sequential | Relative efficiency |
+|---:|---:|---:|---:|
+| 1 | 98.527 | 1.043 | 100.0% |
+| 2 | 52.592 | 1.954 | 93.7% |
+| 4 | 26.513 | 3.876 | 92.9% |
+| 8 | 14.289 | 7.192 | 86.2% |
+| 16 | 8.429 | 12.191 | 73.1% |
+| 32 | 6.502 | 15.804 | 47.4% |
+
+Speedup is calculated against the sequential baseline of
+102.76 seconds. Relative efficiency uses the batched
+implementation's own one-thread runtime.
+
+![Batched DuckDB strong scaling](results/duckdb_batched_scaling/46245/batched_strong_scaling.png)
+
+The batched implementation achieves substantially better
+observed scaling than the original monthly implementation,
+which achieved a speedup of 2.35x at 32 threads.
+
+Larger batches reduce repeated query overhead and expose more
+opportunities for parallel execution. Scaling is nevertheless
+sublinear at higher thread counts.
+
+The maximum observed peak process memory at 32 threads was
+19.81 GiB, within the allocated memory budget.
+
+The final saved analytical outputs for all six thread counts
+passed full-dataset equivalence checks against the original
+DuckDB implementation.
+
+Unlike the original scaling series, this experiment maintains
+a constant memory and CPU allocation while varying DuckDB's
+configured thread count. This methodological difference must
+be considered when comparing the scaling curves.
+
+The earlier 7.228-second warm-cache median came from the
+separate cold-versus-warm benchmark (job 45008). The new
+6.502-second median comes from the strong-scaling series.
+
+Reproduction:
+
+    sbatch --nodelist=haskell --cpus-per-task=64 --mem=32G \
+      jobs/duckdb_batched_scaling_job.sh
+
+Regenerate the recorded experiment's statistics:
+
+    python jobs/plot_duckdb_batched_scaling.py
+
+Evidence:
+
+- [Individual runs](results/duckdb_batched_scaling/46245/all_runs.csv)
+- [Summary statistics](results/duckdb_batched_scaling/46245/summary.csv)
+- [Cache residency](results/duckdb_batched_scaling/46245/cache_residency.csv)
+- [Raw Slurm log](results/duck-batched-scaling-46245.out)
+
+
+### Updated strong-scaling comparison
+
+![Strong scaling with batched DuckDB](results/comparison/strong_scaling_with_batched.png)
+
+At 32 workers or threads, batched DuckDB achieves the lowest
+observed median runtime (6.502 s) and the highest observed
+speedup (15.804x) against the sequential baseline.
+
+The original and batched scaling series use different
+resource-allocation methodologies, which should be considered
+when interpreting the comparison.
+
+[Combined scaling data](results/comparison/strong_scaling_with_batched.csv)
+
+Regenerate the comparison:
+
+    python jobs/plot_compare_batched.py
+
