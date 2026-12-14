@@ -1,4 +1,4 @@
-# Gabriela Garcia-Yanes (Gabi, pc90)
+# Gabriela Garcia-Yanes (pc90)
 
 ##  Dask, weak scaling, CSV/Parquet conversion and benchmarking, correctness checks, figures and the report contribution - 6 December 2026
 
