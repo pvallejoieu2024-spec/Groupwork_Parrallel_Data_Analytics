@@ -2,7 +2,7 @@
 
 ##  Dask, weak scaling, CSV/Parquet conversion and benchmarking, correctness checks, figures and the report contribution - 6 December 2026
 
-Shared work area with Mateo and Sofia: Dask, weak scaling, CSV/Parquet
+Dask, weak scaling, CSV/Parquet
 conversion and benchmarking, correctness checks, figures and the report.
 
 - Added Dask DataFrame execution using one complete month per partition and
