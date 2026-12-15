@@ -20,12 +20,18 @@ The computational objective is to evaluate how different parallel computing appr
 
 **Project organisation:**
 
+
 | Folder / File | Purpose |
 |---|---|
-| `data/` | Stores the datasets used for the project, including real or synthetic data. Large datasets are kept on the HPC cluster rather than uploaded to GitHub. |
-| `jobs/` | Contains SLURM batch scripts used to submit experiments to the HPC cluster, specifying CPU allocation, memory, and execution time. |
-| `results/` | Stores experimental outputs, including execution times, memory usage, performance comparisons, and graphs. |
-| `README.md` | Provides an overview of the project, its objectives, structure, setup instructions, and instructions for reproducing the experiments. |
+| [`data/`](data/) | Contains dataset preparation and download scripts. Large datasets are stored locally or on the HPC cluster rather than uploaded to GitHub. |
+| [`jobs/`](jobs/) | Contains Python implementations, SLURM batch scripts, experiment submission scripts, and performance analysis tools. |
+| [`results/`](results/) | Stores experimental outputs, including execution times, memory usage, benchmark results, performance comparisons, and graphs. |
+| [`tests/`](tests/) | Contains tests for dataset validation, correctness verification, and equivalence between implementations. |
+| [`development/`](development/) | Contains development materials and preliminary experiments. |
+| [`members/`](members/) | Contains team member-related documentation. |
+| [`README.md`](README.md) | Provides the project overview, research question, dataset description, setup instructions, and main findings. |
+| [`README_experiments.md`](README_experiments.md) | Provides detailed experimental documentation, including implementation scripts, SLURM jobs, execution commands, configurations, results, and reproducibility instructions. |
+
 
 ## Dataset
 
@@ -727,7 +733,7 @@ for all configurations and timing ranges.
 
 ## Verified Dask, weak-scaling and Parquet contribution (6 December 2026)
 
-Gabi's contribution adds the tested Dask DataFrame implementation, single-batch
+Tested Dask DataFrame implementation, single-batch
 strong/weak scaling, process-pool weak scaling, and the paired CSV/Parquet
 experiment. All four completed jobs ran on **haskell**, with five repetitions
 per configuration. The evidence contains **165 timing records**, all marked
@@ -739,13 +745,6 @@ per configuration. The evidence contains **165 timing records**, all marked
 | Dask weak scaling, four months/thread | 8.15% efficiency at 32 threads | 43132 |
 | Process-pool weak scaling, four months/process | 36.84% efficiency at 32 processes | 43186 |
 | Paired sequential CSV/Parquet | 83.911 s / 50.685 s; conversion 68.664 s; estimated break-even after 3 analyses | 43153 |
-
-Start with the [reproduction instructions](docs/gabi_verified_work.md),
-[Gabi's contribution summary](members/ggarciayanesieu2024-code/README.md),
-and [verified results, report contribution and figures](development/one_job_runs_gabi/gabi_20261206/README.md).
-The new scaling sweeps use one fixed 64-CPU/32-GiB allocation per complete
-sweep and are kept separate from the historical per-configuration pool chains
-documented below. The raw flight dataset remains outside Git.
 
 ## Dask weak scaling and CSV vs. Parquet
 
