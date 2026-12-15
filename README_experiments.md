@@ -199,8 +199,15 @@ python jobs/plot_scaling.py --submission results/submissions/20261202-170502_has
 - [results/scaling/20261202-170502_haskell_r5_c2_summary.csv](results/scaling/20261202-170502_haskell_r5_c2_summary.csv)
 - [results/scaling/20261202-170502_haskell_r5_c2.png](results/scaling/20261202-170502_haskell_r5_c2.png)
 - [results/scaling/20261202-170502_haskell_r5_c2_correctness.txt](results/scaling/20261202-170502_haskell_r5_c2_correctness.txt)
-- [results/pool/41766](results/pool/41766)
-- [results/pool/41771](results/pool/41771)
+
+| Workers | Job ID | Results |
+|---:|---:|---|
+| 1 | 41766 | [Results](results/pool/41766) |
+| 2 | 41767 | [Results](results/pool/41767) |
+| 4 | 41768 | [Results](results/pool/41768) |
+| 8 | 41769 | [Results](results/pool/41769) |
+| 16 | 41770 | [Results](results/pool/41770) |
+| 32 | 41771 | [Results](results/pool/41771) |
 
 **Key findings:** Jobs 41766–41771; five repetitions each. 32 workers: 8.431 s, 12.19x speedup, 38.1% efficiency. Two-worker superlinear point should not be attributed to a specific cause without further evidence.
 
@@ -227,6 +234,15 @@ python jobs/plot_weak_scaling.py --submission results/submissions/20261206-19492
 - [results/submissions/20261206-194925_haskell_r5_c2_weak4.csv](results/submissions/20261206-194925_haskell_r5_c2_weak4.csv)
 - [results/weak_scaling/pool_weak_scaling_summary.csv](results/weak_scaling/pool_weak_scaling_summary.csv)
 - [results/weak_scaling/pool_weak_scaling.png](results/weak_scaling/pool_weak_scaling.png)
+
+| Workers | Job ID | Raw Results |
+|---------|--------|-------------|
+| 1 | 43354 | [View results](results/pool/43354) |
+| 2 | 43355 | [View results](results/pool/43355) |
+| 4 | 43356 | [View results](results/pool/43356) |
+| 8 | 43357 | [View results](results/pool/43357) |
+| 16 | 43358 | [View results](results/pool/43358) |
+| 32 | 43359 | [View results](results/pool/43359) |
 
 **Key findings:** Jobs 43354–43359; 2.175 s at one worker to 6.997 s at 32; efficiency 31.1%.
 
@@ -609,4 +625,6 @@ python tests/compare_outputs.py --baseline-dir results/single_worker/41765 --poo
 
 ## Earlier and alternative experiments
 
-The repository also retains [development/preliminary_experiments](development/preliminary_experiments).
+Additional development scripts, exploratory experiments,
+and preliminary results are available in the
+[development directory](development/).
