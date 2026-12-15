@@ -27,6 +27,7 @@ This guide indexes the recorded experiments for Group 8, Airport Congestion and 
 - [17. Final comparisons](#17-final-comparisons)
 - [18. Correctness verification](#18-correctness-verification)
 - [Earlier and alternative experiments](#earlier-and-alternative-experiments)
+- Generative AI
 
 ## Overview of the repository
 
@@ -628,3 +629,8 @@ python tests/compare_outputs.py --baseline-dir results/single_worker/41765 --poo
 Additional development scripts, exploratory experiments,
 and preliminary results are available in the
 [development directory](development/).
+
+
+## Generative AI
+
+We used Claude (Anthropic) to explain concepts, help write and debug scripts, review results for mistakes, and help draft documentation and the report. All experiments were designed and run by the team on the cluster, and every reported number comes from result files committed to this repository. We checked and corrected all AI-generated code and text.
